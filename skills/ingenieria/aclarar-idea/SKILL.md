@@ -28,10 +28,10 @@ Si la ronda es extensa, agrupala por tema con numeración única. Conservá las 
 
 Si hay opciones definidas, dales nombres cortos y explicá qué cambia con cada una para responder por letra o proponer otra. El usuario decide el producto, pero sin complacencia: si la idea inicial o una elección genera una contradicción, complejidad desproporcionada, un problema de UX o un hueco claro de negocio, advertilo en breve con la consecuencia concreta y una alternativa más simple antes de aceptarla (si confirma, seguí adelante).
 
-Incluí una vista visual sobria (UI visual/interactiva inline si el entorno la soporta, o Mermaid/esquema compacto) cuando aparezcan **estados con transiciones**, **relaciones entre entidades del dominio** o **dos opciones de negocio en contraste** —y al cerrar si lo acordado conecta varias reglas—. Omitila en preguntas lineales o puntuales.
+Incluí una vista visual sobria (Mermaid o esquema compacto por defecto; reservá UI visual/interactiva inline, si el entorno la soporta, para cuando el contraste visual aporte una claridad real) cuando aparezcan **estados con transiciones**, **relaciones entre entidades del dominio** o **dos opciones de negocio en contraste** —y al cerrar si lo acordado conecta varias reglas—. Omitila en preguntas lineales o puntuales.
 
 ## 3. Cerrá y evaluá glosario / ADR
 
 Cuando la frontera quede vacía (o el usuario quiera cerrar), resumí los acuerdos con sus condiciones, excepciones y dudas abiertas, y verificá que coincidan con lo que entendió.
 
-Antes de cerrar, **evaluá proactivamente** si surgieron términos nuevos de dominio o decisiones difíciles de revertir (`modelar-dominio`); si corresponde, proponé los términos o el borrador breve del ADR para confirmar si se guardan ahora (no esperes a que el usuario lo pida). Al registrar, indicá qué documentos se actualizaron y qué acuerdos quedaron en el chat. Pasá a diseñar (`disenar-solucion`), especificar (`especificar`) o implementar solo cuando el usuario lo pida.
+Antes de cerrar, **evaluá proactivamente** aplicando `modelar-dominio` si surgieron términos nuevos de dominio o decisiones que ameriten crear, actualizar o reemplazar/deprecar un ADR existente; si corresponde, proponé los términos o el borrador breve del ADR para confirmar si se guardan ahora (no esperes a que el usuario lo pida). Al registrar, indicá qué documentos se actualizaron y qué acuerdos quedaron en el chat. Pasá a diseñar (`disenar-solucion`), especificar (`especificar`) o `implementar` solo cuando el usuario lo pida.

@@ -8,7 +8,7 @@ argument-hint: "¿Qué te gustaría aprender?"
 ## 1. Iniciar o retomar sesión
 
 - **Guardia de directorio:** si el usuario quiere guardar progreso en disco pero el directorio actual parece un proyecto de código, preguntá si prefiere trabajar solo en el chat o en una carpeta dedicada antes de crear archivos.
-- **Si ya existe `PROGRESO.md`:** leelo (y `GLOSSARY.md` si existe) para ubicar la **zona de desarrollo próximo**. Si hay conceptos en la cola de repaso y el usuario no pidió ir directo a un tema, abrí con 1–2 preguntas rápidas de **recuperación espaciada**.
+- **Si ya existe `PROGRESO.md`:** leelo (y `GLOSARIO-ESTUDIO.md` si existe) para ubicar la **zona de desarrollo próximo**. Si hay conceptos en la cola de repaso y el usuario no pidió ir directo a un tema, abrí con 1–2 preguntas rápidas de **recuperación espaciada**.
 - **Si es un tema nuevo:** antes de enseñar en profundidad, acordá brevemente el objetivo concreto (qué quiere lograr hacer, no solo «entender X»), su nivel previo y si quiere llevar registro entre sesiones en `PROGRESO.md`.
 
 ## 2. Enseñar y practicar (método basado en evidencia)
@@ -26,4 +26,4 @@ Trabajá **un concepto acotado por vez** conectado con el objetivo, cuidando la 
 
 - **Solo en el chat** para sesiones puntuales: cerrá con un resumen breve de lo logrado y el siguiente paso sugerido.
 - **Estudio multi-sesión (`PROGRESO.md`):** mantené un único archivo compacto con: *objetivo y preferencias*, *dominado con evidencia real* (solo lo que el usuario aplicó o explicó bien, no lo meramente leído), *errores conceptuales corregidos* y *qué repasar al inicio de la próxima sesión*. Confirmá antes de cambiar el objetivo.
-- **Artefactos opcionales (solo bajo demanda):** creá `GLOSSARY.md` (agregando términos solo cuando el usuario ya los domine), recursos verificados o una guía/simulador HTML autónomo en disco únicamente si el usuario lo pide o si el entorno no tiene ayudas visuales en el chat.
+- **Artefactos opcionales (solo bajo demanda):** creá `GLOSARIO-ESTUDIO.md` (glosario personal de estudio, independiente del `GLOSSARY.md` de dominio de un proyecto, agregando términos solo cuando el usuario ya los domine), recursos verificados o una guía/simulador HTML autónomo en disco únicamente si el usuario lo pide o si el entorno no tiene ayudas visuales en el chat.

@@ -18,12 +18,12 @@ Usá la conversación o leé la spec/plan indicado; consultá el código solo si
 Si la división no fue aprobada, mostrá por cada ticket: título, qué entrega, cómo se verifica y qué lo bloquea, y pedí aprobación del conjunto antes de publicar.
 
 1. Seguí el destino indicado por el usuario, la spec o el proyecto (por defecto local: `.scratch/<feature-slug>/issues/<NN>-<slug>.md`).
-2. Publicá en orden de dependencias usando bloqueos/subtareas nativas del gestor cuando existan y las etiquetas del proyecto. En local, usá:
+2. Publicá en orden de dependencias usando bloqueos/subtareas nativas del gestor cuando existan y las etiquetas del proyecto (distinguiendo tickets desbloqueados de los bloqueados si el proyecto así lo usa). En local, usá:
 
 ```markdown
 # <NN>: <título>
 
-Status: ready-for-agent
+Status: ready-for-agent | blocked
 Blocked by: <IDs bloqueantes, vacío si no hay>
 
 ## Qué construir
@@ -31,6 +31,9 @@ Blocked by: <IDs bloqueantes, vacío si no hay>
 
 ## Origen
 <spec y sección, cuando exista>
+
+## Contexto técnico
+<ADR, contratos, archivos/puntos de entrada y fuera de alcance relevantes; omitir si no aplica>
 
 ## Criterios de aceptación
 - [ ] <resultado observable>

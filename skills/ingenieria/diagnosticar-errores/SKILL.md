@@ -26,14 +26,14 @@ Protegé credenciales y datos sensibles al capturar o citar evidencias; usá dat
 
 Si tenés una reproducción, reducí las entradas, consumidores o pasos hasta conservar lo que activa el fallo. Volvé a ejecutar la señal al simplificar el escenario. Conservá también el escenario original para comprobar el resultado final.
 
-Si la causa todavía está abierta, formulá las hipótesis plausibles con una predicción verificable para cada una. Elegí primero la comprobación que mejor las distinga. Modificá una variable por vez cuando eso permita atribuir el resultado. Si dos hipótesis consecutivas fallan, frená antes de seguir probando parches: cuestioná tus supuestos o contrastá la evidencia con un subagente en contexto limpio. Si usás instrumentación temporal, hacela fácil de localizar y retirar.
+Si la causa todavía está abierta, formulá las hipótesis plausibles con una predicción verificable para cada una. Elegí primero la comprobación que mejor las distinga. Modificá una variable por vez cuando eso permita atribuir el resultado. Si dos hipótesis consecutivas fallan, frená antes de seguir probando parches: cuestioná tus supuestos o, cuando el entorno lo permita, contrastá la evidencia con un subagente en contexto limpio **de solo lectura y capacidad equivalente** (sin volver a delegar; si los subagentes usan un modelo más débil, replanteá los supuestos en el hilo principal). Si usás instrumentación temporal, hacela fácil de localizar y retirar.
 
 Si no podés reproducir el fallo, seguí con la evidencia disponible. Distinguí qué observaste, qué explicaciones siguen siendo plausibles y qué comprobación permitiría distinguirlas. Si falta información, pedí el dato concreto. Presentá la causa como confirmada cuando la evidencia alcance para sostenerla.
 
 ## 3. Corregí y verificá cuando corresponda
 
-Si el usuario pidió corregir el fallo, aplicá un cambio que responda a la causa respaldada por la evidencia. Si existe un punto de prueba que ejercita el patrón real del fallo, usá `pruebas-primero` para incorporar una regresión. Una prueba de un solo consumidor puede quedarse corta cuando el fallo depende de la interacción entre varios.
+Si el usuario pidió corregir el fallo: si existe un punto de prueba que ejercita el patrón real, usá `pruebas-primero` para incorporar primero una regresión y luego aplicar la corrección respaldada por la evidencia (una prueba de un solo consumidor puede quedarse corta cuando el fallo depende de la interacción entre varios). Si falta un punto de prueba adecuado, aplicá el cambio respaldado por la evidencia y explicá qué garantía queda sin automatizar y qué señal sí pudiste comprobar.
 
-Si falta un punto de prueba adecuado, explicá qué garantía queda sin automatizar y qué señal sí pudiste comprobar. Volvé a ejecutar el escenario original o compará la evidencia disponible después del cambio bajo condiciones equivalentes. Retirá la instrumentación temporal que agregaste.
+Volvé a ejecutar el escenario original o compará la evidencia disponible después del cambio bajo condiciones equivalentes. Retirá la instrumentación temporal que agregaste.
 
 Cerrá con el síntoma, la evidencia sobre la causa, las comprobaciones realizadas y lo que quedó pendiente. Si el usuario pidió aplicar la corrección, revisá los cambios con `revisar-codigo` y creá un commit solo si el usuario lo pide o el flujo del repositorio lo establece.
