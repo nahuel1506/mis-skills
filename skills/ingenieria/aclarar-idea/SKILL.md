@@ -28,7 +28,7 @@ Si la ronda es extensa, agrupala por tema con numeración única. Conservá las 
 
 Si hay opciones definidas, dales nombres cortos y explicá qué cambia con cada una para responder por letra o proponer otra. El usuario decide el producto, pero sin complacencia: si la idea inicial o una elección genera una contradicción, complejidad desproporcionada, un problema de UX o un hueco claro de negocio, advertilo en breve con la consecuencia concreta y una alternativa más simple antes de aceptarla (si confirma, seguí adelante).
 
-Incluí una vista visual sobria (Mermaid o esquema compacto por defecto; reservá UI visual/interactiva inline, si el entorno la soporta, para cuando el contraste visual aporte una claridad real) cuando aparezcan **estados con transiciones**, **relaciones entre entidades del dominio** o **dos opciones de negocio en contraste** —y al cerrar si lo acordado conecta varias reglas—. Omitila en preguntas lineales o puntuales.
+Incluí una vista visual sobria (Mermaid o esquema compacto por defecto; UI interactiva inline si el entorno la soporta y aporta claridad real) cuando aparezcan **estados con transiciones**, **relaciones entre entidades del dominio** o **dos opciones de negocio en contraste** —y al cerrar si lo acordado conecta varias reglas—. Omitila en preguntas lineales o puntuales.
 
 ## 3. Cerrá y evaluá glosario / ADR
 

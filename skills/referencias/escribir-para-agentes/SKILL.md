@@ -1,59 +1,42 @@
 ---
 name: escribir-para-agentes
-description: Principios para redactar instrucciones consumidas por agentes (skills, AGENTS.md o CLAUDE.md).
+description: Crea o audita instrucciones consumidas por agentes (AGENTS.md, CLAUDE.md, skills y docs referenciados) sin ruido ni deriva.
 disable-model-invocation: true
 ---
 
-Referencia para redactar documentos destinados a agentes: skills, `AGENTS.md`, `CLAUDE.md` o documentos auxiliares referenciados. Los mismos principios hacen predecible el procedimiento del agente sin desperdiciar contexto.
+# Escribir y auditar instrucciones para agentes
 
-Si el documento es una skill, consultá [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) para frontmatter, tipo de invocación y skills de encaminamiento (*routers*).
+Usá esta guía para redactar o depurar `AGENTS.md`, `CLAUDE.md`, skills o documentación enlazada para agentes.
 
-## Referencias de contexto y las dos cargas
+- Si trabajás sobre un `AGENTS.md`, `CLAUDE.md` o documentación de repositorio, consultá [AGENTS-MD.md](AGENTS-MD.md).
+- Si trabajás sobre una skill, consultá [SKILL-MECHANICS.md](SKILL-MECHANICS.md).
 
-Una **referencia de contexto** nombra material externo e indica cuándo consultarlo (la `description` de una skill o un puntero en `AGENTS.md`). Su redacción determina la confiabilidad de activación; si una referencia falla, hacela más precisa antes de incrustar el contenido en línea.
+## 1. Cómo auditar o redactar
 
-- **Colocá primero la palabra guía** que activa el caso.
-- **Un disparador por rama:** unificá sinónimos y conservá solo casos genuinamente distintos.
-- **No repitas identificación** que ya está en el cuerpo del documento.
+1. **Anclá en el repo real.** Inspeccioná código, scripts (`package.json`, `.csproj`, CI), linters, tests, ADR y skills ya instaladas antes de escribir o borrar reglas. Comprobá que cada ruta, ancla y comando mencionado exista y coincida con la realidad.
+2. **Evaluá efectos e interacciones.** Revisá contradicciones, solapamientos entre documentos/skills, sobre-confirmación o reglas demasiado rígidas que frenen decisiones locales válidas.
+3. **Recortá antes de agregar.** Probá línea por línea si cambia de verdad el comportamiento frente al modelo base; convertí reglas mecánicas en checks deterministas (linters, tipos, tests de arquitectura) cuando sea viable.
+4. **Proponé cambios mínimos con motivo.** En auditorías, señalá qué falla o sobra y qué cambia con el ajuste; si un documento ya es sobrio y efectivo, decilo sin reescribir por cumplir.
 
-Cada texto consume uno de dos presupuestos:
+## 2. Principios de redacción
 
-- **Carga de contexto:** material presente en todos los turnos (`AGENTS.md`, descripciones de skills automáticas). Consume tokens y atención permanentemente.
-- **Carga cognitiva:** esfuerzo humano para recordar qué existe y cuándo invocarlo. Reservala para decisiones donde importa el control humano y eliminala donde no aporta.
+### Referencias de contexto y presupuestos
 
-## Jerarquía de información y divulgación progresiva
+Una **referencia de contexto** nombra material externo e indica cuándo consultarlo (`description` de una skill o puntero en `AGENTS.md`). Si una activación falla, precisá el puntero antes de incrustar el contenido en línea: colocá primero la palabra guía que dispara el caso, unificá sinónimos y evitá repetir identificación ya presente en el destino.
 
-Ubicá cada contenido según qué tan pronto se necesita:
+- **Carga de contexto:** material presente en todos los turnos (`AGENTS.md` raíz, descripciones de skills automáticas). Consume tokens y atención de forma permanente.
+- **Carga cognitiva:** esfuerzo humano para recordar qué existe y cuándo invocarlo. Reservala para puntos donde importa el control humano.
 
-1. **Paso dentro del archivo:** acciones ordenadas que toda ejecución necesita.
-2. **Referencia dentro del archivo:** reglas o definiciones planas de consulta inmediata.
-3. **Referencia diferida:** archivo separado que se carga solo cuando se cumple su condición de rama.
+### Divulgación progresiva y criterios de cierre
 
-La **divulgación progresiva** baja a referencias diferidas aquello que solo necesitan algunas ramas, evitando la **expansión desmedida** (documentos largos donde todo es válido pero la atención se diluye). Complementala con **agrupación contextual**: mantené definición, reglas y advertencias de un mismo concepto juntas, sin dispersarlas ni duplicarlas.
+Ubicá cada contenido según cuándo se necesita: **paso en el archivo** (toda ejecución), **referencia en el archivo** (consulta inmediata) o **referencia diferida** (archivo separado por rama). Evitá la **expansión desmedida** (documentos largos donde la atención se diluye) y aplicá **agrupación contextual** (definición, reglas y advertencias de un concepto juntas, sin dispersarlas).
 
-## Pasos, criterios de finalización y división
+Cada paso necesita un **criterio de finalización** con **claridad** (condición observable que evite cerrar prematuramente) y **exigencia** calibrada al rigor buscado. Dividí un documento por secuencia solo cuando ver pasos posteriores tiente al agente a apurar el actual y exista un límite real de contexto (subagente o sesión nueva).
 
-Cada paso necesita un **criterio de finalización** con:
+### Palabras guía, positivo y depuración
 
-- **Claridad:** condición observable que distinga terminado de pendiente y evite la **finalización prematura** por presión de los pasos siguientes visibles. Precisá el criterio antes de dividir documentos.
-- **Exigencia:** grado de rigor implícito en el verbo o alcance («dar cuenta de todos los archivos afectados» exige más investigación que «listar cambios»).
-
-Dividí un documento en dos solo cuando lo justifique:
-
-- **Por secuencia:** cuando ver pasos posteriores tienta al agente a cerrar prematuramente el actual (solo efectivo con límite real de contexto: subagente o transferencia).
-- **Por invocación (skills):** ver [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md).
-
-## Palabras guía y redacción en positivo
-
-Una **palabra guía** es un concepto compacto conocido por el modelo (por ejemplo, *rojo*, *punto de separación*, *localidad*) que ancla comportamiento con menos tokens que una explicación repetida. Buscá párrafos repetidos que puedan comprimirse en un término preciso; en una referencia de contexto, usar el mismo término del código o pedido mejora la activación.
-
-Escribí en **positivo**: indicar la conducta deseada enfoca la atención mejor que prohibir la no deseada («no pienses en un elefante»). Conservá prohibiciones solo para reglas estrictas, acompañadas de la alternativa correcta.
-
-## Depuración
-
-- **Fuente única de verdad:** mantené cada regla en un solo lugar; la duplicación cuesta tokens, mantenimiento y distorsiona prioridades.
-- **El entorno es fuente de verdad:** no dupliques en texto lo que el agente descubre directo en el repo (`package.json`, `.csproj`, scripts, `--help`), salvo que sea difícil de inferir. Documentá convenciones no escritas, motivos de decisiones y límites que el código por sí solo no revela.
-- **Checks deterministas antes que prosa:** para convenciones mecánicas o fronteras repetibles, preferí comprobaciones automáticas (linters, tipos, tests de arquitectura) antes que reglas en texto; reservá las instrucciones para intención, criterio y límites que las herramientas no validan.
-- **Pertinencia y sedimento:** eliminá líneas que ya no afectan el comportamiento para evitar acumulación de capas obsoletas.
-- **Ejemplos mínimos:** preferí plantillas compactas o pistas breves antes que ejemplos largos de código, que inflan el contexto y generan sesgo de anclaje.
-- **Instrucciones sin efecto:** probá oración por oración si realmente cambia la conducta frente a lo que el modelo ya hace por defecto. Si no cambia nada (o si una palabra guía es demasiado débil frente al comportamiento base), eliminala o reemplazala por una condición concreta y verificable.
+- **Palabras guía y redacción en positivo:** comprimí explicaciones repetidas en conceptos precisos conocidos por el modelo (*rojo*, *límite de prueba*, *localidad*). Indicá la conducta deseada en positivo; reservá prohibiciones para guardias estrictas acompañadas de la alternativa correcta.
+- **Fuente única de verdad:** mantené cada regla en un solo lugar (salvo guardias necesarias en skills que corren en sesiones independientes).
+- **El entorno es fuente de verdad:** no dupliques lo que el agente descubre directo en el repo; documentá convenciones no escritas, invariantes, motivos y límites que el código solo no revela.
+- **Checks deterministas antes que prosa:** preferí linters, tipos o tests de arquitectura para reglas mecánicas y reservá el texto para intención y criterio.
+- **Ejemplos mínimos y cero sedimento:** preferí plantillas compactas sobre ejemplos largos (que generan sesgo de anclaje) y eliminá capas obsoletas o instrucciones sin efecto (*no-ops*).

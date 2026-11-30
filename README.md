@@ -100,7 +100,7 @@ No hace falta recorrer todo el flujo ni cambiar de modelo en cada paso: **cambia
 | Skill | Categoría | Invocación | Para qué sirve |
 | --- | --- | --- | --- |
 | [$modelar-dominio](./skills/referencias/modelar-dominio/SKILL.md) | Referencia | Auto | Fijar vocabulario del negocio (`GLOSSARY.md`) y norte de decisiones (`docs/adr/`). |
-| [$escribir-para-agentes](./skills/referencias/escribir-para-agentes/SKILL.md) | Referencia | Manual | Redactar `AGENTS.md` o skills efectivas sin ruido. |
+| [$escribir-para-agentes](./skills/referencias/escribir-para-agentes/SKILL.md) | Referencia | Manual | Crear o auditar `AGENTS.md`, `CLAUDE.md` o skills efectivas sin ruido. |
 | [$aprender](./skills/aprendizaje/aprender/SKILL.md) | Aprendizaje | Manual | Estudio guiado basado en evidencia y práctica directa. |
 
 <details>
@@ -116,7 +116,7 @@ No hace falta recorrer todo el flujo ni cambiar de modelo en cada paso: **cambia
 
 ## Convenciones por repositorio
 
-En el `AGENTS.md` de cada proyecto conviene declarar solo lo no evidente: separación de capas, comandos de verificación, componentes reutilizables y enlace a `DESIGN.md` si existe.
+En el `AGENTS.md` de cada proyecto conviene declarar solo lo no evidente: separación de capas, comandos de verificación, componentes reutilizables y enlace a `DESIGN.md` si existe. Usá `$escribir-para-agentes` cuando quieras crearlo o auditarlo contra el código y la CI reales.
 
 ## Validar la colección
 
