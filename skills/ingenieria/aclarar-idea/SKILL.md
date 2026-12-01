@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 Delimitá la idea, las reglas de negocio, los casos límite y el alcance armando un árbol de decisiones. Cada ronda cubre la **frontera** (preguntas que ya se pueden responder con los hechos disponibles); dejá para la siguiente ronda las que dependan de respuestas pendientes. Recalculá la frontera con cada respuesta y retomá solo los acuerdos afectados si aparece una contradicción. Si el usuario pide avanzar pregunta por pregunta, seguí ese ritmo.
 
-Comprobá hechos en el código o la documentación del repo antes de preguntar lo que ya está resuelto (delegá investigaciones amplias a un subagente de solo lectura si el entorno lo permite). Si decidir requiere observar un comportamiento, explicá qué evidencia resolvería la duda y dejala abierta hasta tenerla.
+Comprobá hechos en el código o la documentación del repo antes de preguntar lo que ya está resuelto (delegá investigaciones amplias a un subagente de solo lectura con menor razonamiento o un perfil más rápido que ofrezca el entorno, si lo permite). Si decidir requiere observar un comportamiento, explicá qué evidencia resolvería la duda y dejala abierta hasta tenerla.
 
 ## 2. Formulá preguntas fáciles de responder
 

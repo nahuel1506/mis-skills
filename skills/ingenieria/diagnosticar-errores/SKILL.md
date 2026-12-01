@@ -5,7 +5,7 @@ description: Diagnostica errores difíciles y regresiones de rendimiento a parti
 
 # Diagnóstico de errores
 
-Consultá solo el código, glosario y ADR relevantes (delegá barridos amplios de logs o archivos a un subagente de solo lectura si el entorno lo permite para mantener enfocado el hilo principal). Un diagnóstico puede terminar con evidencia y una causa confirmada o pendiente; aplicá la corrección solo si el usuario la pidió y continuá hasta verificarla o explicar qué impide hacerlo.
+Consultá solo el código, glosario y ADR relevantes (delegá barridos amplios de logs o archivos a un subagente de solo lectura con menor razonamiento o un perfil más rápido que ofrezca el entorno, si lo permite, para mantener enfocado el hilo principal). Un diagnóstico puede terminar con evidencia y una causa confirmada o pendiente; aplicá la corrección solo si el usuario la pidió y continuá hasta verificarla o explicar qué impide hacerlo.
 
 ## 1. Obtené una señal del fallo
 
