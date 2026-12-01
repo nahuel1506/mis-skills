@@ -16,11 +16,12 @@ Eso es todo. Un ADR puede consistir en un solo párrafo. Lo valioso es registrar
 
 ## Secciones opcionales
 
-Incluilas solamente cuando aporten valor real. La mayoría de los ADR no las necesitan.
+Incluilas cuando aporten valor real (sin inflar el documento ni repetir detalles de código):
 
-- **Estado** en el frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`): útil cuando se revisan decisiones. Estos valores técnicos deben conservarse tal cual.
-- **Opciones consideradas**: solo si vale la pena recordar las alternativas descartadas.
+- **Última actualización** (`updated: YYYY-MM-DD` en el frontmatter): registrala al crear o editar un ADR vigente para ver rápido cuán reciente es la decisión.
+- **Opciones consideradas**: resume los trade-offs de cada alternativa descartada; si un enfoque estuvo vigente y luego se retiró, distinguilo brevemente con fecha (p. ej. *«adoptada previamente, retirada en YYYY-MM por…»*) para dar orientación temporal en Git y evitar volver a proponerlo sin crear un ADR aparte.
 - **Consecuencias**: cuando existan efectos posteriores que no sean evidentes.
+- **Estado** (`proposed | accepted | deprecated | superseded by ADR-NNNN`): usalo solo si el proyecto exige historial inmutable de ADRs en su `AGENTS.md`.
 
 ## Numeración
 
@@ -35,6 +36,8 @@ Deben cumplirse **las tres condiciones**:
 3. **Resultado de una decisión con alternativas reales:** había varias opciones y se eligió una por motivos concretos.
 
 Si es fácil de revertir, no hace falta registrarlo: simplemente se revertirá. Si es evidente, nadie necesitará preguntar. Si no había alternativa real, no hay más para registrar que «hicimos lo obvio».
+
+Por defecto, `docs/adr/` guarda **únicamente decisiones vigentes** (el historial completo vive en Git): si algo se borró por completo y ya no protege ninguna decisión vigente, eliminá el ADR y limpiá sus enlaces; si evolucionó una decisión vigente, editá ese mismo ADR (`updated` + nota breve del enfoque retirado en *Opciones consideradas*) en vez de crear un ADR nuevo que anule al anterior.
 
 ### Casos que justifican un ADR
 

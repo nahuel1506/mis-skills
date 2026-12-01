@@ -8,7 +8,7 @@ description: Precisa el vocabulario del negocio (glosario) y registra decisiones
 El **código** es la verdad viva de *cómo funciona* el sistema hoy. Esta skill mantiene los dos artefactos que el código por sí solo no puede expresar:
 
 - **Glosario (`GLOSSARY.md`):** fija el lenguaje compartido del negocio (qué es exactamente cada concepto del dominio y qué sinónimos evitar) para que código, interfaz, specs y agentes nombren igual las mismas cosas.
-- **ADR (`docs/adr/`):** registra el **norte y la intención** de las decisiones deliberadas (*qué* se eligió, *por qué* y *qué alternativas se descartaron*), distinguiendo decisiones intencionales de deuda técnica accidental.
+- **ADR (`docs/adr/`):** registra el **norte vigente** de las decisiones deliberadas (*qué* se eligió, *por qué* y los trade-offs de las alternativas descartadas), distinguiendo decisiones intencionales de deuda técnica accidental. Mantené solo decisiones vigentes (el historial completo vive en Git).
 
 Ninguno de los dos duplica detalles de implementación (clases, métodos o flujos internos).
 
@@ -28,4 +28,7 @@ Contrastá el vocabulario con el glosario vigente. Aclará enseguida toda ambig�
   2. Su motivo sería difícil de entender leyendo solo el código.
   3. Hubo una elección real entre alternativas.
 
-Consultá los ADR vigentes del área: si un acuerdo nuevo cambia el norte anterior, marcá el ADR previo como `superseded by ADR-NNNN` y enlazá la relación para no dejar decisiones en conflicto.
+Consultá los ADR vigentes del área antes de crear uno nuevo (salvo que el proyecto exija ADRs inmutables en su `AGENTS.md`):
+
+- **Si algo se borró o dejó de aplicar por completo:** eliminá el ADR obsoleto (y limpiá los enlaces que apuntaban a él) en vez de crear otro ADR contrario.
+- **Si cambia una decisión dentro de un ADR vigente:** editá ese mismo ADR, actualizá su última fecha de modificación (`updated: YYYY-MM-DD`) y mové el enfoque anterior a *Opciones consideradas* indicando brevemente que se adoptó antes, cuándo se retiró (`YYYY-MM` o `YYYY-MM-DD`) y por qué, sin acumular ADRs `superseded` ni `deprecated`.
