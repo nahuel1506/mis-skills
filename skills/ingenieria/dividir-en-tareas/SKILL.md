@@ -1,7 +1,6 @@
 ---
 name: dividir-en-tareas
-description: Divide una spec, plan o conversación en tickets verificables y autosuficientes con bloqueos explícitos, listos para ejecutarse en sesiones limpias.
-disable-model-invocation: true
+description: Divide una spec, plan o entrega en tickets verificables y autosuficientes con dependencias explícitas. Usar cuando el usuario pida dividir trabajo en tickets o tareas.
 ---
 
 ## 1. Diseñá la división

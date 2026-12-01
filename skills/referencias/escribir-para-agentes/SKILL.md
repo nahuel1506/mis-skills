@@ -1,7 +1,6 @@
 ---
 name: escribir-para-agentes
-description: Crea o audita instrucciones consumidas por agentes (AGENTS.md, CLAUDE.md, skills y docs referenciados) sin ruido ni deriva.
-disable-model-invocation: true
+description: Crea, edita o audita instrucciones para agentes (AGENTS.md, CLAUDE.md, SKILL.md o docs enlazados) sin ruido ni deriva. Usar al redactar o revisar esos archivos.
 ---
 
 # Escribir y auditar instrucciones para agentes

@@ -1,7 +1,6 @@
 ---
 name: especificar
-description: Convierte acuerdos en una especificación verificable y autosuficiente, lista para dividir en tickets o implementar en una sesión limpia.
-disable-model-invocation: true
+description: Convierte acuerdos de una conversación en una especificación verificable y autosuficiente. Usar cuando el usuario pida bajar acuerdos a una spec o especificación.
 ---
 
 1. **Sintetizá lo acordado.** Usá la conversación y las referencias indicadas; consultá el código, el glosario y los ADR solo para comprobar hechos. Conservá condiciones exactas, ejemplos, excepciones y alcance. Señalá explícitamente los detalles delegados al implementador.

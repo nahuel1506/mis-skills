@@ -1,7 +1,6 @@
 ---
 name: implementar
-description: Implementa y verifica un pedido directo, una especificación o un ticket manteniendo coherencia arquitectónica e higiene de contexto.
-disable-model-invocation: true
+description: Implementa y verifica una feature, cambio no trivial, especificación o ticket cuidando arquitectura, pruebas y revisión. No usar en preguntas ni retoques triviales de pocas líneas.
 ---
 
 1. **Delimitá alcance y contexto.** Si el usuario referencia un ticket o spec, consultalo, indicá su título y verificá si tiene bloqueos pendientes. Leé solo el código, glosario y ADR necesarios para el alcance (buscá antes de abrir archivos enteros; si hace falta explorar muchas áreas del repo, delegá ese barrido a un subagente de solo lectura con menor razonamiento o un perfil más rápido que ofrezca el entorno, cuando lo permita). Resolvé los detalles locales con criterio propio; frená a consultar solo ante ambigüedades de alcance, contradicciones con un acuerdo/ADR vigente o decisiones difíciles de revertir (nueva dependencia/infraestructura o cambio incompatible de contrato o esquema).

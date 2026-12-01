@@ -1,7 +1,6 @@
 ---
 name: prototipar
-description: Construye un experimento descartable y ejecutable para resolver una duda de diseño, comportamiento técnico o interacción.
-disable-model-invocation: true
+description: Construye un experimento descartable y ejecutable (no código de producción) para validar una duda de diseño, lógica o interfaz. Usar cuando el usuario pida un prototipo o comparar variantes.
 ---
 
 # Prototipo

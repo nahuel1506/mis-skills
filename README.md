@@ -54,7 +54,7 @@ Si una skill se elimina o fusiona en el origen, borrá su carpeta local después
 
 ## Flujo recomendado
 
-Invocá una skill por su nombre según tu entorno (`$nombre` en Codex, `/nombre` en Claude/compatibles). Solo **4 skills** son **Auto** para mantener mínimo el contexto fijo.
+Invocá una skill por su nombre según tu entorno (`$nombre` en Codex, `/nombre` en Claude/compatibles). Las **5 skills Manuales** son modos deliberados de pausa/diálogo (`$aclarar-idea`, `$disenar-solucion`, `$mejorar-arquitectura`, `$retrospectiva`, `$aprender`); las **9 Auto** se activan solas con disparadores claros y también admiten invocación manual.
 
 ```mermaid
 flowchart LR
@@ -71,7 +71,7 @@ No hace falta recorrer todo el flujo ni cambiar de modelo en cada paso: **cambia
 
 | Situación | Flujo sugerido | Tipo de modelo recomendado |
 | --- | --- | --- |
-| **Cambio simple, exploratorio o creativo** | **Sin skill manual** *(solo `AGENTS.md` + las 4 `Auto`)* | Un solo modelo **equilibrado** o **potente** según el caso, dejando al modelo trabajar sin ceremonia extra. |
+| **Cambio simple, exploratorio o creativo** | **Sin invocar skill** *(solo `AGENTS.md` + las `Auto` si aplican)* | Un solo modelo **equilibrado** o **potente** según el caso, dejando al modelo trabajar sin ceremonia extra. |
 | **Pedido claro y acotado** | Directo a `$implementar` | Un solo modelo **equilibrado** (o **potente** si toca lógica delicada/arquitectura) de principio a fin, sin cambiar a mitad de camino. |
 | **Querés definir bien el qué y delegar el cómo** | `$aclarar-idea` → `$implementar` *(pasando por `$especificar` si las rondas fueron largas)* | **Máximo razonamiento** para aclarar el qué y **potente** para implementar (como delegás el diseño técnico, no conviene bajar a un modelo débil). Si las rondas fueron breves, implementá en el mismo hilo para aprovechar el caché; si se extendieron, bajá a spec y abrí sesión limpia. |
 | **Idea clara, falta definir el cómo** | `$disenar-solucion` → `$implementar` | **Máximo razonamiento** para diseñar. Si el cambio es chico, implementalo en el mismo hilo con ese modelo (aprovechás contexto y caché). Si el hilo creció mucho, abrí sesión limpia para implementar. |
@@ -88,10 +88,10 @@ No hace falta recorrer todo el flujo ni cambiar de modelo en cada paso: **cambia
 | --- | --- | --- |
 | [$aclarar-idea](./skills/ingenieria/aclarar-idea/SKILL.md) | Definir **qué** construir por rondas y registrar glosario o ADR si aplica. | Manual |
 | [$disenar-solucion](./skills/ingenieria/disenar-solucion/SKILL.md) | Decidir **cómo** construir con criterio firme sobre código real, contratos y modos de fallo. | Manual |
-| [$prototipar](./skills/ingenieria/prototipar/SKILL.md) | Resolver una duda con un experimento descartable y ejecutable. | Manual |
-| [$especificar](./skills/ingenieria/especificar/SKILL.md) | Bajar acuerdos a una spec verificable y autosuficiente. | Manual |
-| [$dividir-en-tareas](./skills/ingenieria/dividir-en-tareas/SKILL.md) | Dividir una entrega en tickets acotados para sesiones limpias. | Manual |
-| [$implementar](./skills/ingenieria/implementar/SKILL.md) | Construir y verificar un pedido, spec o ticket cuidando arquitectura y contexto. | Manual |
+| [$prototipar](./skills/ingenieria/prototipar/SKILL.md) | Resolver una duda con un experimento descartable y ejecutable. | Auto |
+| [$especificar](./skills/ingenieria/especificar/SKILL.md) | Bajar acuerdos a una spec verificable y autosuficiente. | Auto |
+| [$dividir-en-tareas](./skills/ingenieria/dividir-en-tareas/SKILL.md) | Dividir una entrega en tickets acotados para sesiones limpias. | Auto |
+| [$implementar](./skills/ingenieria/implementar/SKILL.md) | Construir y verificar un pedido, spec o ticket cuidando arquitectura y contexto. | Auto |
 | [$pruebas-primero](./skills/ingenieria/pruebas-primero/SKILL.md) | Desarrollar o corregir con ciclos proporcionales rojo, verde y refactorización. | Auto |
 | [$revisar-codigo](./skills/ingenieria/revisar-codigo/SKILL.md) | Auditar cambios, una rama o un PR contra normas, ADR y requisitos. | Auto |
 | [$diagnosticar-errores](./skills/ingenieria/diagnosticar-errores/SKILL.md) | Aislar la causa de un fallo o regresión con evidencia reproducible. | Auto |
@@ -103,7 +103,7 @@ No hace falta recorrer todo el flujo ni cambiar de modelo en cada paso: **cambia
 | Skill | Categoría | Invocación | Para qué sirve |
 | --- | --- | --- | --- |
 | [$modelar-dominio](./skills/referencias/modelar-dominio/SKILL.md) | Referencia | Auto | Fijar vocabulario del negocio (`GLOSSARY.md`) y norte de decisiones (`docs/adr/`). |
-| [$escribir-para-agentes](./skills/referencias/escribir-para-agentes/SKILL.md) | Referencia | Manual | Crear o auditar `AGENTS.md`, `CLAUDE.md` o skills efectivas sin ruido. |
+| [$escribir-para-agentes](./skills/referencias/escribir-para-agentes/SKILL.md) | Referencia | Auto | Crear o auditar `AGENTS.md`, `CLAUDE.md` o skills efectivas sin ruido. |
 | [$aprender](./skills/aprendizaje/aprender/SKILL.md) | Aprendizaje | Manual | Estudio guiado basado en evidencia y práctica directa. |
 
 <details>
