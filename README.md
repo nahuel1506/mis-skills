@@ -71,6 +71,7 @@ No hace falta recorrer todo el flujo ni cambiar de modelo en cada paso: **cambia
 
 | Situación | Flujo sugerido | Tipo de modelo recomendado |
 | --- | --- | --- |
+| **Cambio simple, exploratorio o creativo** | **Sin skill manual** *(solo `AGENTS.md` + las 4 `Auto`)* | Un solo modelo **equilibrado** o **potente** según el caso, dejando al modelo trabajar sin ceremonia extra. |
 | **Pedido claro y acotado** | Directo a `$implementar` | Un solo modelo **equilibrado** (o **potente** si toca lógica delicada/arquitectura) de principio a fin, sin cambiar a mitad de camino. |
 | **Querés definir bien el qué y delegar el cómo** | `$aclarar-idea` → `$implementar` *(pasando por `$especificar` si las rondas fueron largas)* | **Máximo razonamiento** para aclarar el qué y **potente** para implementar (como delegás el diseño técnico, no conviene bajar a un modelo débil). Si las rondas fueron breves, implementá en el mismo hilo para aprovechar el caché; si se extendieron, bajá a spec y abrí sesión limpia. |
 | **Idea clara, falta definir el cómo** | `$disenar-solucion` → `$implementar` | **Máximo razonamiento** para diseñar. Si el cambio es chico, implementalo en el mismo hilo con ese modelo (aprovechás contexto y caché). Si el hilo creció mucho, abrí sesión limpia para implementar. |
@@ -109,7 +110,7 @@ No hace falta recorrer todo el flujo ni cambiar de modelo en cada paso: **cambia
 | Si instalás… | Incluí también… |
 | --- | --- |
 | `aclarar-idea` o `disenar-solucion` | `modelar-dominio` si registrás glosario o ADR |
-| `implementar` | `pruebas-primero` y `revisar-codigo` |
+| `implementar` | `pruebas-primero` y `revisar-codigo` (y `modelar-dominio` si registrás ADR) |
 | `diagnosticar-errores` | `pruebas-primero` y `revisar-codigo` si aplicás y revisás la corrección |
 
 </details>

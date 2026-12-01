@@ -6,7 +6,7 @@ Parte específica de [escribir-para-agentes](SKILL.md) para instrucciones de rep
 
 - **Precedencia y alcance:** reglas no negociables del repo (estética, aislamiento, ramas/commits) y qué prevalece frente a skills externas o globales.
 - **Invariantes y fronteras no evidentes:** separación de capas, restricciones que no se ven a simple vista o excepciones deliberadas.
-- **Punteros con disparador claro:** enlaces breves (`Cuándo abrirlo → ruta#ancla`) a glosario, ADR, guía de verificación, diseño visual, mapa de arquitectura o guías de área.
+- **Punteros con disparador claro:** enlaces breves (`Cuándo abrirlo → ruta#ancla`) a glosario, ADR, guía de verificación, diseño visual o guías de área. En repos medianos o grandes, un **mapa/índice liviano de módulos y reglas** (como `architecture/README.md`) evita que cada sesión limpia re-escanee todo el repo desde cero.
 
 ## Qué conviene sacar del `AGENTS.md` raíz
 

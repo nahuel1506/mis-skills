@@ -12,7 +12,7 @@ Creá `docs/adr/` solo cuando haga falta registrar el primer ADR.
 {Entre una y tres oraciones: cuál es el contexto, qué decidimos y por qué.}
 ```
 
-Eso es todo. Un ADR puede consistir en un solo párrafo. Lo valioso es registrar **qué** se decidió y **por qué**, no completar secciones innecesarias.
+Eso es todo. Un ADR puede consistir en un solo párrafo. Lo valioso es registrar **qué** se decidió y **por qué**, no completar secciones innecesarias. Evitá rutas de archivos, nombres de clases/métodos o fragmentos de código que caduquen al refactorizar; expresá la decisión, sus límites y el motivo en términos de arquitectura y dominio.
 
 ## Secciones opcionales
 
