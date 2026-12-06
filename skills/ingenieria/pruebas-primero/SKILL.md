@@ -13,7 +13,7 @@ Reutilizá el límite acordado, la política de verificación documentada en el 
 
 ## Ciclo proporcional al riesgo
 
-- **Lógica compleja, casos límite delicados o bugs:** avanzá un comportamiento pequeño a la vez.
+- **Lógica compleja, casos límite delicados o bugs:** avanzá un comportamiento pequeño a la vez; cuando varias rutas compartan estado o persistencia, incluí secuencias que combinen operaciones distintas en casos límite.
 - **Flujos claros con criterios definidos:** agrupá pruebas por criterio o recorrido para evitar rondas redundantes de compilación y ejecución.
 
 1. **Rojo.** Escribí primero las pruebas del incremento y ejecutalas; confirmá que fallen por el motivo correcto (si ya pasan, verificá si el comportamiento ya existe o si la prueba no distingue el caso).
