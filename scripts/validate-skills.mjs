@@ -67,10 +67,15 @@ const allFiles = walk(skillsRoot);
 const skillFiles = allFiles.filter((f) => path.basename(f) === 'SKILL.md');
 const skills = new Map();
 
+if (!skillFiles.length) fail('No se encontraron skills en skills/<nombre>/SKILL.md');
+
 for (const skillFile of skillFiles) {
   const relPath = path.relative(root, skillFile).replaceAll('\\', '/');
   const dir = path.dirname(skillFile);
   const folderName = path.basename(dir);
+  if (path.dirname(dir) !== skillsRoot) {
+    fail(`Ruta inválida: ${relPath}. Usá skills/<nombre>/SKILL.md, sin categorías.`);
+  }
   const content = fs.readFileSync(skillFile, 'utf8');
   const fm = parseFrontmatter(content);
 
