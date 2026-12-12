@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 Delimitá la idea, las reglas de negocio, los casos límite y el alcance armando un árbol de decisiones. Cada ronda cubre la **frontera** (preguntas que ya se pueden responder con los hechos disponibles); dejá para la siguiente ronda las que dependan de respuestas pendientes. Recalculá la frontera con cada respuesta y retomá solo los acuerdos afectados si aparece una contradicción. Si el usuario pide avanzar pregunta por pregunta, seguí ese ritmo.
 
-Comprobá hechos en el código o la documentación del repo antes de preguntar lo que ya está resuelto (delegá investigaciones amplias a un subagente de solo lectura con menor razonamiento o un perfil más rápido que ofrezca el entorno, si lo permite). Si decidir requiere observar un comportamiento, explicá qué evidencia resolvería la duda y dejala abierta hasta tenerla.
+Comprobá los hechos en el código o la documentación antes de preguntar. Si la investigación es amplia, podés delegar lecturas independientes cuando el entorno lo permita y ahorre trabajo. Si decidir requiere observar un comportamiento, explicá qué evidencia resolvería la duda y dejala abierta hasta tenerla.
 
 ## 2. Formulá preguntas fáciles de responder
 
@@ -34,4 +34,4 @@ Incluí una vista visual sobria (Mermaid o esquema compacto por defecto; UI inte
 
 Cuando la frontera quede vacía (o el usuario quiera cerrar), resumí los acuerdos con sus condiciones, excepciones y dudas abiertas, y verificá que coincidan con lo que entendió.
 
-Antes de cerrar, **evaluá proactivamente** aplicando `modelar-dominio` si surgieron términos nuevos de dominio o decisiones que ameriten crear, actualizar o eliminar un ADR existente; si corresponde, proponé los términos o el borrador breve del ADR para confirmar si se guardan ahora (no esperes a que el usuario lo pida). Al registrar, indicá qué documentos se actualizaron y qué acuerdos quedaron en el chat. Pasá a diseñar (`disenar-solucion`), especificar (`especificar`) o `implementar` solo cuando el usuario lo pida.
+Antes de cerrar, aplicá `$modelar-dominio` para evaluar si surgieron términos nuevos o decisiones que ameriten crear, actualizar o retirar un ADR. Si corresponde, proponé los términos o el borrador breve del ADR y confirmá si se guardan ahora. Al registrar, indicá qué documentos se actualizaron y qué acuerdos quedaron en el chat. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo cuando el usuario lo pida.

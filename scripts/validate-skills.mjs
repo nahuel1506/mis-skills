@@ -1,164 +1,145 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import process from 'node:process';
-
-const root = process.cwd();
-const skillsRoot = path.join(root, 'skills');
-const readmePath = path.join(root, 'README.md');
+import { marked } from 'marked';
+import { parse } from 'yaml';
 
 const errors = [];
-
-function fail(msg) {
-  errors.push(msg);
-}
-
-function walk(dir) {
-  const results = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...walk(full));
-    } else {
-      results.push(full);
-    }
-  }
-  return results;
-}
-
-function parseFrontmatter(content) {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return null;
-  const block = match[1];
-  const fields = {};
-  for (const line of block.split(/\r?\n/)) {
-    const kv = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
-    if (kv) {
-      fields[kv[1]] = kv[2].trim().replace(/^["']|["']$/g, '');
-    }
-  }
-  return fields;
-}
-
-function stripCode(markdown) {
-  return markdown
-    .replace(/```[\s\S]*?```/g, '')
-    .replace(/`[^`\r\n]*`/g, '');
-}
-
-function checkRelativeLinks(filePath) {
-  const relFile = path.relative(root, filePath).replaceAll('\\', '/');
-  const text = stripCode(fs.readFileSync(filePath, 'utf8'));
-  const linkRegex = /\[[^\]]+\]\(([^)]+)\)/g;
-  for (const match of text.matchAll(linkRegex)) {
-    const rawHref = match[1].trim();
-    if (/^(https?:|mailto:|#)/i.test(rawHref)) continue;
-    const cleanHref = rawHref.split('#')[0];
-    if (!cleanHref) continue;
-    const resolved = path.resolve(path.dirname(filePath), cleanHref);
-    if (!fs.existsSync(resolved)) {
-      fail(`Enlace roto en ${relFile}: ${rawHref}`);
-    }
-  }
-}
-
-// 1. Discover and validate every SKILL.md
-const allFiles = walk(skillsRoot);
-const skillFiles = allFiles.filter((f) => path.basename(f) === 'SKILL.md');
 const skills = new Map();
+const documents = new Map();
+const read = file => fs.readFileSync(file, 'utf8');
+const isMap = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
-if (!skillFiles.length) fail('No se encontraron skills en skills/<nombre>/SKILL.md');
-
-for (const skillFile of skillFiles) {
-  const relPath = path.relative(root, skillFile).replaceAll('\\', '/');
-  const dir = path.dirname(skillFile);
-  const folderName = path.basename(dir);
-  if (path.dirname(dir) !== skillsRoot) {
-    fail(`Ruta inválida: ${relPath}. Usá skills/<nombre>/SKILL.md, sin categorías.`);
+function parseYaml(text, file) {
+  try {
+    const value = parse(text, { maxAliasCount: 0 });
+    if (!isMap(value)) throw new Error('Se esperaba un mapa de campos');
+    return value;
+  } catch (err) {
+    errors.push(`YAML inválido en ${file}: ${err.message}`);
+    return {};
   }
-  const content = fs.readFileSync(skillFile, 'utf8');
-  const fm = parseFrontmatter(content);
+}
 
-  if (!fm) {
-    fail(`Frontmatter faltante o inválido en ${relPath}`);
-    continue;
+function checkModeKey(obj, key, expectedPath, file, prefix = '') {
+  if (!isMap(obj)) return;
+  for (const [k, value] of Object.entries(obj)) {
+    const location = prefix + k;
+    if (k === key) {
+      if (location !== expectedPath) errors.push(`${file}: ${key} debe estar en ${expectedPath}`);
+      if (typeof value !== 'boolean') errors.push(`${file}: ${key} debe ser booleano`);
+    }
+    checkModeKey(value, key, expectedPath, file, location + '.');
   }
-  if (!fm.name) {
-    fail(`Falta 'name' en el frontmatter de ${relPath}`);
-  } else if (fm.name !== folderName) {
-    fail(`'name' (${fm.name}) no coincide con la carpeta (${folderName}) en ${relPath}`);
-  }
-  if (!fm.description) {
-    fail(`Falta 'description' en el frontmatter de ${relPath}`);
-  }
+}
 
-  const manualInMd = fm['disable-model-invocation'] === 'true';
+function register(file, text) {
+  const name = path.basename(path.dirname(file));
+  if (file !== `skills/${name}/SKILL.md` || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || name.length > 64) {
+    errors.push(`Ruta inválida: ${file}. Usá skills/<nombre>/SKILL.md, sin categorías.`);
+    return;
+  }
+  const header = text.match(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
+  if (!header) {
+    errors.push(`Falta la cabecera en ${file}`);
+    return;
+  }
+  const meta = parseYaml(header[1], file);
+  if (meta.name !== name) errors.push(`${file}: 'name' debe coincidir con la carpeta '${name}'`);
+  if (typeof meta.description !== 'string' || !meta.description.trim()) {
+    errors.push(`${file}: falta una 'description' válida`);
+  }
+  checkModeKey(meta, 'disable-model-invocation', 'disable-model-invocation', file);
+  const manual = meta['disable-model-invocation'] === true;
+  skills.set(name, { file, mode: manual ? 'Manual' : 'Auto' });
+  documents.set(file, text.slice(header[0].length));
 
-  // 2. Check parity with agents/openai.yaml
-  const yamlPath = path.join(dir, 'agents', 'openai.yaml');
-  if (!fs.existsSync(yamlPath)) {
-    fail(`Falta agents/openai.yaml para la skill '${folderName}'`);
-  } else {
-    const yaml = fs.readFileSync(yamlPath, 'utf8');
-    const manualInYaml = /allow_implicit_invocation:\s*false\b/.test(yaml);
-    if (manualInMd !== manualInYaml) {
-      fail(
-        `Desfase de invocación en '${folderName}': SKILL.md (${manualInMd ? 'Manual' : 'Auto'}) != agents/openai.yaml (${manualInYaml ? 'Manual' : 'Auto'})`
-      );
+  const config = `skills/${name}/agents/openai.yaml`;
+  if (!fs.existsSync(config)) {
+    errors.push(`Falta ${config}`);
+    return;
+  }
+  const agent = parseYaml(read(config), config);
+  if ('policy' in agent && !isMap(agent.policy)) errors.push(`${config}: 'policy' debe ser un mapa`);
+  checkModeKey(agent, 'allow_implicit_invocation', 'policy.allow_implicit_invocation', config);
+  if (manual !== (agent.policy?.allow_implicit_invocation === false)) {
+    errors.push(`Desfase de invocación entre ${file} y ${config}`);
+  }
+}
+
+function reference(name, file) {
+  if (!skills.has(name)) errors.push(`${file}: referencia a una skill inexistente '${name}'`);
+}
+
+function checkLinks(file, tokens) {
+  marked.walkTokens(tokens, token => {
+    if (token.type === 'link' || token.type === 'image') {
+      const href = token.href.split(/[?#]/)[0];
+      if (!href || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+      const target = path.resolve(path.dirname(file), href);
+      if (!fs.existsSync(target)) errors.push(`Enlace roto en ${file}: ${token.href}`);
+    }
+    // Las referencias nuevas usan $nombre. Conservá las formas directas del catálogo anterior.
+    if (token.type === 'codespan' && /^\$[\w-]+$/.test(token.text)) {
+      reference(token.text.slice(1), file);
+    }
+    for (const [i, part] of (token.tokens ?? []).entries()) {
+      if (part.type !== 'codespan' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(part.text)) continue;
+      const previous = token.tokens[i - 1]?.text ?? '';
+      if (/\bskill\s+$/i.test(previous) || (part.text.includes('-') && /\baplicá\s+$/i.test(previous))) {
+        reference(part.text, file);
+      }
+    }
+  });
+}
+
+function checkCatalog(tokens) {
+  const listed = new Set();
+  for (const table of tokens.filter(t => t.type === 'table')) {
+    const columns = table.header.map(h => h.text);
+    if (columns[0] === 'Si instalás…') {
+      marked.walkTokens([table], token => {
+        if (token.type === 'codespan') reference(token.text, 'README.md');
+      });
+    }
+    if (columns[0] !== 'Skill') continue;
+    const mode = columns.indexOf('Invocación');
+    for (const row of table.rows) {
+      const link = row[0].tokens.find(token => token.type === 'link');
+      const name = link?.text.slice(1);
+      const skill = skills.get(name);
+      if (!skill || link.text !== '$' + name || link.href !== './' + skill.file || listed.has(name)) {
+        errors.push(`README.md: entrada de catálogo inválida o duplicada '${row[0].text}'`);
+        continue;
+      }
+      if (row[mode]?.text !== skill.mode) errors.push(`README.md: '${name}' debe figurar como ${skill.mode}`);
+      listed.add(name);
     }
   }
-
-  skills.set(folderName, { relPath, manual: manualInMd });
-}
-
-// 3. Validate README.md coverage and invocation parity
-const readme = fs.readFileSync(readmePath, 'utf8');
-
-for (const [name, info] of skills) {
-  const expectedLink = `./${info.relPath}`;
-  if (!readme.includes(expectedLink)) {
-    fail(`La skill '${name}' (${expectedLink}) no figura enlazada en README.md`);
+  for (const name of skills.keys()) {
+    if (!listed.has(name)) errors.push(`README.md: falta '${name}' en el catálogo`);
   }
 }
 
-// Check Manual/Auto column in README tables (both 3-col and 4-col tables)
-const tableRowRegex = /^\|\s*\[\$([a-z0-9-]+)\]\(([^)]+)\)\s*\|[^|]+\|\s*(Manual|Auto)\s*\|/gm;
-for (const match of readme.matchAll(tableRowRegex)) {
-  const [, name, , invocation] = match;
-  const skill = skills.get(name);
-  if (!skill) {
-    fail(`README.md lista una skill inexistente en el catálogo: '${name}'`);
-    continue;
-  }
-  const expected = skill.manual ? 'Manual' : 'Auto';
-  if (invocation !== expected) {
-    fail(`Desfase en README.md para '${name}': figura '${invocation}' pero SKILL.md es '${expected}'`);
-  }
+for (const entry of fs.readdirSync('skills', { recursive: true, withFileTypes: true })) {
+  if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+  const file = path.join(entry.parentPath, entry.name).replaceAll('\\', '/');
+  if (entry.name === 'SKILL.md') register(file, read(file));
+  else documents.set(file, read(file));
+}
+if (!skills.size) errors.push('No se encontraron skills en skills/<nombre>/SKILL.md');
+
+documents.set('README.md', read('README.md'));
+for (const [file, text] of documents) {
+  const tokens = marked.lexer(text);
+  checkLinks(file, tokens);
+  if (file === 'README.md') checkCatalog(tokens);
 }
 
-// Check skill names listed in README Dependencias table
-const depsMatch = readme.match(/<summary>Dependencias al instalar por nombre<\/summary>([\s\S]*?)<\/details>/);
-if (depsMatch) {
-  for (const match of depsMatch[1].matchAll(/`([a-z0-9-]+)`/g)) {
-    const depSkill = match[1];
-    if (!skills.has(depSkill)) {
-      fail(`README.md (Dependencias) referencia una skill inexistente: '${depSkill}'`);
-    }
-  }
+if (errors.length) {
+  console.error(`Validación fallida (${errors.length}):`);
+  for (const error of errors) console.error('  - ' + error);
+  process.exitCode = 1;
+} else {
+  console.log(`OK: ${skills.size} skills validadas (YAML, invocación, catálogo, referencias y enlaces).`);
 }
-
-// 4. Validate relative links in README.md and all markdown files under skills/
-checkRelativeLinks(readmePath);
-for (const mdFile of allFiles.filter((f) => f.endsWith('.md'))) {
-  checkRelativeLinks(mdFile);
-}
-
-if (errors.length > 0) {
-  console.error(`Validación fallida (${errors.length} error${errors.length === 1 ? '' : 'es'}):`);
-  for (const err of errors) {
-    console.error(`  - ${err}`);
-  }
-  process.exit(1);
-}
-
-console.log(`OK: ${skills.size} skills validadas (frontmatter, paridad SKILL.md/openai.yaml/README y enlaces).`);

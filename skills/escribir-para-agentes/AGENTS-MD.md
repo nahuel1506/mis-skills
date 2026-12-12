@@ -1,6 +1,6 @@
 # Guía práctica para `AGENTS.md` y `CLAUDE.md`
 
-Parte específica de [escribir-para-agentes](SKILL.md) para instrucciones de repositorio. El `AGENTS.md` raíz paga **carga de contexto permanente** en todos los turnos: cada línea debe evitar un error real o apuntar a dónde encontrar la verdad.
+Parte específica de [escribir-para-agentes](SKILL.md) para instrucciones de repositorio. El agente puede cargar las instrucciones de la raíz en muchas tareas distintas. Reservá ese espacio para evitar errores reales y señalar dónde consultar los detalles.
 
 ## Qué entra en el `AGENTS.md` raíz
 

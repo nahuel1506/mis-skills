@@ -8,7 +8,7 @@ description: Divide una spec, plan o entrega en tickets verificables y autosufic
 Usá la conversación o leé la spec/plan indicado; consultá el código solo si hace falta para entender bloqueos o verificación.
 
 - **Entregas verticales y acotadas:** cada ticket entrega un resultado verificable por separado (incluyendo las capas necesarias) y debe ser lo bastante acotado como para implementarse y verificarse en **una sola sesión limpia** sin inflar el contexto. Un solo ticket alcanza si dividirlo deja piezas que solo se comprueban juntas.
-- **Autosuficiencia:** conservá en cada ticket sus criterios exactos, condiciones, excepciones, referencias a la spec/ADR, contratos y archivos/puntos de entrada relevantes para tomarlo desde un chat nuevo sin leer esta conversación. Comprobá que el conjunto cubra toda la spec.
+- **Autosuficiencia:** conservá en cada ticket sus criterios exactos, condiciones, excepciones, referencias a la spec/ADR, contratos y archivos/puntos de entrada relevantes para tomarlo desde un chat nuevo sin leer esta conversación. Comprobá que el conjunto cubra toda la spec. Cuando una garantía dependa de varios tickets, asigná la verificación conjunta al que ya pueda comprobarla.
 - **Bloqueos reales:** declará solo dependencias verdaderas. Si hace falta una refactorización preparatoria, ponela como ticket previo explicando qué desbloquea.
 - **Migraciones amplias:** cuando un cambio mecánico no quepa en recorridos completos, usá expandir → migrar por lotes → contraer, con un ticket final de integración si los lotes comparten rama.
 

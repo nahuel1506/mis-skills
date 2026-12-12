@@ -23,31 +23,39 @@ Cada skill vive en `skills/<nombre>/` con sus referencias y configuración. Si l
 
 ## Cómo combinarlas
 
-Invocá una skill por su nombre según tu entorno (`$nombre` en Codex, `/nombre` en Claude/compatibles). Las **5 skills Manuales** se eligen expresamente (`$aclarar-idea`, `$disenar-solucion`, `$mejorar-arquitectura`, `$retrospectiva`, `$aprender`). Las **9 Auto** pueden activarse según el pedido y también admiten invocación manual.
+Usá `$implementar` en Codex o `/implementar` en Claude Code y Antigravity. Dentro de la colección, el prefijo `$` identifica otra skill. Podés pedir la tarea en lenguaje natural si admite activación automática.
+
+El catálogo refleja la configuración de Codex y Claude Code. Las **5 manuales** se eligen explícitamente. Las **9 automáticas** también admiten invocación manual. Antigravity documenta ambos modos de uso, pero no garantiza el mismo bloqueo de activación automática. Consultá [cómo funciona cada agente](./skills/escribir-para-agentes/SKILL-MECHANICS.md).
 
 ```mermaid
 flowchart LR
-    A["QUÉ: $aclarar-idea"] --> B["CÓMO: $disenar-solucion"]
-    A -. "si delegás el cómo" .-> D["$implementar (pruebas-primero + revisar-codigo)"]
-    B <--> P["Validar: $prototipar"]
-    B --> C["$especificar / $dividir-en-tareas"]
-    C -. "sesión limpia por ticket" .-> D
+    A["$aclarar-idea"] --> B["$disenar-solucion"]
+    A -. "diseño delegado" .-> D["$implementar"]
+    B <--> P["$prototipar"]
+    B --> D
+    B -. "si hace falta" .-> C["$especificar"]
+    C --> D
+    C -.-> T["$dividir-en-tareas"] --> D
+    D -. "cambio de comportamiento" .-> E["$pruebas-primero"]
+    D --> F["$revisar-codigo"]
 ```
 
 ### Cómo elegir flujo y tipo de modelo
 
-Podés entrar en cualquier paso según lo que necesites. Elegí el modelo según la dificultad y el riesgo de la tarea. Al cambiar de modelo o de nivel de razonamiento, tené en cuenta el contexto que se puede reutilizar y el costo de corregir errores.
+Podés entrar en cualquier paso y terminar ahí. El flujo depende de lo que quieras delegar.
 
-| Situación | Flujo sugerido | Tipo de modelo recomendado |
-| --- | --- | --- |
-| **Cambio simple, exploratorio o creativo** | **Sin invocar skill** *(solo `AGENTS.md` + las `Auto` si aplican)* | Un solo modelo **equilibrado** o **potente** según el caso, dejando al modelo trabajar sin ceremonia extra. |
-| **Pedido claro y acotado** | Directo a `$implementar` | Un solo modelo **equilibrado** (o **potente** si toca lógica delicada/arquitectura) de principio a fin, sin cambiar a mitad de camino. |
-| **Querés definir bien el qué y delegar el cómo** | `$aclarar-idea` → `$implementar` *(pasando por `$especificar` si las rondas fueron largas)* | **Máximo razonamiento** para aclarar el qué y **potente** para implementar (como delegás el diseño técnico, no conviene bajar a un modelo débil). Si las rondas fueron breves, implementá en el mismo hilo para aprovechar el caché; si se extendieron, bajá a spec y abrí sesión limpia. |
-| **Idea clara, falta definir el cómo** | `$disenar-solucion` → `$implementar` | **Máximo razonamiento** para diseñar. Si el cambio es chico, implementalo en el mismo hilo con ese modelo (aprovechás contexto y caché). Si el hilo creció mucho, abrí sesión limpia para implementar. |
-| **Idea verde o entrega grande** | `$aclarar-idea` → `$disenar-solucion` → `$especificar` / `$dividir-en-tareas` → `$implementar` | **Máximo razonamiento** para aclarar, diseñar y dividir. Después, **una sesión limpia por ticket**, eligiendo modelo según la dificultad real de ese ticket (rápido/equilibrado para cambios mecánicos o directos; potente para lógica compleja, concurrencia o arquitectura). |
-| **Bug difícil o auditoría** | `$diagnosticar-errores` / `$mejorar-arquitectura` | **Máximo razonamiento** en el hilo principal, delegando barridos amplios a subagentes de solo lectura (con menor razonamiento o perfil más rápido si el entorno lo ofrece). |
+| Situación | Flujo posible |
+| --- | --- |
+| Retoque trivial o consulta | Pedilo directamente. |
+| Cambio definido | `$implementar` |
+| Querés definir el producto y delegar la solución | `$aclarar-idea` → `$implementar` |
+| Querés participar en el diseño | `$disenar-solucion`, con `$prototipar` si necesitás observar una alternativa |
+| Entrega grande | `$aclarar-idea` → `$disenar-solucion` → `$especificar` → `$dividir-en-tareas` → `$implementar` por ticket |
+| Investigar un fallo o evaluar mejoras | `$diagnosticar-errores` para un síntoma, `$mejorar-arquitectura` para la estructura o `$retrospectiva` para el proceso |
 
-> Las skills no exigen modo Orchestrator ni nombres fijos de modelo: cuando tu entorno permite elegir perfil para subagentes, usá **menor razonamiento o un perfil más rápido** en barridos de lectura y reservá **capacidad equivalente** para segunda opinión o revisiones críticas.
+Para tareas claras con comprobaciones fiables, empezá con un modelo equilibrado. Priorizá más capacidad de razonamiento si hay incertidumbre, consecuencias costosas o pocas formas de detectar errores. Una línea de permisos puede merecer más atención que una migración mecánica de muchos archivos.
+
+Conservá el hilo mientras el contexto ayude. Si acumulaste alternativas descartadas o vas a cambiar de modelo, una especificación o un ticket autosuficiente permite retomar en una sesión limpia. Delegá solo si la lectura en paralelo o una segunda opinión justifican el costo de coordinación. Elegí la capacidad según la dificultad de cada encargo.
 
 ## Catálogo
 
@@ -92,8 +100,13 @@ En el `AGENTS.md` de cada proyecto conviene declarar solo lo no evidente: separa
 
 ## Validar la colección
 
-Antes de publicar cambios en este repositorio:
+Solo para mantener este repo, usá Node.js 22 o posterior. La instalación de las skills sigue siendo independiente.
 
 ```bash
-node scripts/validate-skills.mjs
+npm ci --ignore-scripts
+npm test
 ```
+
+En PowerShell podés usar `npm.cmd`. Para repetir solo la validación de la colección, ejecutá `npm run validate`. La CI verifica las pruebas del validador, la configuración, el catálogo, los enlaces y las referencias entre skills. El validador de esta colección admite los campos de Claude Code que el validador genérico de Codex marca como desconocidos.
+
+Para comparar versiones o modelos, usá los [casos de comportamiento](./evals/README.md). La CI no llama a modelos.

@@ -1,0 +1,12 @@
+{
+  "name": "mis-skills",
+  "private": true,
+  "scripts": {
+    "validate": "node scripts/validate-skills.mjs",
+    "test": "node --test && npm run validate"
+  },
+  "devDependencies": {
+    "marked": "18.4.1",
+    "yaml": "2.9.1"
+  }
+}

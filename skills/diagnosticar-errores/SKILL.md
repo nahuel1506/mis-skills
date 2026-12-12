@@ -5,7 +5,7 @@ description: Diagnostica errores difíciles y regresiones de rendimiento a parti
 
 # Diagnóstico de errores
 
-Consultá solo el código, glosario y ADR relevantes (delegá barridos amplios de logs o archivos a un subagente de solo lectura con menor razonamiento o un perfil más rápido que ofrezca el entorno, si lo permite, para mantener enfocado el hilo principal). Un diagnóstico puede terminar con evidencia y una causa confirmada o pendiente; aplicá la corrección solo si el usuario la pidió y continuá hasta verificarla o explicar qué impide hacerlo.
+Consultá el código, glosario y ADR relevantes. Si el volumen de logs o archivos dificulta el diagnóstico, considerá delegar lecturas independientes cuando el entorno lo permita y el beneficio compense la coordinación. Un diagnóstico puede terminar con evidencia y una causa confirmada o pendiente. Aplicá la corrección solo si el usuario la pidió y continuá hasta verificarla o explicar qué impide hacerlo.
 
 ## 1. Obtené una señal del fallo
 
@@ -26,14 +26,14 @@ Protegé credenciales y datos sensibles al capturar o citar evidencias; usá dat
 
 Si tenés una reproducción, reducí las entradas, consumidores o pasos hasta conservar lo que activa el fallo. Volvé a ejecutar la señal al simplificar el escenario. Conservá también el escenario original para comprobar el resultado final.
 
-Si la causa todavía está abierta, formulá las hipótesis plausibles con una predicción verificable para cada una. Elegí primero la comprobación que mejor las distinga. Modificá una variable por vez cuando eso permita atribuir el resultado. Si dos hipótesis consecutivas fallan, frená antes de seguir probando parches: cuestioná tus supuestos o, si el entorno permite subagentes **de solo lectura y capacidad equivalente**, contrastá la evidencia en un contexto limpio. Si usás instrumentación temporal, hacela fácil de localizar y retirar.
+Si la causa todavía está abierta, formulá hipótesis plausibles con una predicción verificable para cada una. Elegí primero la comprobación que mejor las distinga y aislá variables cuando ayude a atribuir el resultado. Si las comprobaciones dejan de aportar información, frená los parches, revisá tus supuestos y buscá una señal que permita descartar explicaciones. Una segunda opinión independiente de solo lectura puede ayudar si el entorno lo permite. Si usás instrumentación temporal, hacela fácil de localizar y retirar.
 
 Si no podés reproducir el fallo, seguí con la evidencia disponible. Distinguí qué observaste, qué explicaciones siguen siendo plausibles y qué comprobación permitiría distinguirlas. Si falta información, pedí el dato concreto. Presentá la causa como confirmada cuando la evidencia alcance para sostenerla.
 
 ## 3. Corregí y verificá cuando corresponda
 
-Si el usuario pidió corregir el fallo: si existe un punto de prueba que ejercita el patrón real, usá `pruebas-primero` para incorporar primero una regresión y luego aplicar la corrección respaldada por la evidencia (una prueba de un solo consumidor puede quedarse corta cuando el fallo depende de la interacción entre varios). Si falta un punto de prueba adecuado, aplicá el cambio respaldado por la evidencia y explicá qué garantía queda sin automatizar y qué señal sí pudiste comprobar.
+Si el usuario pidió corregir el fallo: si existe un punto de prueba que ejercita el patrón real, usá `$pruebas-primero` para incorporar primero una regresión y luego aplicar la corrección respaldada por la evidencia (una prueba de un solo consumidor puede quedarse corta cuando el fallo depende de la interacción entre varios). Si falta un punto de prueba adecuado, aplicá el cambio respaldado por la evidencia y explicá qué garantía queda sin automatizar y qué señal sí pudiste comprobar.
 
 Volvé a ejecutar el escenario original o compará la evidencia disponible después del cambio bajo condiciones equivalentes. Retirá la instrumentación temporal que agregaste.
 
-Cerrá con el síntoma, la evidencia sobre la causa, las comprobaciones realizadas y lo que quedó pendiente. Si el usuario pidió aplicar la corrección, revisá los cambios con `revisar-codigo` y creá un commit solo si el usuario lo pide o el flujo del repositorio lo establece.
+Cerrá con el síntoma, la evidencia sobre la causa, las comprobaciones realizadas y lo que quedó pendiente. Si el usuario pidió aplicar la corrección, revisá los cambios con `$revisar-codigo` y creá un commit solo si el usuario lo pide o el flujo del repositorio lo establece.

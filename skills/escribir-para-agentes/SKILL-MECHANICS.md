@@ -1,24 +1,26 @@
-# Funcionamiento de las skills
+# Descubrimiento e invocación de skills
 
-Esta es la parte específica de [`escribir-para-agentes`](SKILL.md) para documentos que son skills: qué cambia en el frontmatter, cómo elegir el tipo de invocación y qué son las skills de encaminamiento (*router*). Las reglas generales de escritura están en `SKILL.md`.
+Usá esta referencia al crear o cambiar una skill. Los criterios generales de escritura están en [la guía principal](SKILL.md).
 
-## Invocación
+## Elegí el modo según la intención
 
-Hay dos opciones, con distintos costos de contexto y de esfuerzo para el usuario:
+- **Automática.** Conviene cuando el pedido permite reconocer la tarea o cuando otra skill la necesita. Sigue disponible por nombre. Abrí la descripción con la acción y la situación que la distingue. Agregá exclusiones breves si hay confusiones reales con otra tarea.
+- **Manual.** Conviene cuando la persona debe elegir explícitamente ese flujo. Describí el resultado en una línea. Si otra skill quiere pasar a esa etapa, sugerí la opción y dejá la decisión al usuario.
 
-- Una skill de **invocación por el modelo** conserva `description`, de modo que el agente pueda activarla por su cuenta y otras skills puedan llegar a ella. El usuario también puede escribir su nombre: permitir invocación automática **no** elimina la invocación manual. La descripción es el puntero de contexto de nivel superior de la skill y se mantiene cargada siempre: se paga una carga permanente de contexto a cambio de poder descubrirla. Una skill invocable por el modelo cuyo contenido sea solo material de referencia también puede centralizar referencias compartidas: otras skills pueden llamarla. Redactá una descripción dirigida al modelo que incluya las situaciones de activación (siguiendo las reglas para punteros de `SKILL.md`).
-- Una skill de **invocación por el usuario** queda fuera del descubrimiento automático: solo la puede ejecutar quien escriba su nombre, y ninguna otra skill puede invocarla. No añade carga de contexto permanente, pero obliga al usuario a recordar que existe. Su `description` pasa a estar dirigida a la persona y debe ser un resumen de una línea, sin listas de activadores. Si otra skill necesita derivar a una skill manual, debe sugerirle al usuario invocarla (o expresar directamente en una línea el comportamiento mínimo necesario), sin asumir que puede cargarla automáticamente.
+La disponibilidad de una skill, la lectura de sus instrucciones y el cumplimiento de su objetivo son cosas distintas. El contexto inicial y los límites de las descripciones dependen del agente, de su configuración y de las demás skills instaladas.
 
-En esta colección, mantené el mismo modo en ambos agentes. Para una skill manual, Claude Code usa `disable-model-invocation: true` en la cabecera de `SKILL.md`. Codex usa `allow_implicit_invocation: false` dentro de `policy` en `agents/openai.yaml`. Para permitir la invocación automática, omití esos campos en sus respectivos archivos.
+## Configuración por agente
 
-Elegí la invocación por el modelo solo cuando el agente deba poder activar la skill por sí mismo o cuando otra skill necesite usarla. Si siempre se activa manualmente, hacela invocable por el usuario y evitá ocupar contexto.
+| Agente | Ejemplo de uso explícito | Cómo limitar la activación automática |
+| --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `$disenar-solucion` | `allow_implicit_invocation: false` dentro de `policy` en `agents/openai.yaml`. |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `/disenar-solucion` | `disable-model-invocation: true` en la cabecera de `SKILL.md`. |
+| [Antigravity](https://antigravity.google/docs/skills/) | `/disenar-solucion` | La documentación describe selección por nombre y descripción. No especifica un control equivalente de uso exclusivamente manual. Verificá el comportamiento en la versión de destino. |
 
-Las referencias compartidas que necesitan dos skills exclusivamente manuales no pueden vivir en ninguna de ellas: al carecer de descripciones accesibles, no pueden llamarse entre sí. Colocá esa referencia en un archivo normal fuera del sistema de skills, al que ambas puedan apuntar.
+En esta colección, mantené el mismo modo en Codex y Claude Code. Para la selección automática omití los dos campos de control. En Codex las descripciones pueden acortarse y algunas entradas pueden quedar fuera de la lista inicial si se agota el presupuesto de contexto.
 
-## Separación según la invocación
+## Referencias y comprobación
 
-Esta es la regla de separación por activación (la separación por secuencia está en `SKILL.md`): extraé una skill invocable por el modelo cuando exista una expresión o intención diferenciada que deba activarla por sí sola (algo que realmente uses en tus pedidos), o cuando otra skill deba llegar a ella. Una descripción nueva ocupa contexto permanente, por lo que esa independencia debe justificar su costo.
+Separá una skill si tiene un uso independiente o si otros flujos necesitan compartir su comportamiento. Conservá el detalle específico en referencias locales para que viaje con la instalación. Al mencionar otra skill de esta colección, usá su identificador entre acentos graves con el prefijo `$`, como `$revisar-codigo`. Documentá las dependencias al instalar por separado.
 
-## Skills de encaminamiento
-
-Cuando tenés tantas skills manuales que no podés recordar todas, podés crear una **skill de encaminamiento** (*router*): una única skill manual que enumera las demás e indica cuándo conviene utilizarlas. Así recordás un solo nombre. El encaminador puede sugerirlas, pero no invocarlas: las skills solo manuales no exponen su descripción y únicamente el usuario puede activarlas.
+Probá en una sesión limpia un pedido representativo, otro parecido que deba seguir un flujo distinto y la invocación explícita. Verificá tanto la selección como el resultado. En una comparación entre versiones, mantené fijos el agente, el modelo y el caso, e instalá las carpetas completas, incluidas referencias y políticas.

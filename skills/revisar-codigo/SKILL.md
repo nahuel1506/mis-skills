@@ -18,7 +18,7 @@ Preguntá solo si una ambigüedad cambia qué entra en la revisión.
 
 Cuando interactúen varias reglas o casos límite, buscá un contraejemplo que se desprenda del contrato y pueda escapar a las pruebas existentes. Si hay una implementación de referencia fiable y comparable, usala para contrastar el comportamiento cuando sea viable.
 
-Revisá en el hilo principal por defecto para aprovechar el contexto y la caché caliente (en cambios extensos podés usar subagentes de solo lectura —con menor razonamiento o un perfil más rápido que ofrezca el entorno— para lecturas auxiliares). Delegá la revisión completa a un subagente independiente **de solo lectura y capacidad equivalente** sobre el diff y las fuentes concretas (sin volver a delegar), cuando el entorno lo permita, solo si el valor de unos ojos independientes compensa perder la caché —por ejemplo, si el diff toca seguridad/aislamiento, persistencia/migraciones, concurrencia o contratos críticos, o si este hilo pasó por varios intentos fallidos o depuración larga—. Contrastá cada hallazgo devuelto contra el diff antes de reportarlo.
+Revisá en el hilo principal por defecto. Si el entorno lo permite y el beneficio compensa la coordinación, podés delegar lecturas auxiliares o pedir una revisión independiente de solo lectura. Esta última es especialmente útil ante cambios de seguridad, aislamiento, persistencia, concurrencia o contratos críticos, o tras varios intentos fallidos. Compartí el diff y las fuentes de los requisitos, evitá nuevas delegaciones y contrastá cada hallazgo antes de reportarlo.
 
 ## 3. Presentá hallazgos verificables
 

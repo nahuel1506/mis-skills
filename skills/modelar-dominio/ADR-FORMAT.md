@@ -1,6 +1,6 @@
 # Formato de los ADR
 
-Los registros de decisiones de arquitectura (ADR) se guardan en `docs/adr/` con numeración consecutiva: `0001-slug.md`, `0002-slug.md`, etc.
+Seguí la convención del proyecto. Por defecto, guardá los ADR en `docs/adr/` con nombres como `0001-slug.md`.
 
 Creá `docs/adr/` solo cuando haga falta registrar el primer ADR.
 
@@ -25,21 +25,11 @@ Incluilas cuando aporten valor real (sin inflar el documento ni repetir detalles
 
 ## Numeración
 
-Buscá en `docs/adr/` el número más alto y sumale uno.
+Al crear un ADR numerado, sumale uno al mayor identificador usado en los archivos actuales y el historial disponible, incluidos los ADR eliminados. En Git podés consultar `git log --all --name-only --format= -- docs/adr/` adaptando la ruta al proyecto. Conservá el identificador al editar una decisión.
 
-## Cuándo proponer un ADR
+Los criterios para proponer, actualizar y retirar decisiones están en [Modelar dominio](SKILL.md#registrá-lo-acordado).
 
-Deben cumplirse **las tres condiciones**:
-
-1. **Difícil de revertir:** cambiar de decisión en el futuro tendría un costo importante.
-2. **Sorprendente sin contexto:** alguien que lea el código se preguntaría «¿por qué lo hicieron así?».
-3. **Resultado de una decisión con alternativas reales:** había varias opciones y se eligió una por motivos concretos.
-
-Si es fácil de revertir, no hace falta registrarlo: simplemente se revertirá. Si es evidente, nadie necesitará preguntar. Si no había alternativa real, no hay más para registrar que «hicimos lo obvio».
-
-Por defecto, `docs/adr/` guarda **únicamente decisiones vigentes** (el historial completo vive en Git): si algo se borró por completo y ya no protege ninguna decisión vigente, eliminá el ADR y limpiá sus enlaces; si evolucionó una decisión vigente, editá ese mismo ADR (`updated` + nota breve del enfoque retirado en *Opciones consideradas*) en vez de crear un ADR nuevo que anule al anterior.
-
-### Casos que justifican un ADR
+## Ejemplos de decisiones que pueden justificar un ADR
 
 - **Estructura arquitectónica.** «Usamos un monorepositorio». «El modelo de escritura guarda eventos y el modelo de lectura se proyecta en Postgres».
 - **Integración entre contextos.** «Pedidos y Facturación se comunican por eventos de dominio, no por HTTP síncrono».

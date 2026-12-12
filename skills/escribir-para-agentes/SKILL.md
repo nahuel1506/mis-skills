@@ -23,7 +23,7 @@ Usá esta guía para redactar o depurar `AGENTS.md`, `CLAUDE.md`, skills o docum
 
 Una **referencia de contexto** nombra material externo e indica cuándo consultarlo (`description` de una skill o puntero en `AGENTS.md`). Si una activación falla, precisá el puntero antes de incrustar el contenido en línea: colocá primero la palabra guía que dispara el caso, unificá sinónimos y evitá repetir identificación ya presente en el destino.
 
-- **Carga de contexto:** material presente en todos los turnos (`AGENTS.md` raíz, descripciones de skills automáticas). Consume tokens y atención de forma permanente.
+- **Carga de contexto.** El contenido del `AGENTS.md` raíz y los metadatos de las skills pueden ocupar contexto desde el inicio. Comprobá qué incluye realmente el agente y qué carga bajo demanda.
 - **Carga cognitiva:** esfuerzo humano para recordar qué existe y cuándo invocarlo. Reservala para puntos donde importa el control humano.
 
 ### Divulgación progresiva y criterios de cierre
