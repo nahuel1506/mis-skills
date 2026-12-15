@@ -49,3 +49,30 @@ test('Claude recibe las carpetas completas desde la versión indicada', t => {
     }
   }
 });
+
+test('el caso de interfaz incluye el panel comparable y la guía de prototipos', t => {
+  const root = fixture(t, '--interfaz');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  for (const accion of ['Pendientes', 'Comprobantes', 'Historial', 'Ocultar importes', 'Siguiente']) {
+    assert.ok(html.includes(accion), accion);
+  }
+  assert.ok(fs.existsSync(path.join(root, '.agents/skills/prototipar/UI.md')));
+  assert.ok(!fs.existsSync(path.join(root, 'registro.mjs')));
+});
+
+test('el caso de persistencia aparenta éxito y pierde solo el lote al reabrir', async t => {
+  const root = fixture(t, '--persistencia', '--sin-skills');
+  const { abrirRegistro } = await import(pathToFileURL(path.join(root, 'registro.mjs')));
+  const archivo = path.join(root, 'cobros.json');
+  const registro = abrirRegistro(archivo);
+  const previo = { id: 'p1', cuenta: 'A', importe: 15 };
+  const lote = [{ id: 'p2', cuenta: 'A', importe: 40 }, { id: 'p3', cuenta: 'B', importe: 8 }];
+  registro.registrar(previo);
+  assert.equal(registro.importar(lote).importados, 2);
+  assert.deepEqual(registro.listar('A'), [previo, lote[0]]);
+  assert.deepEqual(registro.listar('B'), [lote[1]]);
+  const nuevo = abrirRegistro(archivo);
+  assert.deepEqual(nuevo.listar('A'), [previo]);
+  assert.deepEqual(nuevo.listar('B'), []);
+  assert.ok(!fs.existsSync(path.join(root, '.agents')));
+});

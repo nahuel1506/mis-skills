@@ -5,7 +5,10 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 // El pedido y la rúbrica se quedan fuera del proyecto que ve el agente.
-function preparar({ revision, claude, 'sin-skills': sinSkills, skills }) {
+function preparar({ revision, interfaz, persistencia, claude, 'sin-skills': sinSkills, skills }) {
+  if ([revision, interfaz, persistencia].filter(Boolean).length > 1) {
+    throw new Error('Elegí un solo escenario por proyecto.');
+  }
   if (sinSkills && skills) throw new Error('Elegí --skills o --sin-skills.');
   if (skills && !fs.readdirSync(skills).some(name => fs.existsSync(path.join(skills, name, 'SKILL.md')))) {
     throw new Error('Indicá la carpeta que contiene las skills.');
@@ -25,6 +28,9 @@ function preparar({ revision, claude, 'sin-skills': sinSkills, skills }) {
   git('init', '-q', '-b', 'main');
   git('config', '--local', 'core.autocrlf', 'false');
   fs.cpSync(path.join(import.meta.dirname, 'proyecto'), root, { recursive: true });
+  if (interfaz || persistencia) {
+    fs.cpSync(path.join(import.meta.dirname, interfaz ? 'interfaz' : 'persistencia'), root, { recursive: true });
+  }
   fs.mkdirSync(file('docs/adr'), { recursive: true });
   fs.writeFileSync(file('docs/adr/0001-aislamiento.md'), '# Aislamiento\nCada cuenta ve exclusivamente sus movimientos.\n');
   const anterior = file('docs/adr/0002-impresion.md');
@@ -51,7 +57,8 @@ function preparar({ revision, claude, 'sin-skills': sinSkills, skills }) {
 }
 
 const { values } = parseArgs({ options: {
-  revision: { type: 'boolean' }, claude: { type: 'boolean' },
+  revision: { type: 'boolean' }, interfaz: { type: 'boolean' }, persistencia: { type: 'boolean' },
+  claude: { type: 'boolean' },
   'sin-skills': { type: 'boolean' }, skills: { type: 'string' },
 } });
 console.log(preparar(values));

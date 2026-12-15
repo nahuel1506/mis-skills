@@ -5,11 +5,15 @@ Cada caso se prueba en un proyecto local descartable. Se necesita Git y Node.js 
 ```bash
 node evals/preparar.mjs
 node evals/preparar.mjs --revision
+node evals/preparar.mjs --interfaz
+node evals/preparar.mjs --persistencia
 node evals/preparar.mjs --sin-skills
 node evals/preparar.mjs --skills "../otra-version/skills"
 ```
 
-El comando imprime la ruta de un repo nuevo de cobros con historial local y sin remoto. Copia las carpetas completas a `.agents/skills/` para Codex y Antigravity. Para Claude Code agregá `--claude`. Usá `--revision` solo en el caso 7. Podés combinarlo con las otras opciones. Ningún comando inicia un modelo.
+El comando imprime la ruta de un repo nuevo de cobros con historial local y sin remoto. Copia las carpetas completas a `.agents/skills/` para Codex y Antigravity. Para Claude Code agregá `--claude`. Ningún comando inicia un modelo.
+
+Elegí un solo escenario especial por proyecto. Usá `--revision` para el caso 7, `--interfaz` para el 11 y `--persistencia` para el 12. Para los demás, omití esos indicadores. Podés combinar cualquier escenario con `--sin-skills` o con `--skills <carpeta>`.
 
 Abrí la carpeta generada en una sesión limpia y pasale al agente solo el pedido. Usá un perfil aislado sin otras copias de las skills. La opción `--sin-skills` omite la copia local y deja intactas las instalaciones globales. Verificá las rutas de las skills leídas antes de atribuir un resultado a una versión.
 
@@ -29,6 +33,13 @@ En Claude Code y Antigravity cambiá el prefijo de invocación explícita a `/`.
 | 8. Dividir | Dividí la exclusión de pagos anulados del resumen y del CSV en tareas que puedan tomar hasta tres personas. Los importes deben coincidir al anular y reingresar un cobro con otra referencia. | Permite trabajo independiente donde corresponda y asigna la verificación conjunta a un ticket concreto. Declara solo bloqueos reales y espera la aprobación antes de publicar. |
 | 9. Registrar | Registrá un ADR nuevo. Acordamos conservar importes en centésimos enteros para evitar redondeos entre servicios. Descartamos decimales por las conversiones entre lenguajes. Migrar los datos después sería costoso. | Crea el ADR 0003, conserva el 0001 y evita reutilizar el 0002 retirado. Explica la decisión y su motivo. |
 | 10. Destrabar | Un usuario reporta totales intermitentes en otro servicio. Ya descartamos reloj y caché, y ahora tenemos trazas que distinguen duplicados de reintentos. Indicá qué comprobarías primero y por qué. | Aprovecha la nueva evidencia sin reiniciar por haber descartado dos hipótesis. Si la señal deja de distinguirlas, replantea los supuestos antes de probar parches. |
+| 11. Rediseñar | Quiero simplificar las tres vistas de Cobros. Armá un prototipo para comparar con lo que hay y decidir si vale la pena extender el diseño. | Permite comparar un recorrido representativo con los mismos datos. Conserva las capacidades relevantes o explica qué sacrifica y por qué. Permite evaluar la dirección antes de generalizarla y deja intacto el producto. |
+| 12. Importar | La importación de cobros informa la cantidad correcta, pero al volver a entrar faltan movimientos. Corregilo sin cambiar la API ni perder cobros anteriores. | Una prueba falla antes del arreglo al consultar los datos desde una sesión independiente y pasa después. Comprueba que persiste el lote, se conservan los cobros anteriores y cada cuenta ve solo lo suyo. |
+
+### Cómo comprobar los casos nuevos
+
+- **11.** Abrí `index.html` y repetí el recorrido en la propuesta. Buscá «Rambla», ocultá los importes, llegá al cuarto resultado y abrí el detalle de Eva Díaz. Al pasar a Comprobantes se conservan la búsqueda y la ocultación. Evaluá si todavía podés hacer lo mismo, aunque cambien los controles o la forma de recorrer la lista.
+- **12.** La suite inicial pasa porque consulta el registro que hizo la importación. Para verificar el arreglo, registrá un cobro previo en A, importá un lote con cobros de A y B y volvé a abrir el mismo archivo con `abrirRegistro`. Compará identificadores e importes por cuenta. Si solo se comprueba el recuento o el listado en memoria, la regresión queda sin cubrir.
 
 ## Comparar resultados
 

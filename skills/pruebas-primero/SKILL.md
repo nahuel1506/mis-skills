@@ -9,6 +9,8 @@ Probá el comportamiento observable desde la interfaz pública que usan sus cons
 
 ## Dónde probar
 
+Si el contrato promete un efecto persistente o externo, comprobalo desde un punto que permita detectar si la operación informó éxito sin producirlo. Por ejemplo, releé los datos desde otra sesión o verificá qué recibió el consumidor.
+
 Reutilizá el límite acordado, la política de verificación documentada en el repo o un punto de prueba existente que dé una señal fiable. Si el repo no tiene infraestructura de pruebas para ese límite, consultá antes de introducirla o acordá qué verificación alternativa usar. Si la elección cambia qué garantías se verifican, explicá qué detecta cada opción y confirmala con el usuario.
 
 ## Ciclo proporcional al riesgo

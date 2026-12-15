@@ -6,6 +6,7 @@ Usá esta guía para evaluar una interacción o comparar alternativas de interfa
 
 - **Elegí dónde mostrarlo.** Si importa el contexto real, usá la pantalla, el diseño y los componentes del proyecto. Conservá la autenticación y el comportamiento habitual de esa pantalla. Si una demo aislada alcanza, usá el mecanismo de prototipos del repo o una ruta descartable.
 - **Representá casos comparables.** Usá datos de prueba con densidad y estados representativos. Si la interacción necesita escribir algo, simulá el efecto con datos descartables.
+- **Al rediseñar, conservá las capacidades y la información relevantes para la tarea.** Si una variante elimina o posterga una función, mostrá qué se pierde y por qué. Si la misma propuesta afecta muchas pantallas, considerá validarla primero en un caso representativo antes de extenderla.
 - **Hacé variantes cuando la pregunta requiera elegir.** Que difieran en algo que pueda cambiar la experiencia, como el orden de los pasos, la jerarquía o cómo se completa la acción. Una sola demo alcanza si querés observar una interacción concreta.
 
 Habilitá la ruta, las variantes y sus controles solo en desarrollo. En una pantalla existente, comprobá que la versión habitual siga siendo la que se usa en producción.
