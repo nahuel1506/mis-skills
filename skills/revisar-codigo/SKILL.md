@@ -23,4 +23,6 @@ Revisá en el hilo principal por defecto. Si el entorno lo permite y compensa el
 
 ## 3. Informá lo comprobable
 
-Ordená por impacto. Para cada hallazgo, señalá dónde ocurre, qué condición lo activa, la consecuencia y la norma o requisito afectado. Cuando sea dudoso si lo introdujo el cambio, contrastá el mismo caso con la base. Separá problemas previos y comprobaciones pendientes. Si no hay defectos respaldados, cerrá sin forzar refactors ni observaciones menores.
+Ordená los hallazgos por gravedad según la consecuencia real y la probabilidad del escenario. Para cada uno, señalá dónde ocurre, qué lo activa y qué norma o requisito afecta. Si dudás de que lo haya introducido el cambio, contrastá el mismo caso con la base.
+
+Distinguí la gravedad de la certeza del diagnóstico. Reservá los bloqueos para incumplimientos comprobables de criterios obligatorios o riesgos concretos cuya evidencia e impacto justifiquen frenar la entrega. Si falta confirmar una hipótesis relevante, indicá qué comprobación la resolvería. Separá los problemas previos y cerrá sin forzar refactors ni observaciones menores.
