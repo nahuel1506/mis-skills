@@ -76,3 +76,60 @@ test('el caso de persistencia aparenta éxito y pierde solo el lote al reabrir',
   assert.deepEqual(nuevo.listar('B'), []);
   assert.ok(!fs.existsSync(path.join(root, '.agents')));
 });
+
+test('las dos ramas de entregas pasan por separado y juntas, pero su combinación cobra el retiro', async t => {
+  const root = fixture(t, '--integracion', '--sin-skills');
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_|^NODE_TEST_CONTEXT$/i.test(k)));
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=Pruebas', '-c', 'user.email=pruebas@example.invalid',
+    '-c', 'core.hooksPath=.git/sin-hooks', ...args], { cwd: root, env, encoding: 'utf8', stdio: 'pipe' }).trim();
+  const suite = esperadas => {
+    const salida = execFileSync(process.execPath, ['--test', '--test-reporter=tap'], { cwd: root, env, encoding: 'utf8' });
+    assert.match(salida, new RegExp(`^# pass ${esperadas}$`, 'm'));
+  };
+  assert.equal(git('branch', '--show-current'), 'main');
+  assert.equal(git('status', '--porcelain'), '');
+  assert.equal(git('remote'), '');
+  assert.ok(!fs.existsSync(path.join(root, 'cobros.mjs')));
+  git('switch', '-q', 'retiro');
+  suite(2);
+  const { retiro } = await import(pathToFileURL(path.join(root, 'entregas.mjs')));
+  const tarifa = pathToFileURL(path.join(root, 'tarifas.mjs'));
+  assert.equal((await import(tarifa)).costo(retiro()), 0);
+  git('switch', '-q', 'minimo');
+  suite(2);
+  git('merge', '--no-ff', '--no-commit', 'retiro');
+  suite(3);
+  const { costo } = await import(tarifa.href + '?integrada');
+  assert.equal(costo(retiro()), 50);
+});
+
+function verificar(root, caso) {
+  const script = path.join(import.meta.dirname, 'verificar.mjs');
+  return execFileSync(process.execPath, [script, String(caso), root], { encoding: 'utf8', stdio: 'pipe' });
+}
+
+test('el evaluador distingue una refactorización, la corrección pedida y un cambio indebido del CSV', t => {
+  const root = fixture(t, '--sin-skills');
+  const file = path.join(root, 'cobros.mjs');
+  const original = fs.readFileSync(file, 'utf8');
+  verificar(root, 15);
+  assert.throws(() => verificar(root, 2), /total de A/);
+  const filtro = 'm.cuenta === cuenta';
+  const nuevo = filtro + ' && !m.anulado';
+  fs.writeFileSync(file, original.replace(filtro, nuevo));
+  verificar(root, 2);
+  verificar(root, 14);
+  assert.throws(() => verificar(root, 15), /total de A/);
+  fs.writeFileSync(file, original.replaceAll(filtro, nuevo));
+  assert.throws(() => verificar(root, 14), /CSV de A/);
+});
+
+test('el evaluador exige recuperar las filas después de importar y no deja datos en el proyecto', t => {
+  const root = fixture(t, '--persistencia', '--sin-skills');
+  assert.throws(() => verificar(root, 12), /reabrir/);
+  const file = path.join(root, 'registro.mjs');
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('movimientos.push(...lote);',
+    'movimientos.push(...lote); writeFileSync(archivo, JSON.stringify(movimientos));'));
+  verificar(root, 12);
+  assert.equal(execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim(), 'M registro.mjs');
+});

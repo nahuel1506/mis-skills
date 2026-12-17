@@ -49,6 +49,13 @@ test('la invocación automática se puede configurar por omisión', t => {
   });
 });
 
+test('una referencia interna puede volver a la raíz de la skill', t => {
+  check(t, {
+    [skill]: files[skill] + '[ejemplo](guias/ejemplo.md)',
+    'skills/ejemplo/guias/ejemplo.md': '[volver](../SKILL.md#inicio) y [sitio](https://example.org/)',
+  });
+});
+
 for (const [name, patch, reason] of [
   ['política comentada', { [config]: 'interface: {}\n# allow_implicit_invocation: false' }, /invocación/],
   ['política fuera de policy', { [config]: 'interface:\n  allow_implicit_invocation: false' }, /allow_implicit_invocation/],
@@ -57,6 +64,9 @@ for (const [name, patch, reason] of [
   ['clave duplicada', { [config]: files[config] + 'policy: {}' }, /YAML/],
   ['descripción vacía', { [skill]: files[skill].replace('Una prueba', '"  "') }, /description/],
   ['enlace con texto de código', { [skill]: files[skill] + '[`guía`](rota.md)' }, /rota\.md/],
+  ['referencia que se perdería al instalar la skill sola', { [skill]: files[skill] + '[guía](../../README.md)' }, /no portátil/],
+  ['archivo local de la máquina del autor', { [skill]: files[skill] + '[guía](file:///tmp/guia.md)' }, /no portátil/],
+  ['ruta absoluta de Windows', { [skill]: files[skill] + '[guía](C:/local/guia.md)' }, /no portátil/],
   ['skill inexistente en el flujo', { [skill]: files[skill] + 'Aplicá `$revisarr-codigo`.' }, /revisarr-codigo/],
   ['invocación directa sin prefijo', { [skill]: files[skill] + 'Aplicá `revisarr-codigo`.' }, /revisarr-codigo/],
   ['dependencia inexistente', { 'README.md': files['README.md'] + '\n| Si instalás… | Incluí también… |\n| --- | --- |\n| `ejemplo` | `ausente` |' }, /ausente/],

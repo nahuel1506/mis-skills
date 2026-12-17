@@ -14,14 +14,14 @@ Usá esta guía para redactar o depurar `AGENTS.md`, `CLAUDE.md`, skills o docum
 
 1. **Anclá en el repo real.** Inspeccioná código, scripts (`package.json`, `.csproj`, CI), linters, tests, ADR y skills ya instaladas antes de escribir o borrar reglas. Comprobá que cada ruta, ancla y comando mencionado exista y coincida con la realidad.
 2. **Evaluá efectos e interacciones.** Revisá contradicciones, solapamientos entre documentos/skills, sobre-confirmación o reglas demasiado rígidas que frenen decisiones locales válidas.
-3. **Recortá antes de agregar.** Probá línea por línea si cambia de verdad el comportamiento frente al modelo base; convertí reglas mecánicas en checks deterministas (linters, tipos, tests de arquitectura) cuando sea viable.
+3. **Exigí una diferencia observable.** Para cada ajuste identificá qué error debería evitar y qué solución válida podría excluir. Si hay varios caminos correctos, describí el resultado y el motivo. Reservá los pasos fijos para dependencias reales y automatizá reglas mecánicas cuando sea viable.
 4. **Proponé cambios mínimos con motivo.** En auditorías, señalá qué falla o sobra y qué cambia con el ajuste; si un documento ya es sobrio y efectivo, decilo sin reescribir por cumplir.
 
 ## 2. Principios de redacción
 
 ### Referencias de contexto y presupuestos
 
-Una **referencia de contexto** nombra material externo e indica cuándo consultarlo (`description` de una skill o puntero en `AGENTS.md`). Si una activación falla, precisá el puntero antes de incrustar el contenido en línea: colocá primero la palabra guía que dispara el caso, unificá sinónimos y evitá repetir identificación ya presente en el destino.
+Una **referencia de contexto** nombra material externo e indica cuándo consultarlo (`description` de una skill o puntero en `AGENTS.md`). Si falla la activación, comprobá qué nombre, ruta y descripción recibió el agente. Si la abrió y omitió un paso, revisá la instrucción o el enlace que debía seguir.
 
 - **Carga de contexto.** El contenido del `AGENTS.md` raíz y los metadatos de las skills pueden ocupar contexto desde el inicio. Comprobá qué incluye realmente el agente y qué carga bajo demanda.
 - **Carga cognitiva:** esfuerzo humano para recordar qué existe y cuándo invocarlo. Reservala para puntos donde importa el control humano.

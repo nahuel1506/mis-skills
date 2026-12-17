@@ -17,10 +17,12 @@ La disponibilidad de una skill, la lectura de sus instrucciones y el cumplimient
 | [Claude Code](https://code.claude.com/docs/en/skills) | `/disenar-solucion` | `disable-model-invocation: true` en la cabecera de `SKILL.md`. |
 | [Antigravity](https://antigravity.google/docs/skills/) | `/disenar-solucion` | La documentación describe selección por nombre y descripción. No especifica un control equivalente de uso exclusivamente manual. Verificá el comportamiento en la versión de destino. |
 
-En esta colección, mantené el mismo modo en Codex y Claude Code. Para la selección automática omití los dos campos de control. En Codex las descripciones pueden acortarse y algunas entradas pueden quedar fuera de la lista inicial si se agota el presupuesto de contexto.
+Mantené el mismo modo en Codex y Claude Code. Para la selección automática omití los dos campos de control.
+
+Desde [Codex CLI 0.176.0](https://learn.chatgpt.com/docs/build-skills), la lista inicial muestra por defecto nombres y rutas. Verificá qué ve cada agente antes de ajustar una descripción. Elegí nombres que identifiquen la tarea sin contexto y mantené los límites importantes en el cuerpo de la skill. Si se agota el presupuesto, pueden quedar entradas afuera.
 
 ## Referencias y comprobación
 
 Separá una skill si tiene un uso independiente o si otros flujos necesitan compartir su comportamiento. Conservá el detalle específico en referencias locales para que viaje con la instalación. Al mencionar otra skill de esta colección, usá su identificador entre acentos graves con el prefijo `$`, como `$revisar-codigo`. Documentá las dependencias al instalar por separado.
 
-Probá en una sesión limpia un pedido representativo, otro parecido que deba seguir un flujo distinto y la invocación explícita. Verificá tanto la selección como el resultado. En una comparación entre versiones, mantené fijos el agente, el modelo y el caso, e instalá las carpetas completas, incluidas referencias y políticas.
+Probá en sesiones limpias un pedido representativo, otro parecido que requiera una conducta distinta y la invocación explícita. Verificá tanto la selección como el resultado. Compará con la versión anterior para medir el cambio y sin la skill para medir su aporte. Mantené fijos el pedido, el entorno, el agente, el modelo y el esfuerzo. Instalá carpetas completas con referencias y políticas.

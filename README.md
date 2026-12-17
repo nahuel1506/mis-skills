@@ -42,7 +42,7 @@ flowchart LR
 
 ### Cómo elegir flujo y tipo de modelo
 
-Podés entrar en cualquier paso y terminar ahí. El flujo depende de lo que quieras delegar.
+Podés entrar en cualquier paso y terminar ahí. También podés combinar distintos niveles de autonomía en un pedido. Por ejemplo, «Implementá el resumen. Para el CSV, compará alternativas y esperá mi decisión».
 
 | Situación | Flujo posible |
 | --- | --- |
@@ -107,6 +107,6 @@ npm ci --ignore-scripts
 npm test
 ```
 
-En PowerShell podés usar `npm.cmd`. Para repetir solo la validación de la colección, ejecutá `npm run validate`. La CI verifica las pruebas del validador, la configuración, el catálogo, los enlaces y las referencias entre skills. El validador de esta colección admite los campos de Claude Code que el validador genérico de Codex marca como desconocidos.
+En PowerShell podés usar `npm.cmd`. Para repetir solo la validación de la colección, ejecutá `npm run validate`. La CI verifica las pruebas del validador, la configuración, el catálogo, las referencias entre skills y que los enlaces locales de cada skill viajen con ella. El validador de esta colección admite los campos de Claude Code que el validador genérico de Codex marca como desconocidos.
 
-Para comparar versiones o modelos, usá los [casos de comportamiento](./evals/README.md). La CI no llama a modelos.
+Para comparar versiones o modelos, elegí dos [casos de comportamiento](./evals/README.md) con pedidos parecidos que deban resolverse de forma distinta. Algunos incluyen comprobaciones independientes del código entregado. La CI prueba los escenarios y el validador sin llamar a modelos.

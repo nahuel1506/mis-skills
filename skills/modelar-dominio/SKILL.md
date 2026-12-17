@@ -5,12 +5,12 @@ description: Precisa el vocabulario del negocio (glosario) y registra decisiones
 
 # Modelado del dominio
 
-El **código** es la verdad viva de *cómo funciona* el sistema hoy. Esta skill mantiene los dos artefactos que el código por sí solo no puede expresar:
+El código muestra el comportamiento actual. El glosario y los ADR explican la intención y los motivos.
 
 - **Glosario (`GLOSSARY.md`):** fija el lenguaje compartido del negocio (qué es exactamente cada concepto del dominio y qué sinónimos evitar) para que código, interfaz, specs y agentes nombren igual las mismas cosas.
 - **ADR (`docs/adr/`)** registra qué se eligió, por qué y qué se descartó. Conservá las decisiones vigentes salvo que el proyecto exija un historial inmutable.
 
-Ninguno de los dos duplica detalles de implementación (clases, métodos o flujos internos).
+Documentá lo que debería seguir siendo cierto tras cambiar la implementación. Cuando una regla se preste a dos interpretaciones, incluí un ejemplo que las distinga.
 
 ## Ubicación
 
@@ -18,9 +18,11 @@ Seguí las rutas declaradas en el proyecto. Si hay varios contextos, consultá `
 
 ## Precisá términos y reglas
 
-Contrastá el vocabulario con el glosario vigente. Aclará enseguida toda ambigüedad que cambie una regla o alcance usando casos concretos (y distinguí sentidos distintos entre contextos). Si una descripción contradice el código actual, señalá qué pasa hoy y preguntá cuál debe ser el comportamiento objetivo.
+Contrastá el vocabulario con el glosario vigente. Aclará enseguida toda ambigüedad que cambie una regla o alcance usando casos concretos (y distinguí sentidos distintos entre contextos). Si una descripción contradice el código, distinguí qué pasa hoy de lo acordado. Preguntá cuál es el objetivo solo si sigue sin estar claro.
 
 ## Registrá lo acordado
+
+Si el encargo es **solo evaluar o proponer**, indicá qué documentos se verían afectados, ofrecé el borrador si corresponde y terminá sin editar. Al registrar, respetá el momento acordado sin pedir una segunda confirmación.
 
 - **Glosario:** actualizalo cuando un término de dominio y su significado estén acordados (creá el archivo solo al registrar el primero). No incluyas conceptos genéricos de programación.
 - **ADR:** proponelo solo cuando la decisión esté tomada y cumpla **los tres criterios**:

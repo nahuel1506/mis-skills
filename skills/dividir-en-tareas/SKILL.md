@@ -5,18 +5,18 @@ description: Divide una spec, plan o entrega en tickets verificables y autosufic
 
 ## 1. Diseñá la división
 
-Usá la conversación o leé la spec/plan indicado; consultá el código solo si hace falta para entender bloqueos o verificación.
+Partí de la conversación, la spec o el plan indicado. Consultá el código cuando aclare bloqueos o verificación.
 
-- **Entregas verticales y acotadas:** cada ticket entrega un resultado verificable por separado (incluyendo las capas necesarias) y debe ser lo bastante acotado como para implementarse y verificarse en **una sola sesión limpia** sin inflar el contexto. Un solo ticket alcanza si dividirlo deja piezas que solo se comprueban juntas.
-- **Autosuficiencia:** conservá en cada ticket sus criterios exactos, condiciones, excepciones, referencias a la spec/ADR, contratos y archivos/puntos de entrada relevantes para tomarlo desde un chat nuevo sin leer esta conversación. Comprobá que el conjunto cubra toda la spec. Cuando una garantía dependa de varios tickets, asigná la verificación conjunta al que ya pueda comprobarla.
-- **Bloqueos reales:** declará solo dependencias verdaderas. Si hace falta una refactorización preparatoria, ponela como ticket previo explicando qué desbloquea.
+- **Entregas verticales.** Cada ticket debe poder implementarse y verificarse en una sesión limpia, incluyendo las capas necesarias. Un solo ticket alcanza si las piezas solo se comprueban juntas.
+- **Autosuficiencia.** Conservá criterios exactos, excepciones, contratos, puntos de entrada y referencias a la spec o ADR. Si el destinatario no puede abrir una referencia, incluí el acuerdo que necesita, respetando la confidencialidad. Comprobá que el conjunto cubra toda la spec.
+- **Trabajo en paralelo.** Si varios tickets comparten un contrato, fijá qué pueden asumir entre sí y asigná la verificación conjunta al primero que pueda hacerla. Marcá un bloqueo solo si falta un resultado necesario para avanzar. Si una refactorización previa es imprescindible, explicá qué desbloquea.
 - **Migraciones amplias:** cuando un cambio mecánico no quepa en recorridos completos, usá expandir → migrar por lotes → contraer, con un ticket final de integración si los lotes comparten rama.
 
 ## 2. Confirmá y publicá
 
-Si la división no fue aprobada, mostrá por cada ticket: título, qué entrega, cómo se verifica y qué lo bloquea, y pedí aprobación del conjunto antes de publicar.
+Si falta aprobar la división, mostrá título, entrega, verificación y bloqueos de cada ticket y pedí aprobación del conjunto. Si ya se aprobó, publicá directamente. Si retomás una publicación parcial, comprobá qué se creó y completá lo pendiente sin duplicar tickets.
 
-1. Seguí el destino indicado por el usuario, la spec o el proyecto (por defecto local: `.scratch/<feature-slug>/issues/<NN>-<slug>.md`).
+1. Respetá el destino acordado con el usuario o configurado en el proyecto. Por defecto, usá `.scratch/<feature-slug>/issues/<NN>-<slug>.md`.
 2. Publicá en orden de dependencias usando bloqueos/subtareas nativas del gestor cuando existan y las etiquetas del proyecto (distinguiendo tickets desbloqueados de los bloqueados si el proyecto así lo usa). En local, usá:
 
 ```markdown

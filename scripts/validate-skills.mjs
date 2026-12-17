@@ -72,12 +72,21 @@ function reference(name, file) {
 }
 
 function checkLinks(file, tokens) {
+  const skillDir = file.match(/^skills\/[^/]+/)?.[0];
   marked.walkTokens(tokens, token => {
     if (token.type === 'link' || token.type === 'image') {
       const href = token.href.split(/[?#]/)[0];
+      if (skillDir && (/^file:/i.test(href) || path.win32.isAbsolute(href))) {
+        errors.push(`Enlace no portátil en ${file}: ${token.href}`);
+        return;
+      }
       if (!href || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
       const target = path.resolve(path.dirname(file), href);
-      if (!fs.existsSync(target)) errors.push(`Enlace roto en ${file}: ${token.href}`);
+      if (skillDir && /^\.\.(?:[\\/]|$)/.test(path.relative(skillDir, target))) {
+        errors.push(`Enlace no portátil en ${file}: ${token.href} queda fuera de la skill`);
+      } else if (!fs.existsSync(target)) {
+        errors.push(`Enlace roto en ${file}: ${token.href}`);
+      }
     }
     // Las referencias nuevas usan $nombre. Conservá las formas directas del catálogo anterior.
     if (token.type === 'codespan' && /^\$[\w-]+$/.test(token.text)) {

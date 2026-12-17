@@ -17,4 +17,4 @@ Si querés que se puedan abrir y compartir dos alternativas en la misma pantalla
 
 ## Entrega
 
-Indicá cómo abrir la demo y qué interacción o variante conviene probar. Resumí lo observado y qué queda por evaluar. Si el usuario elige una variante, registrá cuál y por qué. Para incorporar la decisión al código real o conservar el experimento, seguí el cierre de [prototipar](SKILL.md).
+Indicá cómo abrir la demo y qué interacción o variante conviene probar. Resumí lo observado y qué queda por evaluar. Si el usuario combina variantes, identificá qué interacción, aspecto o regla eligió de cada una. Si elige una completa, basta con identificarla y conservar el motivo. Para incorporar la decisión al código real o conservar el experimento, seguí el cierre de [prototipar](SKILL.md).

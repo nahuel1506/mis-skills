@@ -3,9 +3,9 @@ name: especificar
 description: Convierte acuerdos de una conversación en una especificación verificable y autosuficiente. Usar cuando el usuario pida bajar acuerdos a una spec o especificación.
 ---
 
-1. **Sintetizá lo acordado.** Usá la conversación y las referencias indicadas; consultá el código, el glosario y los ADR solo para comprobar hechos. Conservá condiciones exactas, ejemplos, excepciones y alcance. Señalá explícitamente los detalles delegados al implementador.
-2. **Definí cómo comprobarlo.** Reutilizá los límites de prueba acordados o un punto de prueba existente. Si la elección cambia qué garantías se verifican, explicá las opciones y confirmala. Planteá cualquier duda abierta sobre comportamiento, alcance o verificación antes de publicar.
-3. **Redactá y publicá.** Seguí la plantilla base y el destino configurado en el proyecto (o, por defecto, `.scratch/<feature-slug>/spec.md`). Si el destino es un gestor externo (como GitHub Issues), confirmá brevemente el destino y resumen antes de publicar salvo pedido explícito de publicar directo. Respetá las etiquetas del proyecto (distinguiendo una spec de referencia de tickets `ready-for-agent`) y devolvé el enlace o la ruta.
+1. **Sintetizá lo acordado.** Reconstruí la decisión vigente con sus condiciones, ejemplos, excepciones y alcance. Distinguí acuerdos, alternativas descartadas y detalles delegados. Usá el código, el glosario y los ADR para comprobar hechos. Un prototipo aprobado como referencia visual solo fija los comportamientos que también se acordaron.
+2. **Definí cómo comprobarlo.** Si dos interpretaciones darían resultados distintos, incluí el caso que las distingue y el resultado acordado. Reutilizá los límites de prueba acordados o un punto de prueba existente. Si la elección cambia qué garantías se verifican, explicá las opciones y confirmala. Resolvé antes de publicar las dudas que cambien la aceptación.
+3. **Redactá y publicá.** Respetá el formato y el destino solicitados. En su defecto, seguí las convenciones del proyecto o usá la plantilla base en `.scratch/<feature-slug>/spec.md`. Si el destino es un gestor externo (como GitHub Issues), confirmá brevemente el destino y resumen antes de publicar salvo pedido explícito de publicar directo. Respetá las etiquetas del proyecto (distinguiendo una spec de referencia de tickets `ready-for-agent`) y devolvé el enlace o la ruta.
 
 ## Plantilla adaptable
 
@@ -15,4 +15,4 @@ description: Convierte acuerdos de una conversación en una especificación veri
 - **Verificación.** Dónde se observa cada garantía y qué resultado comprobar.
 - **Fuera de alcance y detalles delegados.** Qué queda fuera y qué decide el implementador.
 
-Escribí la spec para que pueda ejecutarse en una **sesión nueva** sin depender del historial de este chat. Conservá intención y contratos estables; los detalles internos de código pertenecen a la implementación.
+Una **sesión nueva** debe poder ejecutar la spec. Si una referencia es local, temporal o inaccesible para el destinatario, resumí la conclusión y sus condiciones sin exponer datos privados. Conservá intención y contratos estables. Dejá los detalles internos al implementador.

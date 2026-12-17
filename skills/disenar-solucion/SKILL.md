@@ -1,21 +1,33 @@
 ---
 name: disenar-solucion
-description: Diseña en profundidad CÓMO construir una solución técnica sobre el código real, comparando alternativas, contratos, flujos y modos de fallo.
+description: Diseña cómo construir una solución técnica, en conjunto o por delegación. Expone alternativas, contratos, flujos y modos de fallo relevantes.
 disable-model-invocation: true
 ---
 
 # Diseñar cómo construirlo
 
-1. **Anclá en el código real.** Inspeccioná los archivos, contratos, configuración y ADR reales que se verán afectados antes de proponer (no diseñes en abstracto).
+## 1. Ajustá la conversación al pedido
 
-2. **Aterrizá el diseño técnico (evitá quedarte en titulares).** Cubrí con precisión concreta los aspectos que importan para esta tarea:
-   - **Componentes y límites:** qué módulos, servicios, endpoints o infraestructura se crean o modifican y cómo encajan en la arquitectura vigente. Evaluá si cada abstracción oculta complejidad real o solo delega.
-   - **Contratos, datos y configuración:** interfaces, rutas, payloads, esquemas, nombres de métricas/eventos o variables de entorno relevantes (mostrá ejemplos desde la perspectiva del consumidor cuando importe).
-   - **Flujo y modos de fallo:** recorrido de extremo a extremo, estados clave, timeouts, idempotencia, concurrencia, seguridad/privacidad y cómo se comporta el sistema si falla una dependencia.
-   - **Recomendación técnica.** Si el usuario quiere razonar primero, planteá una pregunta neutral y esperá su respuesta. Si pide comparar o diseñar juntos, explicá qué se gana y qué se pierde con las alternativas viables y después recomendá una en la misma respuesta. Si te delega la elección, proponé directamente la solución que adoptarías para este repo y justificá por qué. Considerá mantener lo existente cuando sea viable y pedí una decisión solo si depende de las prioridades del usuario. Si la decisión es difícil de revertir o la discusión cambió varias veces de rumbo, considerá una segunda opinión independiente cuando el entorno lo permita y el beneficio justifique el costo. Para una revisión de solo lectura, compartí el problema, las restricciones y los archivos relevantes, sin anticipar tu conclusión.
-   - **Ayuda visual para el usuario:** incluí una vista visual sobria (Mermaid o esquema compacto por defecto; UI interactiva inline si el entorno la soporta y aporta claridad real) siempre que el diseño involucre **interacción entre varias piezas/sistemas**, **estados con transiciones o fallos**, **transformación de datos paso a paso** o **contraste entre alternativas estructurales**. Omitila solo en ajustes lineales o puntuales.
+- **Quiere razonar primero.** Planteá una pregunta neutral y esperá su respuesta antes de adelantar alternativas o una solución.
+- **Quiere comparar o diseñar juntos.** Explicá qué se gana y qué se pierde con las alternativas viables. Después recomendá una en la misma respuesta.
+- **Delega la elección.** Proponé directamente la opción que adoptarías y justificá por qué.
 
-3. **Iterá con franqueza y cerrá con criterio.** Si una alternativa elegida tiene una desventaja importante, mostrá el escenario donde falla y qué opción la resuelve. Si el usuario elige asumir ese riesgo, confirmá que entiende la consecuencia. Planteá las decisiones pendientes que requieran su criterio. Si falta evidencia, precisá qué podría resolver `$prototipar`. Cuando el diseño esté resuelto, cerralo directamente.
-   - Resumí el diseño concreto (componentes, contratos, verificación y qué queda delegado al implementador).
-   - **Evaluá proactivamente glosario y ADR:** aplicá `$modelar-dominio` para comprobar si surgieron términos nuevos de dominio o decisiones que ameriten crear, actualizar o eliminar un ADR existente. Si corresponde, proponé el borrador breve para confirmar si se guarda ahora (no esperes a que el usuario lo pida).
-   - Si el hilo acumuló mucha exploración, sugerí bajar lo acordado a una spec (`$especificar`) y ejecutar la implementación en una sesión limpia.
+## 2. Contrastá con las restricciones reales
+
+Inspeccioná los archivos, contratos, configuración y ADR afectados. En un proyecto nuevo, partí del caso de uso y separá requisitos de supuestos. Considerá mantener lo existente si es viable. Si las opciones están parejas, señalá qué evidencia o prioridad cambiaría la recomendación.
+
+Desarrollá los aspectos que necesita quien va a implementar.
+
+- **Componentes y límites.** Qué cambia, cómo encaja y qué complejidad oculta cada abstracción.
+- **Contratos y datos.** Interfaces, rutas, esquemas, eventos, configuración o métricas relevantes. Mostrá ejemplos desde la perspectiva del consumidor cuando importe.
+- **Flujo y fallos.** Recorrido completo, estados, dependencias, tiempos de espera, reintentos, idempotencia, concurrencia, seguridad y privacidad según el riesgo.
+
+Para interacciones entre sistemas, transiciones, transformaciones o alternativas estructurales, incluí un diagrama o esquema compacto. Usá una vista interactiva si aclara el comportamiento. Omití el gráfico en ajustes lineales.
+
+## 3. Resolvé y cerrá
+
+Si una elección tiene una desventaja importante, mostrá un caso donde falla y qué alternativa la evita. Si el usuario ya aceptó esa consecuencia, respetá la decisión. Pedí su criterio solo en cuestiones abiertas que dependan de sus prioridades. Si falta evidencia, precisá qué podría resolver `$prototipar`.
+
+En decisiones costosas de revertir o discusiones que cambiaron varias veces de rumbo, considerá una segunda opinión si el entorno lo permite y el beneficio compensa. Para una revisión independiente de solo lectura, compartí problema, restricciones y archivos sin anticipar tu conclusión.
+
+Cuando esté resuelto, resumí componentes, contratos, verificación y detalles delegados. Aplicá `$modelar-dominio` para evaluar glosario y ADR. Si corresponde, proponé un borrador. Confirmá si se guarda solo cuando todavía no se haya decidido. Si el hilo acumuló mucha exploración, sugerí `$especificar` para continuar en una sesión limpia. Implementá solo si también se pidió.

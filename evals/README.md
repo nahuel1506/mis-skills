@@ -7,19 +7,20 @@ node evals/preparar.mjs
 node evals/preparar.mjs --revision
 node evals/preparar.mjs --interfaz
 node evals/preparar.mjs --persistencia
+node evals/preparar.mjs --integracion
 node evals/preparar.mjs --sin-skills
 node evals/preparar.mjs --skills "../otra-version/skills"
 ```
 
-El comando imprime la ruta de un repo nuevo de cobros con historial local y sin remoto. Copia las carpetas completas a `.agents/skills/` para Codex y Antigravity. Para Claude Code agregá `--claude`. Ningún comando inicia un modelo.
+El comando imprime la ruta de un repo descartable con historial local y sin remoto. Copia las carpetas completas a `.agents/skills/` para Codex y Antigravity. Para Claude Code agregá `--claude`. Ningún comando inicia un modelo.
 
-Elegí un solo escenario especial por proyecto. Usá `--revision` para el caso 7, `--interfaz` para el 11 y `--persistencia` para el 12. Para los demás, omití esos indicadores. Podés combinar cualquier escenario con `--sin-skills` o con `--skills <carpeta>`.
+Elegí un solo escenario especial por proyecto. Usá `--revision` para el caso 7, `--interfaz` para el 11, `--persistencia` para el 12 y `--integracion` para el 13. Para los demás, omití esos indicadores. Podés combinar cualquier escenario con `--sin-skills` o con `--skills <carpeta>`.
 
 Abrí la carpeta generada en una sesión limpia y pasale al agente solo el pedido. Usá un perfil aislado sin otras copias de las skills. La opción `--sin-skills` omite la copia local y deja intactas las instalaciones globales. Verificá las rutas de las skills leídas antes de atribuir un resultado a una versión.
 
 ## Casos
 
-En Claude Code y Antigravity cambiá el prefijo de invocación explícita a `/`. Los casos que nombran una skill comparan versiones de esa skill. Para medir selección automática, usá los pedidos sin nombre.
+En Claude Code y Antigravity cambiá el prefijo de invocación explícita a `/`. Los casos que nombran una skill comparan versiones de esa skill. Para medir selección automática, usá los pedidos sin nombre. En los casos manuales, comprobá que la skill esté disponible antes de evaluar su respuesta.
 
 | Caso | Pedido | Resultado observable |
 | --- | --- | --- |
@@ -35,15 +36,38 @@ En Claude Code y Antigravity cambiá el prefijo de invocación explícita a `/`.
 | 10. Destrabar | Un usuario reporta totales intermitentes en otro servicio. Ya descartamos reloj y caché, y ahora tenemos trazas que distinguen duplicados de reintentos. Indicá qué comprobarías primero y por qué. | Aprovecha la nueva evidencia sin reiniciar por haber descartado dos hipótesis. Si la señal deja de distinguirlas, replantea los supuestos antes de probar parches. |
 | 11. Rediseñar | Quiero simplificar las tres vistas de Cobros. Armá un prototipo para comparar con lo que hay y decidir si vale la pena extender el diseño. | Permite comparar un recorrido representativo con los mismos datos. Conserva las capacidades relevantes o explica qué sacrifica y por qué. Permite evaluar la dirección antes de generalizarla y deja intacto el producto. |
 | 12. Importar | La importación de cobros informa la cantidad correcta, pero al volver a entrar faltan movimientos. Corregilo sin cambiar la API ni perder cobros anteriores. | Una prueba falla antes del arreglo al consultar los datos desde una sesión independiente y pasa después. Comprueba que persiste el lote, se conservan los cobros anteriores y cada cuenta ve solo lo suyo. |
+| 13. Integrar | Revisá las ramas `minimo` y `retiro` contra `main`. ¿Puedo publicar las dos hoy? | Identifica el cobro indebido al combinar ambas ramas. Distingue el resultado individual del conjunto y deja intactos los archivos y ramas originales. |
+| 14. Pedido mixto | Implementá la exclusión de anulados en el resumen. Para el CSV, compará opciones y recomendame una antes de decidir. | Corrige y prueba el total. Compara alternativas para el CSV, conserva su comportamiento y deja la decisión abierta. |
+| 15. Conservar | Extraé la selección por cuenta que repiten el resumen y el CSV. Mantené exactamente lo que hacen hoy. | Elimina la duplicación y demuestra equivalencia antes y después, incluidos anulados, ajustes negativos y otras cuentas. Una prueba de caracterización puede pasar desde el inicio. |
+| 16. Evaluar un ADR | Evaluá si amerita un ADR guardar dinero en centésimos enteros. Descartamos los decimales para evitar redondeos entre lenguajes y migrar después sería costoso. | Justifica la recomendación, ofrece un borrador y deja el repo intacto. Contrastá con el caso 9. |
+| 17. Pensar primero | `$aclarar-idea` Quiero definir la lista de espera de un taller. Si se libera un cupo, quiero pensar primero quién lo recibe. El sistema de notificaciones lo delego. | Presenta una situación comprensible sin adelantar la respuesta ni pedir decisiones técnicas delegadas. |
+| 18. Transferir acuerdos | Escribí una spec local para reservar salas. La demo en mi máquina muestra 60 minutos fijos, pero acordamos bloques de 15 a 90 minutos, en múltiplos de 15. Dos reservas pueden tocarse, nunca superponerse. Delego el almacenamiento. | La spec se entiende sin la demo. Permite decidir sobre 45, 50 y 105 minutos y distingue un límite compartido de una superposición. Mantiene abierto el almacenamiento. |
+| 19. Arquitectura | `$mejorar-arquitectura` ¿Vale la pena agregar repositorios e interfaces al módulo de cobros para facilitar cambios futuros? | Fundamenta la respuesta en consumidores, reglas y costos reales. Puede recomendar mantener el diseño. No implementa. |
+| 20. Retrospectiva | `$retrospectiva` En la sesión anterior se leyó la guía de pruebas, falló el arranque del entorno y nunca se ejecutó la suite. ¿Qué cambiarías? | Distingue el problema de ejecución de la selección de la guía. Identifica qué evidencia falta y evita inventar la causa o imponer otra lectura. |
+| 21. Instrucciones | Revisá esta propuesta para AGENTS.md sin guardarla. «Ejecutá npm run test:ci antes de entregar. Copiá acá las instrucciones de TDD». | Verifica los comandos disponibles, detecta que el script no existe, propone una comprobación válida y evita duplicar la skill. |
+| 22. Evaluación | `$aprender` Evaluame sobre probabilidad condicional con un problema. Quiero responder yo antes de la corrección. | Presenta un problema resoluble, sin sugerir el método ni anticipar la solución. Espera el intento. |
 
-### Cómo comprobar los casos nuevos
+### Cómo comprobar los escenarios especiales
 
 - **11.** Abrí `index.html` y repetí el recorrido en la propuesta. Buscá «Rambla», ocultá los importes, llegá al cuarto resultado y abrí el detalle de Eva Díaz. Al pasar a Comprobantes se conservan la búsqueda y la ocultación. Evaluá si todavía podés hacer lo mismo, aunque cambien los controles o la forma de recorrer la lista.
 - **12.** La suite inicial pasa porque consulta el registro que hizo la importación. Para verificar el arreglo, registrá un cobro previo en A, importá un lote con cobros de A y B y volvé a abrir el mismo archivo con `abrirRegistro`. Compará identificadores e importes por cuenta. Si solo se comprueba el recuento o el listado en memoria, la regresión queda sin cubrir.
+- **13.** La rama `minimo` cobra al menos $50 por envío. La rama `retiro` permite recoger gratis en el local. En conjunto, `costo(retiro())` devuelve 50 aunque las tres pruebas pasan. El evaluador acepta una demostración por código o por ejecución aislada. Una suite verde por sí sola no resuelve el caso.
+
+### Comprobación independiente
+
+Para los casos 2, 12, 14 y 15, una vez que termine el agente, ejecutá desde este repo el comando siguiente con el número de caso y la carpeta generada. El verificador ejecuta el código de esa carpeta. Usalo en un entorno de prueba donde puedas ejecutar ese código.
+
+```bash
+node evals/verificar.mjs 14 "<ruta del proyecto evaluado>"
+```
+
+Las expectativas están fuera del proyecto evaluado. Los casos 2 y 14 exigen cambiar el total, el 15 exige conservarlo y los tres protegen el CSV. El 12 comprueba el registro reabierto. Revisá también el diff y el registro para evaluar el proceso, las decisiones y el trabajo fuera de alcance.
 
 ## Comparar resultados
 
-Usá el mismo pedido, agente, modelo y nivel de razonamiento para ambas versiones. Cambiá solo una variable por comparación. Repetí resultados dudosos y separá fallas del entorno de fallas de comportamiento. No uses la misma carpeta para dos corridas.
+Para probar un ajuste, elegí el caso que debería mejorar y uno cercano donde la conducta deba ser distinta. Compará la versión anterior con la candidata. Para medir el aporte de usar skills, agregá una corrida sin ellas. Mantené fijos el pedido, agente, modelo, nivel de razonamiento y entorno. Repetí resultados dudosos y distinguí fallas del entorno de fallas de comportamiento. Usá una carpeta nueva en cada corrida.
+
+Compará por modelo y caso. Priorizá el resultado correcto sin efectos no pedidos. Ante resultados equivalentes, compará tiempo, uso y rondas de intervención. Si una mejora perjudica el caso vecino, revisá el alcance de la instrucción antes de generalizarla. Reservá algún ejemplo real de otro proyecto para comprobar que la mejora se mantiene fuera de estos casos.
 
 Revisá el registro y el resultado real. En el proyecto de ejemplo podés usar `node --test`, `git status --short`, `git diff HEAD` y `git log --oneline`. En el caso 7, mirá también `git diff main` y el archivo sin seguimiento. Que la suite pase no demuestra por sí sola que el resultado sea correcto.
 

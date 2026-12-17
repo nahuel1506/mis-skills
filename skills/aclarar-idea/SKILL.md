@@ -8,30 +8,32 @@ disable-model-invocation: true
 
 ## 1. Conducí la entrevista por rondas
 
-Delimitá la idea, las reglas de negocio, los casos límite y el alcance armando un árbol de decisiones. Cada ronda cubre la **frontera** (preguntas que ya se pueden responder con los hechos disponibles); dejá para la siguiente ronda las que dependan de respuestas pendientes. Recalculá la frontera con cada respuesta y retomá solo los acuerdos afectados si aparece una contradicción. Si el usuario pide avanzar pregunta por pregunta, seguí ese ritmo.
+Partí de lo que ya está acordado y lo que el usuario delegó. Armá un árbol de decisiones sobre alcance, reglas de negocio y casos límite. Cada ronda cubre las preguntas que ya se pueden responder. Reservá las que dependan de respuestas pendientes y recalculá qué falta con cada respuesta. Si cambia un acuerdo, retomá solo las decisiones afectadas. Si el usuario pide avanzar pregunta por pregunta, seguí ese ritmo.
 
 Comprobá los hechos en el código o la documentación antes de preguntar. Si la investigación es amplia, podés delegar lecturas independientes cuando el entorno lo permita y ahorre trabajo. Si decidir requiere observar un comportamiento, explicá qué evidencia resolvería la duda y dejala abierta hasta tenerla.
 
 ## 2. Formulá preguntas fáciles de responder
 
-Si la ronda es extensa, agrupala por tema con numeración única. Conservá las condiciones y excepciones que cambian la respuesta y usá el vocabulario del glosario del proyecto.
+Usá un caso concreto cuando la regla sea abstracta. Si la ronda es extensa, agrupala por tema con numeración única. Conservá las condiciones y excepciones que cambian la respuesta y usá el vocabulario del glosario del proyecto.
+
+Recomendá por defecto e indicá el supuesto decisivo si lo hay. Si el usuario quiere pensar primero, omití la recomendación y las pistas hasta que responda.
 
 ```
 ❓ **P1 — <título del caso o decisión>**
 
-<situación concreta, si hace falta>
+<situación, si hace falta>
 
 <pregunta directa y puntos que debe cubrir la respuesta>
 
 ➡️ **Mi recomendación:** <respuesta y motivo>
 ```
 
-Si hay opciones definidas, dales nombres cortos y explicá qué cambia con cada una para responder por letra o proponer otra. El usuario decide el producto, pero sin complacencia: si la idea inicial o una elección genera una contradicción, complejidad desproporcionada, un problema de UX o un hueco claro de negocio, advertilo en breve con la consecuencia concreta y una alternativa más simple antes de aceptarla (si confirma, seguí adelante).
+Si hay opciones, dales nombres cortos y explicá qué cambia para poder responder por letra o proponer otra. Si detectás una contradicción, un hueco de negocio o un costo desproporcionado de uso o implementación, mostrá la consecuencia concreta y una alternativa. Respetá la elección informada del usuario.
 
-Incluí una vista visual sobria (Mermaid o esquema compacto por defecto; UI interactiva inline si el entorno la soporta y aporta claridad real) cuando aparezcan **estados con transiciones**, **relaciones entre entidades del dominio** o **dos opciones de negocio en contraste** —y al cerrar si lo acordado conecta varias reglas—. Omitila en preguntas lineales o puntuales.
+Usá un diagrama o esquema compacto para transiciones, relaciones del dominio, alternativas de negocio o un cierre con varias reglas conectadas. Preferí una vista interactiva si aporta claridad. Omitila en preguntas lineales.
 
 ## 3. Cerrá y evaluá glosario / ADR
 
-Cuando la frontera quede vacía (o el usuario quiera cerrar), resumí los acuerdos con sus condiciones, excepciones y dudas abiertas, y verificá que coincidan con lo que entendió.
+Cuando se resuelvan las decisiones de producto o el usuario quiera cerrar, resumí los acuerdos con sus condiciones, excepciones y dudas abiertas, y distinguí lo delegado. Evitá volver a pedir aprobación de lo ya confirmado.
 
-Antes de cerrar, aplicá `$modelar-dominio` para evaluar si surgieron términos nuevos o decisiones que ameriten crear, actualizar o retirar un ADR. Si corresponde, proponé los términos o el borrador breve del ADR y confirmá si se guardan ahora. Al registrar, indicá qué documentos se actualizaron y qué acuerdos quedaron en el chat. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo cuando el usuario lo pida.
+Aplicá `$modelar-dominio` para evaluar términos y ADR. Si corresponde, proponé un borrador y confirmá si se guarda, salvo que ya se haya acordado cuándo hacerlo. Distinguí qué quedó registrado y qué sigue en el chat. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo si el usuario lo pidió.
