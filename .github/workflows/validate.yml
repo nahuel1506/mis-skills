@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci --ignore-scripts
-      - run: npm test
+      - run: npm ci --prefix .github --ignore-scripts
+      - run: node .github/validate-skills.mjs

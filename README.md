@@ -113,15 +113,13 @@ Cada fila muestra las referencias directas de una skill. El apoyo depende de la 
 
 En `AGENTS.md` indicá las particularidades que cuesta deducir del código. Por ejemplo, qué clave identifica una operación entre servicios, dónde se verifica un contrato o qué guía de diseño usan las pantallas. Para frontend, podés enlazar `DESIGN.md` y elegir una guía de interfaz instalada según la tarea. Usá `$escribir-para-agentes` para contrastar las instrucciones con el repo y la CI.
 
-## Validar la colección
+## Validar la estructura
 
-Solo para mantener este repo, usá Node.js 22 o posterior. La instalación de las skills sigue siendo independiente.
+GitHub Actions comprueba los nombres y las carpetas de las skills, las cabeceras YAML, los modos de invocación, el catálogo, las referencias entre skills y los enlaces locales. La validación se ejecuta en cada pull request y al publicar en `main`.
+
+Para repetirla desde la raíz del repositorio, usá Node.js 22 o posterior. En PowerShell podés reemplazar `npm` por `npm.cmd`.
 
 ```bash
-npm ci --ignore-scripts
-npm test
+npm ci --prefix .github --ignore-scripts
+node .github/validate-skills.mjs
 ```
-
-En PowerShell podés usar `npm.cmd`. Con `npm run validate` se comprueban configuración, catálogo y enlaces locales. Al cambiar una referencia como `$revisar-codigo` en un `SKILL.md`, actualizá la tabla de instalaciones. Reservá la columna de apoyo automático para las skills que admiten esa activación.
-
-Para comparar versiones o modelos, elegí dos [casos de comportamiento](./evals/README.md) con pedidos parecidos que deban resolverse de forma distinta. Algunos incluyen comprobaciones independientes del código entregado. La CI prueba los escenarios y el validador sin llamar a modelos.
