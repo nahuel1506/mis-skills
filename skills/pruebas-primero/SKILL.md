@@ -1,22 +1,19 @@
 ---
 name: pruebas-primero
-description: Aplica TDD desde la interfaz del consumidor cuando lo pide el usuario u otra skill.
+description: Aplica TDD o escribe pruebas de regresión por pedido del usuario o de otra skill.
 ---
 
 ## Qué probar
 
-Usá la interfaz del consumidor y derivá el resultado esperado del contrato o un ejemplo independiente de la implementación.
+Derivá la expectativa del contrato o de un ejemplo independiente. Desde la interfaz del consumidor, contrastá el fallo con un caso cercano que deba seguir funcionando. Aceptá implementaciones equivalentes salvo que el método sea un requisito.
 
-- Para efectos externos o persistentes, comprobá lo recibido o releé desde otra sesión. Un resultado exitoso puede ocultar una escritura perdida.
-- Contrastá reglas y excepciones entre rutas. Si comparten estado, probá una secuencia que las cruce.
-- Reutilizá el límite de prueba acordado o uno fiable del repo. Consultá antes de agregar infraestructura o cambiar garantías. Para sustituir dependencias, consultá [mocking.md](mocking.md).
+- Para efectos persistentes o externos, verificá desde el receptor o con una lectura independiente de la caché. Cruzá rutas que compartan estado.
+- Usá el límite de prueba acordado. Consultá antes de agregar infraestructura o cambiar garantías. Para sustituir dependencias, consultá [mocking.md](mocking.md).
 
-## Ciclo
+## Ciclo por comportamiento
 
-Para fallos o lógica delicada, avanzá un comportamiento por vez. En flujos claros podés agrupar por recorrido. Si solo se pidió la prueba, limitate al primer paso.
+1. **Rojo.** Reutilizá la reproducción o escribí y ejecutá la prueba antes del arreglo. Confirmá el motivo del fallo. Si pasa, distinguí si la regla ya se cumple o si la prueba admite el error. Un fallo de entorno deja la regla sin verificar. Si solo se pidió la prueba, terminá acá.
+2. **Verde.** Hacé el cambio y repetí la prueba sin debilitar el contrato.
+3. **Refactorización.** Simplificá y repetí los controles afectados.
 
-1. **Rojo.** Reutilizá la prueba que reproduce el fallo o escribila antes de cambiar el código. Verificá que falle por el motivo esperado. Si pasa, comprobá si el comportamiento ya existe o la prueba admite el error.
-2. **Verde.** Implementá lo necesario y volvé a probar sin debilitar garantías.
-3. **Refactorización.** Simplificá y repetí las pruebas.
-
-Si solo refactorizás, cubrí primero los casos desprotegidos con pruebas que pasen. Compará las mismas entradas antes y después. Para retoques mecánicos o visuales sin lógica nueva alcanza la verificación del proyecto.
+Si solo refactorizás, compará las mismas entradas antes y después partiendo de pruebas verdes. Para retoques visuales o mecánicos sin lógica nueva alcanza la verificación local. Informá solo resultados observados.

@@ -5,14 +5,17 @@ description: Divide planes, specs o entregas en tickets verificables con depende
 
 ## División
 
-Dividí lo acordado en entregas verticales verificables en sesiones independientes. Si solo se comprueban juntas, alcanza un ticket. Conservá criterios, excepciones y contratos. Incluí los acuerdos indispensables de referencias inaccesibles sin exponer datos privados. Comprobá la cobertura de la spec.
+Partí de los acuerdos vigentes. Preferí entregas verticales verificables en sesiones independientes. Si solo se comprueban juntas, alcanza un ticket. Conservá criterios, excepciones, contratos y partes reservadas al usuario. Resumí las referencias inaccesibles sin exponer datos privados.
 
 - Para trabajo paralelo, fijá contratos compartidos y asigná la verificación conjunta al primer ticket que pueda hacerla. Bloqueá solo por resultados imprescindibles. Justificá qué desbloquea cada refactor previo.
-- En migraciones mecánicas amplias, expandí, migrá por lotes y contraé. Si comparten rama, incluí un ticket de integración final.
+- Si una duda puede invalidar varias tareas, priorizá cómo resolverla. Dejá condicionado el trabajo que dependa de ella. Si cambió el objetivo, revisá los bloqueos y criterios afectados antes de reutilizar el plan.
+- En migraciones amplias, elegí cortes que preserven la compatibilidad necesaria. Si los lotes comparten rama, asigná la integración final.
+
+Comprobá que cada criterio tenga un responsable y una verificación, incluidos los efectos entre tickets. Si hay bloqueos circulares, separá el contrato compartido o reuní las piezas que se necesitan mutuamente.
 
 ## Publicación
 
-Si falta aprobación, presentá título, entrega, verificación y bloqueos por ticket y pedila para el conjunto. Con la división aprobada, publicá en orden de dependencias sin duplicar tickets existentes.
+Si solo se pidió planificar, terminá con la propuesta. Si falta aprobación, presentá títulos, entregas, verificaciones y bloqueos y pedila para el conjunto. Con aprobación o pedido explícito de publicación directa, publicá en orden de dependencias sin duplicar tickets ya creados.
 
 Usá el destino acordado o configurado y las etiquetas, dependencias y subtareas nativas. Por defecto guardá en `.scratch/<feature-slug>/issues/<NN>-<slug>.md` con este formato local.
 

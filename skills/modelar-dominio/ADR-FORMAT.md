@@ -11,7 +11,7 @@ updated: YYYY-MM-DD
 {Contexto, elección y motivo en una a tres oraciones.}
 ```
 
-Expresá límites y consecuencias poco evidentes en términos de arquitectura o dominio. Evitá detalles que caduquen al refactorizar. Si importa por qué se descartó una alternativa, incluí **Opciones consideradas**.
+Expresá límites y consecuencias en términos de arquitectura o dominio. Si la elección depende de una premisa que puede cambiar, anotá qué justificaría revisarla. Evitá detalles que caduquen al refactorizar. Para descartes relevantes, incluí **Opciones consideradas**.
 
 - Si el proyecto exige historial inmutable, respetá sus estados y proceso de sustitución.
 - En los demás casos, al cambiar una decisión vigente conservá el identificador, actualizá `updated` y anotá la opción anterior, fecha de retiro y motivo en **Opciones consideradas**.

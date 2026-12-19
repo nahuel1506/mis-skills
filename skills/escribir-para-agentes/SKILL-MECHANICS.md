@@ -15,6 +15,6 @@ Mantené el mismo modo en Codex y Claude Code. Para activación automática omit
 
 ## Dependencias y evaluación
 
-Separá una skill si tiene uso independiente o compartido. Guardá las referencias dentro de su carpeta. Mencioná otras skills de esta colección como `$revisar-codigo` y documentá qué instalar por separado.
+Separá una skill si tiene uso independiente o compartido. Distinguí cuándo se aplica dentro del pedido y cuándo solo se ofrece como paso siguiente. Guardá las referencias dentro de su carpeta. Mencioná otras skills de esta colección como `$revisar-codigo` y documentá qué instalar por separado.
 
-Probá en sesiones limpias una invocación explícita y dos pedidos similares que necesiten respuestas distintas. Comprobá disponibilidad, lectura y resultado. Compará con la versión anterior para medir el ajuste y sin la skill para medir su aporte. Mantené fijos pedido, agente, modelo, esfuerzo y entorno. Instalá las carpetas completas, incluidas referencias y políticas.
+Si se pidió medir el rendimiento, distinguí selección y resultado. Compará versiones en sesiones limpias bajo las mismas condiciones y verificá qué copia se leyó. Para medir el aporte de la skill, incluí un control sin ella.

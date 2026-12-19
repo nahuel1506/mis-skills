@@ -1,17 +1,17 @@
 ---
 name: modelar-dominio
-description: Aclara términos del negocio y evalúa o registra acuerdos en el glosario y decisiones arquitectónicas en ADR.
+description: Resuelve ambigüedades de vocabulario del negocio y evalúa o registra glosarios y decisiones de arquitectura (ADR).
 ---
 
-Usá las rutas y convenciones del proyecto. Por defecto, buscá `GLOSSARY.md` en la raíz y los ADR en `docs/adr/`. Si existe `GLOSSARY-MAP.md`, ubicá el contexto antes de elegir glosario.
+Seguí las convenciones del proyecto. Por defecto, buscá `GLOSSARY.md` en la raíz y ADR en `docs/adr/`. Si existe `GLOSSARY-MAP.md`, ubicá primero el contexto.
 
 ## Qué registrar
 
-- **Glosario.** Solo términos propios del negocio con significado acordado. Conservá el vocabulario vigente. Si dos interpretaciones cambian una regla, mostrá un caso que las distinga. Separá el comportamiento actual del deseado y preguntá solo si persiste la duda.
-- **ADR.** Proponelo si hubo alternativas reales, revertir la decisión sería costoso y el motivo se perdería al leer solo el código. Contrastá con los ADR vigentes.
+- **Glosario.** Solo conceptos del negocio con significado acordado. Si dos sentidos cambian una regla, mostrá el caso que los distingue. Separá comportamiento actual de intención. Preguntá si persiste la duda y usá el término acordado en adelante.
+- **ADR.** Proponelo si hubo alternativas reales, revertir la elección sería costoso y el motivo se perdería al leer solo el código. Si cambió una premisa de un ADR vigente, señalá qué decisión conviene revisar. Conservá el acuerdo hasta que se reemplace.
 
-## Registrá lo acordado
+## Cuándo escribir
 
-Si solo se pidió evaluar o proponer, ofrecé un borrador sin editar. Si ya se acordó guardar, respetá el momento elegido sin reconfirmar. Si falta decidirlo, consultá antes de escribir.
+Si solo se pidió evaluar o proponer, ofrecé un borrador sin editar. Si se encargó registrar acuerdos, guardá cada uno al resolverlo, salvo que se haya elegido guardar al cierre. No vuelvas a pedir permiso por lo ya acordado. Si falta decidir si se guarda, confirmalo antes de escribir.
 
-Al registrar, seguí [GLOSSARY-FORMAT.md](GLOSSARY-FORMAT.md) o [ADR-FORMAT.md](ADR-FORMAT.md) según corresponda. Creá archivos o directorios solo al registrar la primera entrada.
+Al registrar, seguí [GLOSSARY-FORMAT.md](GLOSSARY-FORMAT.md) o [ADR-FORMAT.md](ADR-FORMAT.md). Creá archivos o directorios solo con la primera entrada.

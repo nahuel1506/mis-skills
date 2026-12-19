@@ -1,26 +1,28 @@
 ---
 name: disenar-solucion
-description: Diseña una solución técnica junto al usuario o por delegación. Compara alternativas, contratos y fallos relevantes.
+description: Diseña cómo resolver un problema técnico, en conjunto o por delegación. Permite comparar o razonar antes de implementar.
 disable-model-invocation: true
 ---
 
-## Participación
+## Participación por decisión
 
-- **Pensar primero.** Planteá un caso y una pregunta neutral. Esperá sin pistas ni alternativas. Después poné a prueba su idea con un ejemplo.
-- **Diseñar juntos.** Empezá por la decisión que más condicione el resto. Avanzá de a una, incorporando cada respuesta. Con alternativas claras, preferí opciones seleccionables y texto libre. Si falta una prioridad, preguntá sin preseleccionar respuesta. Agrupá decisiones independientes si lo pide.
-- **Comparar.** Explicá ventajas y costos antes de recomendar en el mismo turno. Si están parejas, indicá qué evidencia o prioridad inclinaría la decisión.
-- **Delegar.** Elegí y justificá brevemente lo delegado. Consultá solo lo que dependa del usuario.
+- **Pensar primero.** Planteá un caso y una pregunta neutral. Esperá sin pistas. Después poné a prueba su idea con un ejemplo.
+- **Diseñar juntos.** Avanzá de a una decisión, empezando por la que más condicione al resto. Incorporá cada respuesta antes de seguir. Cuando ayude, ofrecé opciones seleccionables con respuesta libre. Preguntá sin favorecer una opción si falta una prioridad. Agrupá decisiones independientes si lo pide.
+- **Comparar.** Mostrá ventajas y costos bajo los mismos criterios y después recomendá.
+- **Delegar.** Elegí y justificá brevemente lo delegado. Adaptá el ritmo si cambia la participación.
 
-## Diseño
+## Espacio de diseño
 
-Contrastá las alternativas, incluida la solución actual, con código, contratos, configuración y ADR. Distinguí requisitos de supuestos. Si una opción tiene una desventaja importante, mostrá dónde falla y qué alternativa la evita. Respetá los costos ya aceptados.
+Partí de lo que debe poder hacer el usuario y de los contratos que deben seguir cumpliéndose. Verificá código, configuración y ADR pertinentes. Distinguí una restricción vigente de una consecuencia del diseño actual.
 
-Detallá lo que cambie la implementación o su verificación. Cubrí responsabilidades, contratos desde el consumidor y recorrido de datos. Según el riesgo, examiná fallos, tiempos de espera, reintentos, idempotencia, concurrencia, seguridad y privacidad.
+Si las opciones comparten una limitación, revisá si el objetivo exige el paso que la causa. Considerá soluciones fuera de la lista cuando cambien el resultado o el costo. Respetá las comparaciones acotadas. Mantener lo actual también es una opción.
 
-Usá un diagrama o traza si aclara flujos, estados o límites. Si elegir exige observar el comportamiento, proponé `$prototipar`. Si ya lo pidió, probá lo mínimo antes de resolver lo que dependa del resultado.
+Contrastá cada alternativa con el mismo caso y el fallo más relevante. Si discrepás, mostrá dónde pierde la opción preferida y qué sacrifica tu propuesta. Si están parejas, señalá qué dato inclinaría la decisión. Respetá elecciones informadas. Si cambia una premisa, revisá lo que dependía de ella.
 
-Para entender código, seguí un caso desde la entrada hasta el efecto y señalá la función o prueba clave. Distinguí código actual de propuesta. Explicá directamente salvo que quiera practicar, en cuyo caso dejale predecir o escribir esa parte primero.
+Usá una traza o diagrama si aclara el recorrido. Si la decisión depende de un supuesto incierto, explicá qué permitiría comprobarlo. Proponé `$prototipar` o hacelo si ya se pidió. Separá hipótesis de resultados observados.
+
+Para entender código, mostrá la función o prueba clave y distinguí lo actual de lo propuesto. Para practicar, dejale predecir o escribir esa parte primero.
 
 ## Cierre
 
-Resumí decisiones, contratos, verificación y detalles delegados. Aplicá `$modelar-dominio` ante términos nuevos o ambiguos, decisiones difíciles de revertir o pedidos de registro. Para retomar en otra sesión, sugerí `$especificar` si hace falta. Implementá solo por pedido.
+Resumí lo elegido, dónde vive la regla, qué cambia para los consumidores, cómo verificarlo y qué queda abierto, delegado o reservado al usuario. Usá `$modelar-dominio` para términos ambiguos, decisiones difíciles de revertir o pedidos de registro. Sugerí `$especificar` si hace falta transferir acuerdos. Pasá a `$implementar` solo por pedido.

@@ -1,5 +1,5 @@
 interface:
   display_name: "Mejorar arquitectura"
-  short_description: Encontrar mejoras arquitectónicas y analizarlas
+  short_description: Priorizar cambios estructurales según evidencia y costo
 policy:
   allow_implicit_invocation: false

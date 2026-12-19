@@ -19,13 +19,15 @@ npx skills add nahuel1506/mis-skills --skill implementar pruebas-primero revisar
 
 Actualizá las instaladas en el proyecto con `npx skills update --project --source nahuel1506/mis-skills`. Para usarlas en todos tus proyectos, agregá `-g` al instalar y cambiá `--project` por `--global` al actualizar. Si querés elegir agentes, agregá por ejemplo `-a codex -a antigravity` al instalar.
 
-Cada skill vive en `skills/<nombre>/` con sus referencias y configuración. Si las tenías agrupadas por categoría, revisá cualquier cambio local y conservá una sola copia por nombre al reinstalar. Si ya las tenías por nombre, conservan el mismo identificador.
+Cada skill vive en `skills/<nombre>/` con sus referencias y configuración. Si combinás una instalación global con otra por proyecto, verificá cuál se leyó al comparar versiones. [Codex puede mostrar ambas](https://learn.chatgpt.com/docs/build-skills). [Antigravity](https://antigravity.google/docs/skills/) distingue las rutas globales y las del proyecto.
 
 ## Cómo combinarlas
 
 Usá `$implementar` en Codex o `/implementar` en Claude Code y Antigravity. Dentro de la colección, el prefijo `$` identifica otra skill. Podés pedir la tarea en lenguaje natural si admite activación automática.
 
 El catálogo refleja la configuración de Codex y Claude Code. Las **5 manuales** se eligen explícitamente. Las **9 automáticas** también admiten invocación manual. Antigravity documenta ambos modos de uso, pero no garantiza el mismo bloqueo de activación automática. Consultá [cómo funciona cada agente](./skills/escribir-para-agentes/SKILL-MECHANICS.md).
+
+Los recorridos son opcionales. Entrá donde lo necesites y combiná niveles de autonomía en el mismo pedido. Por ejemplo, «Implementá el resumen. Para el CSV, compará alternativas y esperá mi decisión».
 
 ```mermaid
 flowchart LR
@@ -34,21 +36,23 @@ flowchart LR
     B <--> P["$prototipar"]
     A <--> P
     B --> D
-    B -. "si hace falta" .-> C["$especificar"]
+    A -.-> C["$especificar"]
+    B -.-> C
     C --> D
     C -.-> T["$dividir-en-tareas"] --> D
-    D -. "cambio de comportamiento" .-> E["$pruebas-primero"]
-    D --> F["$revisar-codigo"]
+    D -. "cambia comportamiento" .-> E["$pruebas-primero"]
+    D -. "por riesgo o pedido" .-> F["$revisar-codigo"]
+    I["$diagnosticar-errores"] -. "si se pide corregir" .-> E
+    I -. "al revisar el arreglo" .-> F
 ```
 
 ### Cómo elegir flujo y tipo de modelo
-
-Podés entrar en cualquier paso y terminar ahí. También podés combinar distintos niveles de autonomía en un pedido. Por ejemplo, «Implementá el resumen. Para el CSV, compará alternativas y esperá mi decisión».
 
 Al aclarar una idea o diseñar juntos, avanzás de a una pregunta. Podés decir «agrupá las independientes», «quiero pensar primero» o «recomendame vos» en cualquier momento.
 
 - **Ver antes de decidir.** «No me imagino el alta de una suscripción. Mostrame un boceto del paso de pago». Si necesitás probarlo, pedí un prototipo de ese paso y retomá la decisión.
 - **Seguir el código.** «Implementalo y seguí un cobro desde la entrada hasta el total». Para practicar, «dejame escribir el filtro a mí y encargate de las pruebas». Si delegás todo, alcanza con pedir la implementación.
+- **Revisar.** La implementación incluye contrastar el cambio con el pedido. Para un ajuste local bien cubierto de bajo riesgo basta una revisión breve. Podés pedir `$revisar-codigo` por separado o junto con la entrega.
 
 | Situación | Flujo posible |
 | --- | --- |
@@ -90,19 +94,24 @@ Conservá el hilo mientras el contexto ayude. Si acumulaste alternativas descart
 | [$aprender](./skills/aprender/SKILL.md) | Aprendizaje | Manual | Pedir una explicación visual, practicar con ayuda gradual o rendir un examen sin pistas. |
 
 <details>
-<summary>Dependencias al instalar por nombre</summary>
+<summary>Qué instalar junto con cada skill</summary>
 
-| Si instalás… | Incluí también… |
-| --- | --- |
-| `aclarar-idea` o `disenar-solucion` | `modelar-dominio` para evaluar o registrar términos y ADR. `prototipar` si querés probar una alternativa. |
-| `implementar` | `pruebas-primero` y `revisar-codigo`. Sumá `modelar-dominio` para cambios de glosario o ADR. |
-| `diagnosticar-errores` | `pruebas-primero` y `revisar-codigo` si aplicás y revisás la corrección |
+Cada fila muestra las referencias directas de una skill. El apoyo depende de la tarea. La última columna ofrece continuaciones opcionales. Mencionar una skill no instala su carpeta ni garantiza que el agente la abra.
+
+| Si instalás… | Apoyo automático según el caso | A pedido o como paso sugerido |
+| --- | --- | --- |
+| `aclarar-idea` | `modelar-dominio` al precisar términos o registrar acuerdos | `prototipar`, `disenar-solucion`, `especificar`, `implementar` |
+| `disenar-solucion` | `modelar-dominio` para términos y ADR | `prototipar`, `especificar`, `implementar` |
+| `implementar` | `pruebas-primero` si cambia el comportamiento, `revisar-codigo` según el riesgo, `modelar-dominio` para registros | — |
+| `diagnosticar-errores` | `pruebas-primero` y `revisar-codigo` si se pidió corregir | — |
+| `mejorar-arquitectura` | — | `disenar-solucion`, `implementar` |
+| `retrospectiva` | `escribir-para-agentes` si también encargás editar instrucciones | — |
 
 </details>
 
 ## Convenciones por repositorio
 
-En el `AGENTS.md` de cada proyecto conviene declarar solo lo no evidente: separación de capas, comandos de verificación, componentes reutilizables y enlace a `DESIGN.md` si existe. Usá `$escribir-para-agentes` cuando quieras crearlo o auditarlo contra el código y la CI reales.
+En `AGENTS.md` indicá las particularidades que cuesta deducir del código. Por ejemplo, qué clave identifica una operación entre servicios, dónde se verifica un contrato o qué guía de diseño usan las pantallas. Para frontend, podés enlazar `DESIGN.md` y elegir una guía de interfaz instalada según la tarea. Usá `$escribir-para-agentes` para contrastar las instrucciones con el repo y la CI.
 
 ## Validar la colección
 
@@ -113,6 +122,6 @@ npm ci --ignore-scripts
 npm test
 ```
 
-En PowerShell podés usar `npm.cmd`. Para repetir solo la validación de la colección, ejecutá `npm run validate`. La CI verifica las pruebas del validador, la configuración, el catálogo, las referencias entre skills y que los enlaces locales de cada skill viajen con ella. El validador de esta colección admite los campos de Claude Code que el validador genérico de Codex marca como desconocidos.
+En PowerShell podés usar `npm.cmd`. Con `npm run validate` se comprueban configuración, catálogo y enlaces locales. Al cambiar una referencia como `$revisar-codigo` en un `SKILL.md`, actualizá la tabla de instalaciones. Reservá la columna de apoyo automático para las skills que admiten esa activación.
 
 Para comparar versiones o modelos, elegí dos [casos de comportamiento](./evals/README.md) con pedidos parecidos que deban resolverse de forma distinta. Algunos incluyen comprobaciones independientes del código entregado. La CI prueba los escenarios y el validador sin llamar a modelos.

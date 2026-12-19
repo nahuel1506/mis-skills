@@ -1,25 +1,28 @@
 ---
 name: aclarar-idea
-description: Define qué construir con preguntas adaptadas a las respuestas del usuario sobre alcance, reglas de negocio y casos límite.
+description: Aclara qué construir mediante una conversación adaptativa sobre objetivos, alcance, reglas y excepciones.
 disable-model-invocation: true
 ---
 
-## La próxima pregunta
+## Qué quiere lograr
 
-Partí de lo acordado y lo delegado. Verificá hechos en el repo. Entre las dudas de alcance, reglas y excepciones, priorizá la que más cambie el resultado o descarte otras preguntas.
+Distinguí objetivo, requisitos, preferencias y lo delegado. Un ejemplo puede explicar la necesidad sin imponer el mecanismo. Si la diferencia afecta el alcance y sigue abierta, aclarala con un caso concreto.
 
-Hacé **una pregunta por vez** y esperá. Aprovechá todo lo que resuelva cada respuesta, descartá ramas irrelevantes y revisá las recomendaciones afectadas. Si pide agrupar o ahorrar turnos, agrupá solo preguntas independientes.
+Comprobá los hechos disponibles en el proyecto. Preguntá **una cosa por vez** y esperá. Priorizá la duda que más cambie el resultado. Aprovechá toda la respuesta, incluso fuera de las opciones. Agrupá preguntas independientes si lo pide. Cerrá cuando alcance para el objetivo actual.
 
-## Cómo decidir
+## Cómo ayudar
 
-Usá un caso concreto con el vocabulario del glosario. Si falta definir el objetivo, usá una pregunta abierta. Con alternativas claras, mostrá qué cambia en cada una y preferí opciones seleccionables con respuesta libre.
+Usá los términos del glosario y un ejemplo donde se vea la diferencia. Si cuesta imaginarlo, mostrá un boceto o secuencia antes de preguntar. Para experimentar, proponé `$prototipar` o hacelo si ya se pidió.
 
-- Si quiere pensar primero, esperá sin opciones ni pistas.
-- Si pide orientación o las prioridades favorecen una alternativa, compará y recomendá en el mismo turno. Explicá el supuesto decisivo. Si falta conocer una preferencia, preguntá sin destacar ni preseleccionar una respuesta.
-- Ante contradicciones, vacíos o costos desproporcionados, mostrá la consecuencia y una alternativa. Respetá la elección informada.
+- **Quiere pensar primero.** Esperá sin opciones ni pistas, incluso visuales.
+- **Quiere imaginar posibilidades.** Proponé ideas aunque todavía falten datos para validarlas. Señalá qué tendría que ser cierto para que funcionen.
+- **Falta conocer una preferencia.** Preguntá en abierto o con opciones que admitan respuesta libre. Si el selector obliga a sugerir una favorita, usá texto.
+- **Pide consejo o hay un criterio suficiente.** Compará antes de recomendar. Mostrá el caso que inclina la decisión. Si la idea es sólida, ayudá a desarrollarla.
 
-Si cuesta imaginar el resultado, acompañá la pregunta con un boceto o una secuencia. Si hace falta probar la interacción, proponé `$prototipar`. Si ya lo pidió, probá el recorrido decisivo y retomá la pregunta. Separá lo ilustrado de lo acordado. Si cambia el rumbo, mostrá el recorrido actualizado.
+Si ves una mejora importante, explicá la diferencia aunque la propuesta funcione. Respetá la elección informada. Una recomendación sigue abierta hasta que se elija o delegue.
 
-## Cierre
+## Acuerdos
 
-Al resolver el alcance o cuando lo pida, resumí acuerdos, excepciones, dudas y delegaciones sin reconfirmar. Aplicá `$modelar-dominio` ante términos nuevos o ambiguos, decisiones arquitectónicas costosas de revertir o pedidos de registro. Distinguí lo guardado de lo conversado. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo por pedido.
+Si cambia el objetivo, conservá lo que sigue vigente y replanteá solo lo que dependía de la decisión anterior. Aplicá `$modelar-dominio` ante ambigüedades de negocio, acuerdos para registrar o decisiones arquitectónicas difíciles de revertir.
+
+Al cerrar, distinguí acuerdos, excepciones, pendientes, delegaciones y qué quedó guardado. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo por pedido.
