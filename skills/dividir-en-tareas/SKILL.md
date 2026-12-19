@@ -1,23 +1,20 @@
 ---
 name: dividir-en-tareas
-description: Divide una spec, plan o entrega en tickets verificables y autosuficientes con dependencias explícitas. Usar cuando el usuario pida dividir trabajo en tickets o tareas.
+description: Divide planes, specs o entregas en tickets verificables con dependencias explícitas cuando el usuario pide tareas o tickets.
 ---
 
-## 1. Diseñá la división
+## División
 
-Partí de la conversación, la spec o el plan indicado. Consultá el código cuando aclare bloqueos o verificación.
+Dividí lo acordado en entregas verticales verificables en sesiones independientes. Si solo se comprueban juntas, alcanza un ticket. Conservá criterios, excepciones y contratos. Incluí los acuerdos indispensables de referencias inaccesibles sin exponer datos privados. Comprobá la cobertura de la spec.
 
-- **Entregas verticales.** Cada ticket debe poder implementarse y verificarse en una sesión limpia, incluyendo las capas necesarias. Un solo ticket alcanza si las piezas solo se comprueban juntas.
-- **Autosuficiencia.** Conservá criterios exactos, excepciones, contratos, puntos de entrada y referencias a la spec o ADR. Si el destinatario no puede abrir una referencia, incluí el acuerdo que necesita, respetando la confidencialidad. Comprobá que el conjunto cubra toda la spec.
-- **Trabajo en paralelo.** Si varios tickets comparten un contrato, fijá qué pueden asumir entre sí y asigná la verificación conjunta al primero que pueda hacerla. Marcá un bloqueo solo si falta un resultado necesario para avanzar. Si una refactorización previa es imprescindible, explicá qué desbloquea.
-- **Migraciones amplias:** cuando un cambio mecánico no quepa en recorridos completos, usá expandir → migrar por lotes → contraer, con un ticket final de integración si los lotes comparten rama.
+- Para trabajo paralelo, fijá contratos compartidos y asigná la verificación conjunta al primer ticket que pueda hacerla. Bloqueá solo por resultados imprescindibles. Justificá qué desbloquea cada refactor previo.
+- En migraciones mecánicas amplias, expandí, migrá por lotes y contraé. Si comparten rama, incluí un ticket de integración final.
 
-## 2. Confirmá y publicá
+## Publicación
 
-Si falta aprobar la división, mostrá título, entrega, verificación y bloqueos de cada ticket y pedí aprobación del conjunto. Si ya se aprobó, publicá directamente. Si retomás una publicación parcial, comprobá qué se creó y completá lo pendiente sin duplicar tickets.
+Si falta aprobación, presentá título, entrega, verificación y bloqueos por ticket y pedila para el conjunto. Con la división aprobada, publicá en orden de dependencias sin duplicar tickets existentes.
 
-1. Respetá el destino acordado con el usuario o configurado en el proyecto. Por defecto, usá `.scratch/<feature-slug>/issues/<NN>-<slug>.md`.
-2. Publicá en orden de dependencias usando bloqueos/subtareas nativas del gestor cuando existan y las etiquetas del proyecto (distinguiendo tickets desbloqueados de los bloqueados si el proyecto así lo usa). En local, usá:
+Usá el destino acordado o configurado y las etiquetas, dependencias y subtareas nativas. Por defecto guardá en `.scratch/<feature-slug>/issues/<NN>-<slug>.md` con este formato local.
 
 ```markdown
 # <NN>: <título>
@@ -29,16 +26,16 @@ Blocked by: <IDs bloqueantes, vacío si no hay>
 <resultado verificable>
 
 ## Origen
-<spec y sección, cuando exista>
+<spec y sección, si existe>
 
 ## Contexto técnico
-<ADR, contratos, archivos/puntos de entrada y fuera de alcance relevantes; omitir si no aplica>
+<ADR, contratos, puntos de entrada y exclusiones pertinentes>
 
 ## Criterios de aceptación
 - [ ] <resultado observable>
 
 ## Verificación
-<límite o comprobación esperada>
+<dónde y cómo comprobarlo>
 ```
 
-3. Devolvé las referencias creadas e indicá qué tickets están desbloqueados para empezar primero. Conservá abierto el ticket padre.
+Devolvé las referencias, indicá qué tickets pueden empezar y dejá abierto el padre.

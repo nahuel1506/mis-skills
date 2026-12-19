@@ -1,23 +1,11 @@
-# Guía práctica para `AGENTS.md` y `CLAUDE.md`
+# Instrucciones de repositorio
 
-Parte específica de [escribir-para-agentes](SKILL.md) para instrucciones de repositorio. El agente puede cargar las instrucciones de la raíz en muchas tareas distintas. Reservá ese espacio para evitar errores reales y señalar dónde consultar los detalles.
+Reservá la raíz de `AGENTS.md` o `CLAUDE.md` para lo transversal que el agente necesita antes de actuar.
 
-## Qué entra en el `AGENTS.md` raíz
+- Límites de actuación, permisos, reglas de ramas o commits y precedencia de convenciones locales.
+- Invariantes y excepciones difíciles de deducir del código, con el motivo que las justifica.
+- Enlaces concretos con su condición de consulta. En repos grandes, un índice breve de módulos puede ahorrar exploraciones repetidas.
 
-- **Precedencia y alcance:** reglas no negociables del repo (estética, aislamiento, ramas/commits) y qué prevalece frente a skills externas o globales.
-- **Invariantes y fronteras no evidentes:** separación de capas, restricciones que no se ven a simple vista o excepciones deliberadas.
-- **Punteros con disparador claro:** enlaces breves (`Cuándo abrirlo → ruta#ancla`) a glosario, ADR, guía de verificación, diseño visual o guías de área. En repos medianos o grandes, un **mapa/índice liviano de módulos y reglas** (como `architecture/README.md`) evita que cada sesión limpia re-escanee todo el repo desde cero.
+Acercá las reglas de área al directorio afectado si el agente admite instrucciones anidadas. Dejá procedimientos en sus skills y detalles de arquitectura, diseño o verificación en la guía correspondiente.
 
-## Qué conviene sacar del `AGENTS.md` raíz
-
-- **Lo que el entorno ya dice:** estructura de carpetas completa, stack, comandos obvios de `package.json`/`.csproj` o detalles que cambian seguido.
-- **Reglas de un solo subdirectorio:** movelas a un `AGENTS.md` anidado en esa carpeta (si el entorno lo soporta) o a un documento enlazado con disparador concreto.
-- **Convenciones mecánicas repetibles:** pasalas a linter, compilador o test de arquitectura antes de explicarlas en prosa.
-- **Procedimientos ya cubiertos por skills instaladas:** no dupliques en `AGENTS.md` guías largas de TDD, revisión o diagnóstico; dejá solo las guardias que deban valer incluso en chats sin skills (como política de commits o estilo).
-
-## Lista rápida al auditar un `AGENTS.md` existente
-
-1. **Integridad:** verificá que cada enlace relativo, ancla y comando exista y coincida con el código y la CI vigente.
-2. **Sedimento:** eliminá parches viejos de incidentes aislados, instrucciones genéricas (*no-ops*) o reglas ya cubiertas por checks automáticos.
-3. **Promoción a checks:** identificá invariantes escritas en prosa que convenga blindar con un test de arquitectura o linter.
-4. **Cruce con skills:** comprobá que no contradiga ni repita innecesariamente las skills activas del proyecto.
+Al auditar, corregí referencias rotas y retirá instrucciones obsoletas o ya cubiertas por la CI. Comprobá conflictos entre el contexto global, la raíz y las instrucciones locales.

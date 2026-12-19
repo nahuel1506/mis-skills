@@ -32,6 +32,7 @@ flowchart LR
     A["$aclarar-idea"] --> B["$disenar-solucion"]
     A -. "diseño delegado" .-> D["$implementar"]
     B <--> P["$prototipar"]
+    A <--> P
     B --> D
     B -. "si hace falta" .-> C["$especificar"]
     C --> D
@@ -43,6 +44,11 @@ flowchart LR
 ### Cómo elegir flujo y tipo de modelo
 
 Podés entrar en cualquier paso y terminar ahí. También podés combinar distintos niveles de autonomía en un pedido. Por ejemplo, «Implementá el resumen. Para el CSV, compará alternativas y esperá mi decisión».
+
+Al aclarar una idea o diseñar juntos, avanzás de a una pregunta. Podés decir «agrupá las independientes», «quiero pensar primero» o «recomendame vos» en cualquier momento.
+
+- **Ver antes de decidir.** «No me imagino el alta de una suscripción. Mostrame un boceto del paso de pago». Si necesitás probarlo, pedí un prototipo de ese paso y retomá la decisión.
+- **Seguir el código.** «Implementalo y seguí un cobro desde la entrada hasta el total». Para practicar, «dejame escribir el filtro a mí y encargate de las pruebas». Si delegás todo, alcanza con pedir la implementación.
 
 | Situación | Flujo posible |
 | --- | --- |
@@ -63,7 +69,7 @@ Conservá el hilo mientras el contexto ayude. Si acumulaste alternativas descart
 
 | Skill | Para qué sirve | Invocación |
 | --- | --- | --- |
-| [$aclarar-idea](./skills/aclarar-idea/SKILL.md) | Definir **qué** construir por rondas y registrar glosario o ADR si aplica. | Manual |
+| [$aclarar-idea](./skills/aclarar-idea/SKILL.md) | Definir **qué** construir con preguntas que se adaptan a tus respuestas y registrar glosario o ADR si aplica. | Manual |
 | [$disenar-solucion](./skills/disenar-solucion/SKILL.md) | Decidir **cómo** construir con criterio firme sobre código real, contratos y modos de fallo. | Manual |
 | [$prototipar](./skills/prototipar/SKILL.md) | Resolver una duda con un experimento descartable y ejecutable. | Auto |
 | [$especificar](./skills/especificar/SKILL.md) | Bajar acuerdos a una spec verificable y autosuficiente. | Auto |
@@ -88,8 +94,8 @@ Conservá el hilo mientras el contexto ayude. Si acumulaste alternativas descart
 
 | Si instalás… | Incluí también… |
 | --- | --- |
-| `aclarar-idea` o `disenar-solucion` | `modelar-dominio` si registrás glosario o ADR |
-| `implementar` | `pruebas-primero` y `revisar-codigo` (y `modelar-dominio` si registrás ADR) |
+| `aclarar-idea` o `disenar-solucion` | `modelar-dominio` para evaluar o registrar términos y ADR. `prototipar` si querés probar una alternativa. |
+| `implementar` | `pruebas-primero` y `revisar-codigo`. Sumá `modelar-dominio` para cambios de glosario o ADR. |
 | `diagnosticar-errores` | `pruebas-primero` y `revisar-codigo` si aplicás y revisás la corrección |
 
 </details>

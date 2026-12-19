@@ -1,28 +1,20 @@
-# Descubrimiento e invocación de skills
+# Descubrimiento e invocación
 
-Usá esta referencia al crear o cambiar una skill. Los criterios generales de escritura están en [la guía principal](SKILL.md).
+Elegí un nombre que identifique la tarea por sí solo. El contexto inicial puede omitir descripciones o entradas. Comprobá qué recibió el agente.
 
-## Elegí el modo según la intención
+- **Automática.** Para tareas reconocibles o dependencias de otras skills. Indicá en la descripción cuándo usarla y agregá exclusiones solo ante confusiones reales.
+- **Manual.** Para flujos que el usuario debe elegir. Si otra skill llega a ese paso, sugerilo y dejá la decisión al usuario.
 
-- **Automática.** Conviene cuando el pedido permite reconocer la tarea o cuando otra skill la necesita. Sigue disponible por nombre. Abrí la descripción con la acción y la situación que la distingue. Agregá exclusiones breves si hay confusiones reales con otra tarea.
-- **Manual.** Conviene cuando la persona debe elegir explícitamente ese flujo. Describí el resultado en una línea. Si otra skill quiere pasar a esa etapa, sugerí la opción y dejá la decisión al usuario.
-
-La disponibilidad de una skill, la lectura de sus instrucciones y el cumplimiento de su objetivo son cosas distintas. El contexto inicial y los límites de las descripciones dependen del agente, de su configuración y de las demás skills instaladas.
-
-## Configuración por agente
-
-| Agente | Ejemplo de uso explícito | Cómo limitar la activación automática |
+| Agente | Invocación | Control manual |
 | --- | --- | --- |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `$disenar-solucion` | `allow_implicit_invocation: false` dentro de `policy` en `agents/openai.yaml`. |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `/disenar-solucion` | `disable-model-invocation: true` en la cabecera de `SKILL.md`. |
-| [Antigravity](https://antigravity.google/docs/skills/) | `/disenar-solucion` | La documentación describe selección por nombre y descripción. No especifica un control equivalente de uso exclusivamente manual. Verificá el comportamiento en la versión de destino. |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `$disenar-solucion` | `allow_implicit_invocation: false` dentro de `policy` en `agents/openai.yaml` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `/disenar-solucion` | `disable-model-invocation: true` en la cabecera de `SKILL.md` |
+| [Antigravity](https://antigravity.google/docs/skills/) | `/disenar-solucion` | Verificá la versión instalada antes de asumir que bloquea la selección automática. |
 
-Mantené el mismo modo en Codex y Claude Code. Para la selección automática omití los dos campos de control.
+Mantené el mismo modo en Codex y Claude Code. Para activación automática omití ambos controles.
 
-Desde [Codex CLI 0.176.0](https://learn.chatgpt.com/docs/build-skills), la lista inicial muestra por defecto nombres y rutas. Verificá qué ve cada agente antes de ajustar una descripción. Elegí nombres que identifiquen la tarea sin contexto y mantené los límites importantes en el cuerpo de la skill. Si se agota el presupuesto, pueden quedar entradas afuera.
+## Dependencias y evaluación
 
-## Referencias y comprobación
+Separá una skill si tiene uso independiente o compartido. Guardá las referencias dentro de su carpeta. Mencioná otras skills de esta colección como `$revisar-codigo` y documentá qué instalar por separado.
 
-Separá una skill si tiene un uso independiente o si otros flujos necesitan compartir su comportamiento. Conservá el detalle específico en referencias locales para que viaje con la instalación. Al mencionar otra skill de esta colección, usá su identificador entre acentos graves con el prefijo `$`, como `$revisar-codigo`. Documentá las dependencias al instalar por separado.
-
-Probá en sesiones limpias un pedido representativo, otro parecido que requiera una conducta distinta y la invocación explícita. Verificá tanto la selección como el resultado. Compará con la versión anterior para medir el cambio y sin la skill para medir su aporte. Mantené fijos el pedido, el entorno, el agente, el modelo y el esfuerzo. Instalá carpetas completas con referencias y políticas.
+Probá en sesiones limpias una invocación explícita y dos pedidos similares que necesiten respuestas distintas. Comprobá disponibilidad, lectura y resultado. Compará con la versión anterior para medir el ajuste y sin la skill para medir su aporte. Mantené fijos pedido, agente, modelo, esfuerzo y entorno. Instalá las carpetas completas, incluidas referencias y políticas.

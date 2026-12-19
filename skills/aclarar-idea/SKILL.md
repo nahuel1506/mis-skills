@@ -1,39 +1,25 @@
 ---
 name: aclarar-idea
-description: Define QUÉ construir mediante una entrevista por rondas sobre alcance, reglas de negocio y casos límite, registrando glosario o ADR cuando corresponda.
+description: Define qué construir con preguntas adaptadas a las respuestas del usuario sobre alcance, reglas de negocio y casos límite.
 disable-model-invocation: true
 ---
 
-# Aclarar qué construir
+## La próxima pregunta
 
-## 1. Conducí la entrevista por rondas
+Partí de lo acordado y lo delegado. Verificá hechos en el repo. Entre las dudas de alcance, reglas y excepciones, priorizá la que más cambie el resultado o descarte otras preguntas.
 
-Partí de lo que ya está acordado y lo que el usuario delegó. Armá un árbol de decisiones sobre alcance, reglas de negocio y casos límite. Cada ronda cubre las preguntas que ya se pueden responder. Reservá las que dependan de respuestas pendientes y recalculá qué falta con cada respuesta. Si cambia un acuerdo, retomá solo las decisiones afectadas. Si el usuario pide avanzar pregunta por pregunta, seguí ese ritmo.
+Hacé **una pregunta por vez** y esperá. Aprovechá todo lo que resuelva cada respuesta, descartá ramas irrelevantes y revisá las recomendaciones afectadas. Si pide agrupar o ahorrar turnos, agrupá solo preguntas independientes.
 
-Comprobá los hechos en el código o la documentación antes de preguntar. Si la investigación es amplia, podés delegar lecturas independientes cuando el entorno lo permita y ahorre trabajo. Si decidir requiere observar un comportamiento, explicá qué evidencia resolvería la duda y dejala abierta hasta tenerla.
+## Cómo decidir
 
-## 2. Formulá preguntas fáciles de responder
+Usá un caso concreto con el vocabulario del glosario. Si falta definir el objetivo, usá una pregunta abierta. Con alternativas claras, mostrá qué cambia en cada una y preferí opciones seleccionables con respuesta libre.
 
-Usá un caso concreto cuando la regla sea abstracta. Si la ronda es extensa, agrupala por tema con numeración única. Conservá las condiciones y excepciones que cambian la respuesta y usá el vocabulario del glosario del proyecto.
+- Si quiere pensar primero, esperá sin opciones ni pistas.
+- Si pide orientación o las prioridades favorecen una alternativa, compará y recomendá en el mismo turno. Explicá el supuesto decisivo. Si falta conocer una preferencia, preguntá sin destacar ni preseleccionar una respuesta.
+- Ante contradicciones, vacíos o costos desproporcionados, mostrá la consecuencia y una alternativa. Respetá la elección informada.
 
-Recomendá por defecto e indicá el supuesto decisivo si lo hay. Si el usuario quiere pensar primero, omití la recomendación y las pistas hasta que responda.
+Si cuesta imaginar el resultado, acompañá la pregunta con un boceto o una secuencia. Si hace falta probar la interacción, proponé `$prototipar`. Si ya lo pidió, probá el recorrido decisivo y retomá la pregunta. Separá lo ilustrado de lo acordado. Si cambia el rumbo, mostrá el recorrido actualizado.
 
-```
-❓ **P1 — <título del caso o decisión>**
+## Cierre
 
-<situación, si hace falta>
-
-<pregunta directa y puntos que debe cubrir la respuesta>
-
-➡️ **Mi recomendación:** <respuesta y motivo>
-```
-
-Si hay opciones, dales nombres cortos y explicá qué cambia para poder responder por letra o proponer otra. Si detectás una contradicción, un hueco de negocio o un costo desproporcionado de uso o implementación, mostrá la consecuencia concreta y una alternativa. Respetá la elección informada del usuario.
-
-Usá un diagrama o esquema compacto para transiciones, relaciones del dominio, alternativas de negocio o un cierre con varias reglas conectadas. Preferí una vista interactiva si aporta claridad. Omitila en preguntas lineales.
-
-## 3. Cerrá y evaluá glosario / ADR
-
-Cuando se resuelvan las decisiones de producto o el usuario quiera cerrar, resumí los acuerdos con sus condiciones, excepciones y dudas abiertas, y distinguí lo delegado. Evitá volver a pedir aprobación de lo ya confirmado.
-
-Aplicá `$modelar-dominio` para evaluar términos y ADR. Si corresponde, proponé un borrador y confirmá si se guarda, salvo que ya se haya acordado cuándo hacerlo. Distinguí qué quedó registrado y qué sigue en el chat. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo si el usuario lo pidió.
+Al resolver el alcance o cuando lo pida, resumí acuerdos, excepciones, dudas y delegaciones sin reconfirmar. Aplicá `$modelar-dominio` ante términos nuevos o ambiguos, decisiones arquitectónicas costosas de revertir o pedidos de registro. Distinguí lo guardado de lo conversado. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo por pedido.

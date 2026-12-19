@@ -1,33 +1,26 @@
 ---
 name: disenar-solucion
-description: Diseña cómo construir una solución técnica, en conjunto o por delegación. Expone alternativas, contratos, flujos y modos de fallo relevantes.
+description: Diseña una solución técnica junto al usuario o por delegación. Compara alternativas, contratos y fallos relevantes.
 disable-model-invocation: true
 ---
 
-# Diseñar cómo construirlo
+## Participación
 
-## 1. Ajustá la conversación al pedido
+- **Pensar primero.** Planteá un caso y una pregunta neutral. Esperá sin pistas ni alternativas. Después poné a prueba su idea con un ejemplo.
+- **Diseñar juntos.** Empezá por la decisión que más condicione el resto. Avanzá de a una, incorporando cada respuesta. Con alternativas claras, preferí opciones seleccionables y texto libre. Si falta una prioridad, preguntá sin preseleccionar respuesta. Agrupá decisiones independientes si lo pide.
+- **Comparar.** Explicá ventajas y costos antes de recomendar en el mismo turno. Si están parejas, indicá qué evidencia o prioridad inclinaría la decisión.
+- **Delegar.** Elegí y justificá brevemente lo delegado. Consultá solo lo que dependa del usuario.
 
-- **Quiere razonar primero.** Planteá una pregunta neutral y esperá su respuesta antes de adelantar alternativas o una solución.
-- **Quiere comparar o diseñar juntos.** Explicá qué se gana y qué se pierde con las alternativas viables. Después recomendá una en la misma respuesta.
-- **Delega la elección.** Proponé directamente la opción que adoptarías y justificá por qué.
+## Diseño
 
-## 2. Contrastá con las restricciones reales
+Contrastá las alternativas, incluida la solución actual, con código, contratos, configuración y ADR. Distinguí requisitos de supuestos. Si una opción tiene una desventaja importante, mostrá dónde falla y qué alternativa la evita. Respetá los costos ya aceptados.
 
-Inspeccioná los archivos, contratos, configuración y ADR afectados. En un proyecto nuevo, partí del caso de uso y separá requisitos de supuestos. Considerá mantener lo existente si es viable. Si las opciones están parejas, señalá qué evidencia o prioridad cambiaría la recomendación.
+Detallá lo que cambie la implementación o su verificación. Cubrí responsabilidades, contratos desde el consumidor y recorrido de datos. Según el riesgo, examiná fallos, tiempos de espera, reintentos, idempotencia, concurrencia, seguridad y privacidad.
 
-Desarrollá los aspectos que necesita quien va a implementar.
+Usá un diagrama o traza si aclara flujos, estados o límites. Si elegir exige observar el comportamiento, proponé `$prototipar`. Si ya lo pidió, probá lo mínimo antes de resolver lo que dependa del resultado.
 
-- **Componentes y límites.** Qué cambia, cómo encaja y qué complejidad oculta cada abstracción.
-- **Contratos y datos.** Interfaces, rutas, esquemas, eventos, configuración o métricas relevantes. Mostrá ejemplos desde la perspectiva del consumidor cuando importe.
-- **Flujo y fallos.** Recorrido completo, estados, dependencias, tiempos de espera, reintentos, idempotencia, concurrencia, seguridad y privacidad según el riesgo.
+Para entender código, seguí un caso desde la entrada hasta el efecto y señalá la función o prueba clave. Distinguí código actual de propuesta. Explicá directamente salvo que quiera practicar, en cuyo caso dejale predecir o escribir esa parte primero.
 
-Para interacciones entre sistemas, transiciones, transformaciones o alternativas estructurales, incluí un diagrama o esquema compacto. Usá una vista interactiva si aclara el comportamiento. Omití el gráfico en ajustes lineales.
+## Cierre
 
-## 3. Resolvé y cerrá
-
-Si una elección tiene una desventaja importante, mostrá un caso donde falla y qué alternativa la evita. Si el usuario ya aceptó esa consecuencia, respetá la decisión. Pedí su criterio solo en cuestiones abiertas que dependan de sus prioridades. Si falta evidencia, precisá qué podría resolver `$prototipar`.
-
-En decisiones costosas de revertir o discusiones que cambiaron varias veces de rumbo, considerá una segunda opinión si el entorno lo permite y el beneficio compensa. Para una revisión independiente de solo lectura, compartí problema, restricciones y archivos sin anticipar tu conclusión.
-
-Cuando esté resuelto, resumí componentes, contratos, verificación y detalles delegados. Aplicá `$modelar-dominio` para evaluar glosario y ADR. Si corresponde, proponé un borrador. Confirmá si se guarda solo cuando todavía no se haya decidido. Si el hilo acumuló mucha exploración, sugerí `$especificar` para continuar en una sesión limpia. Implementá solo si también se pidió.
+Resumí decisiones, contratos, verificación y detalles delegados. Aplicá `$modelar-dominio` ante términos nuevos o ambiguos, decisiones difíciles de revertir o pedidos de registro. Para retomar en otra sesión, sugerí `$especificar` si hace falta. Implementá solo por pedido.

@@ -1,15 +1,13 @@
 ---
 name: retrospectiva
-description: Revisa una sesión de programación y propone mejoras al entorno de trabajo a partir de problemas observados.
+description: Revisa una sesión de programación y propone mejoras al flujo de trabajo basadas en lo ocurrido.
 disable-model-invocation: true
 ---
 
-Revisá la sesión indicada o la actual. Usá su registro para identificar momentos concretos en los que se perdió tiempo, se repitió un error o faltó información. Antes de proponer un cambio, comprobá qué documentación, herramientas o verificaciones ya existen.
+Buscá en el registro de la sesión indicada o actual errores repetidos, demoras y datos faltantes. Comprobá qué guías, herramientas y controles existían y si llegaron a usarse.
 
-Para cada mejora, indicá qué pasó, qué cambiarías, dónde y cómo se podría comprobar que ayudó. Priorizá por impacto. Una sesión fluida puede terminar sin propuestas.
+- **Información difícil de encontrar.** Mejorá el acceso desde donde el agente ya busca.
+- **Fallo repetible.** Si había un control, averiguá por qué no lo detectó. Preferí comprobaciones automáticas para errores mecánicos. Para decisiones de criterio, distinguí convenciones del proyecto de instrucciones generales.
+- **Skills.** Separá disponibilidad, lectura y efecto observado. Indicá qué se desconoce y contrastá con casos exitosos antes de generalizar.
 
-- Si costó encontrar algo, mejorá la referencia desde el lugar donde el agente ya busca.
-- Si una comprobación existente habría detectado el error, revisá por qué quedó sin ejecutar antes de proponer otra. Si el error es mecánico y puede reproducirse, preferí una comprobación determinista. Si hace falta criterio, distinguí si corresponde a una convención del proyecto (`AGENTS.md` o ADR) o a una mejora general de las skills.
-- Si falló una skill, distinguí si estaba disponible, si se leyó y si su aplicación ayudó. Si el registro no permite saberlo, dejalo explícito. Si la instrucción confundió al agente o duplicó trabajo, evaluá moverla, aclararla o quitarla. Contrastá con casos exitosos cuando existan antes de generalizar.
-
-Aplicá las mejoras que el usuario te pida. Si la mejora requiere redactar o modificar skills o `AGENTS.md`, sugerí usar `$escribir-para-agentes`.
+Priorizá por impacto. Para cada propuesta indicá evidencia, cambio, ubicación y cómo comprobar la mejora. Una sesión fluida admite cero propuestas. Aplicá solo cambios pedidos. Para editar instrucciones, sugerí `$escribir-para-agentes`.

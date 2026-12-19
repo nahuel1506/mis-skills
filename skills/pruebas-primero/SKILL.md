@@ -1,24 +1,22 @@
 ---
 name: pruebas-primero
-description: Aplica TDD cuando lo pide el usuario u otra skill. Cubre reglas nuevas y regresiones desde la interfaz del consumidor.
+description: Aplica TDD desde la interfaz del consumidor cuando lo pide el usuario u otra skill.
 ---
 
-# Desarrollo guiado por pruebas (TDD)
+## Qué probar
 
-Probá lo observable desde la interfaz que usan los consumidores. Derivá el resultado esperado del contrato, un ejemplo resuelto u otra fuente independiente del código que vas a probar.
+Usá la interfaz del consumidor y derivá el resultado esperado del contrato o un ejemplo independiente de la implementación.
 
-## Elegí una señal que distinga el fallo
+- Para efectos externos o persistentes, comprobá lo recibido o releé desde otra sesión. Un resultado exitoso puede ocultar una escritura perdida.
+- Contrastá reglas y excepciones entre rutas. Si comparten estado, probá una secuencia que las cruce.
+- Reutilizá el límite de prueba acordado o uno fiable del repo. Consultá antes de agregar infraestructura o cambiar garantías. Para sustituir dependencias, consultá [mocking.md](mocking.md).
 
-- Si el contrato promete un efecto persistente o externo, comprobalo desde un punto que permita detectar si la operación informó éxito sin producirlo. Por ejemplo, releé los datos desde otra sesión o verificá qué recibió el consumidor.
-- Si varias rutas aplican la misma regla, contrastá sus efectos compartidos y sus excepciones deliberadas. Si comparten estado, probá una secuencia que cruce rutas y pueda romper la regla.
-- Reutilizá el límite acordado, la política de verificación o un punto de prueba fiable. Consultá antes de introducir infraestructura nueva. Si elegir otro límite cambia las garantías acordadas, explicá la diferencia y confirmala. Para sustituir dependencias, consultá [mocking.md](mocking.md).
+## Ciclo
 
-Si el pedido es **preservar comportamiento** al refactorizar, partí de pruebas que pasan y cubrí primero los casos relevantes sin protección. Compará antes y después con las mismas entradas. Un cambio mecánico o puramente visual sin lógica nueva admite la verificación específica del proyecto.
+Para fallos o lógica delicada, avanzá un comportamiento por vez. En flujos claros podés agrupar por recorrido. Si solo se pidió la prueba, limitate al primer paso.
 
-## Ciclo para cambios de comportamiento y correcciones
+1. **Rojo.** Reutilizá la prueba que reproduce el fallo o escribila antes de cambiar el código. Verificá que falle por el motivo esperado. Si pasa, comprobá si el comportamiento ya existe o la prueba admite el error.
+2. **Verde.** Implementá lo necesario y volvé a probar sin debilitar garantías.
+3. **Refactorización.** Simplificá y repetí las pruebas.
 
-Para un bug o lógica delicada, avanzá un comportamiento por vez. En flujos claros, agrupá por criterio o recorrido.
-
-1. **Rojo.** Reutilizá una prueba que ya reproduce el fallo o escribila primero. Ejecutala y comprobá que falle por el motivo esperado. Si pasa, distinguí si el comportamiento ya existe o si la prueba acepta también el resultado incorrecto.
-2. **Verde.** Implementá lo necesario y volvé a probar. Mantené las garantías y las comprobaciones existentes salvo cambio de contrato acordado.
-3. **Refactorización.** Simplificá localmente y repetí la verificación. Tratá aparte rediseños o cambios de contrato.
+Si solo refactorizás, cubrí primero los casos desprotegidos con pruebas que pasen. Compará las mismas entradas antes y después. Para retoques mecánicos o visuales sin lógica nueva alcanza la verificación del proyecto.
