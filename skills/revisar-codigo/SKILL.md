@@ -11,6 +11,8 @@ Si solo revisás, preservá archivos y ramas. Reproducí en un entorno descartab
 - **Cambios locales.** Si hay cambios preparados y sin preparar, comprobá también el contenido que se publicaría por separado.
 - **Rama o PR.** Verificá que la base y el alcance sean los pedidos. Para entregas conjuntas verificá también la combinación. Separá riesgos de integración futura de defectos actuales.
 
+Antes de citar una comprobación, verificá qué caso y versión cubre. Si su resultado depende de cambios que quedan fuera de la entrega, indicá qué sigue sin comprobar.
+
 ## Qué comprobar
 
 Contrastá el resultado con el ticket, spec, rúbrica o acuerdos. Identificá omisiones, excesos y requisitos sin verificar. Si el diff cambia el criterio o debilita su prueba, comprobá qué se autorizó.

@@ -4,4 +4,4 @@ Un HTML autónomo permite probar sin instalar dependencias. Mostrá qué se quie
 
 Separá las reglas de los controles si facilita verificarlas o reutilizarlas. Permití reiniciar desde un estado conocido y explorar libremente. Si ayuda a distinguir resultados, agregá un recorrido guiado con un caso límite o una acción inválida.
 
-Por ejemplo, para un pago tardío, compará una reserva vencida con otra cuyo horario ya se reasignó. Mostrá quién conserva el horario y qué ocurre con el pago.
+Si la duda está en una transición, podés comparar la misma acción antes y después del cambio de estado. Por ejemplo, ¿qué pasa al intentar cancelar una solicitud pendiente y otra ya aprobada?

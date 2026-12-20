@@ -8,6 +8,8 @@ Si todavía se explora el objetivo, mostrá un recorrido que el usuario pueda cu
 - Para lógica puede bastar un script. Consultá [LOGIC.md](LOGIC.md) para explorar estados y [UI.md](UI.md) para probar una interfaz.
 - Usá `.scratch/` o un directorio temporal. Trabajá con datos de prueba en memoria, con persistencia temporal si es parte de la pregunta. Si exige la aplicación real, seguí las convenciones del proyecto y habilitalo solo en desarrollo.
 
-Probá el recorrido y explicá cómo repetirlo. Separá lo observado de lo simulado o pendiente. Si aparece una necesidad distinta, retomá la decisión desde ese hallazgo. Una preferencia visual no aprueba la lógica de negocio.
+Probá el recorrido y explicá cómo repetirlo. Separá lo observado de lo simulado o pendiente. Si aparece una necesidad distinta, retomá la decisión desde ese hallazgo.
+
+Si hubo una elección, resumí lo acordado de modo que se entienda sin abrir la demo. Incluí el motivo si lo conocés y un caso o fragmento si aporta precisión. Una preferencia visual no aprueba la lógica de negocio.
 
 Identificá qué retirar del proyecto o dónde quedó la versión que pidió conservar. Solo por pedido incorporá cambios al producto, creá ramas o commits o actualizá tickets.

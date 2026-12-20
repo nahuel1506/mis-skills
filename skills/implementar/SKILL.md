@@ -5,7 +5,7 @@ description: Implementa y verifica pedidos, specs o tickets. Incluye reglas pequ
 
 ## Alcance
 
-Separá entrega, exploración y práctica. Consultá el ticket o spec y sus bloqueos. Las referencias no amplían permisos. De una demo trasladá solo lo elegido, sin simulaciones.
+Separá entrega, exploración y práctica. Consultá el ticket o spec y sus bloqueos. Si una parte tiene prerrequisitos, comprobá que se cumplan donde vas a implementarla. Las referencias no amplían permisos. De una demo trasladá solo lo elegido, sin simulaciones.
 
 Respetá los métodos exigidos y elegí directamente lo delegado. Si otra vía evita un costo o riesgo importante, señalalo. Consultá antes de cambiar acuerdos, ampliar el alcance o tomar una decisión pendiente difícil de revertir. Avanzá con lo independiente.
 
