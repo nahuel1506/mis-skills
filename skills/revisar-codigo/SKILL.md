@@ -29,6 +29,6 @@ Separá problemas previos e hipótesis. Indicá qué comprobación despejaría c
 
 ## Coordinación
 
-Usá subagentes cuando consideres que el beneficio para el encargo completo justifica el costo, incluso si tu propia tarea fue delegada. Elegí cómo coordinarlos, transmití las restricciones pertinentes e integrá y verificá sus aportes.
+Elegí cómo organizar el trabajo según las necesidades del encargo. Usá subagentes cuando su aporte adicional justifique el costo, incluso en tareas delegadas. Al combinar skills, conservá la coordinación existente mientras siga siendo adecuada. Integrá y verificá los aportes.
 
 Los subagentes que revisen trabajan en modo de solo lectura.
