@@ -17,7 +17,9 @@ Comprobá los hechos en el proyecto y usá los términos del glosario. Preguntá
 - **Falta conocer una preferencia.** Preguntá en abierto o con opciones que admitan respuesta libre. Si el selector obliga a destacar una favorita, usá texto.
 - **Pide consejo o hay criterio suficiente.** Compará antes de recomendar y mostrá qué inclina la decisión. Si la idea es sólida, ayudá a desarrollarla.
 
-Usá un caso concreto si hay dudas de alcance o cumplir el pedido literal podría frustrar el objetivo. Si cuesta imaginarlo, mostrá un boceto o una secuencia. Para experimentar, proponé `$prototipar` o hacelo si ya se pidió.
+Usá un caso concreto si hay dudas de alcance o cumplir el pedido literal podría frustrar el objetivo. Para experimentar, proponé `$prototipar` o hacelo si ya se pidió.
+
+Si ver qué cambia para el usuario ayuda a decidir, acompañá la pregunta con una vista renderizada en el chat o un enlace directo. Aprovechá un boceto o prototipo existente si alcanza. Reservá los diagramas en ASCII o sin renderizar para pedidos explícitos.
 
 Señalá mejoras importantes aunque la propuesta funcione. Respetá la elección informada. Una recomendación queda abierta hasta que el usuario elija o te deje decidir.
 

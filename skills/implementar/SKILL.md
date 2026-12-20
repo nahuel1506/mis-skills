@@ -9,7 +9,7 @@ Consultá el ticket o la spec si existen. Verificá los bloqueos y prerrequisito
 
 Respetá los métodos exigidos y decidí lo que el usuario deje a tu criterio. Señalá alternativas que eviten costos o riesgos importantes. Consultá antes de cambiar acuerdos, ampliar el alcance o tomar una decisión pendiente difícil de revertir. Avanzá con lo independiente.
 
-Si quiere entender, explicá con código real. Si se reserva una parte, dejale el punto de entrada y el resultado esperado sin resolverla.
+Si se reserva una parte, dejale el punto de entrada y el resultado esperado sin resolverla.
 
 ## Entrega
 
@@ -19,6 +19,8 @@ Si quiere entender, explicá con código real. Si se reserva una parte, dejale e
 - Contrastá la entrega con los criterios. Aplicá `$revisar-codigo` por pedido, incertidumbre o impacto en contratos, persistencia, permisos o varias rutas. En los demás casos, una revisión del diff basta para ajustes locales de bajo riesgo bien cubiertos. Corregí defectos comprobados y repetí los controles afectados.
 
 Cerrá con resultado, evidencia y pendientes. Solo hacé commit por pedido o norma del repo.
+
+Si tenés a cargo la explicación que pidió el usuario, usá código real y, cuando aclare el recorrido, una vista existente o un diagrama renderizado. Reservá los diagramas en ASCII o sin renderizar para pedidos explícitos.
 
 ## Coordinación
 

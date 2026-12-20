@@ -12,6 +12,8 @@ Redactá para una sesión nueva. Contrastá lo acordado con el código, glosario
 - **Diseño acordado.** Distinguí métodos obligatorios de ejemplos y preferencias. Si la spec excluye otra solución válida, comprobá qué acuerdo lo justifica. Resumí las referencias inaccesibles sin exponer datos privados.
 - **Verificación.** Dónde comprobar cada garantía. Usá el límite de prueba acordado o uno existente. Explicá y confirmá cualquier cambio de garantías.
 
+Si un diagrama aclara una regla, usá un formato que se renderice en el destino. Aprovechá el diagrama acordado si sigue vigente. Conservá los criterios de aceptación por escrito. Reservá los diagramas en ASCII o sin renderizar para pedidos explícitos.
+
 Si solo se pidió un borrador, marcá dudas y terminá en el medio indicado. Antes de cerrar la spec, resolvé las dudas que cambien la aceptación respetando quién decide.
 
 Seguí el formato y destino pedidos o la convención local. En su defecto usá `.scratch/<feature-slug>/spec.md`. Antes de publicar externamente, confirmá destino y resumen salvo pedido de publicación directa. Distinguí las etiquetas de la spec de las de tickets `ready-for-agent`. Devolvé ruta o enlace.

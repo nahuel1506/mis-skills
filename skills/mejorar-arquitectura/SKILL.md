@@ -12,11 +12,13 @@ Buscá complejidad dispersa, cambios que atraviesan muchos módulos y pruebas ac
 
 ## Priorizá las propuestas
 
-Mostrá el caso y los archivos que evidencian cada problema. Compará qué necesita entender y modificar cada consumidor si se conserva la estructura, se simplifica localmente o se adopta la propuesta. Usá un esquema si aclara la diferencia.
+Mostrá el caso y los archivos que evidencian cada problema. Compará qué necesita entender y modificar cada consumidor si se conserva la estructura, se simplifica localmente o se adopta la propuesta.
+
+Si se pidió un informe visual, presentá la comparación ahí siguiendo [HTML-REPORT.md](HTML-REPORT.md). En los demás casos, si ayuda a ver qué responsabilidades cambian, ilustrá el mismo caso antes y después con un esquema renderizado en el chat o un enlace directo. Reservá los diagramas en ASCII o sin renderizar para pedidos explícitos.
 
 Si se permite replantear el sistema, diseñá desde los requisitos vigentes y evaluá aparte el costo de migrar. Indicá cómo verificar la transición y, si afecta a un ADR, qué evidencia justificaría revisarlo.
 
-Recomendá conservar la estructura si el costo supera el beneficio. Para un informe visual aparte, consultá [HTML-REPORT.md](HTML-REPORT.md). Continuá con `$disenar-solucion` o `$implementar` solo por pedido.
+Recomendá conservar la estructura si el costo supera el beneficio. Continuá con `$disenar-solucion` o `$implementar` solo por pedido.
 
 ## Coordinación
 

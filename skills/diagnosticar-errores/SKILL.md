@@ -20,6 +20,8 @@ Si solo se pidió investigar, dejá el producto intacto. Si se pidió corregir, 
 
 Retirá la instrumentación y detené los procesos temporales propios cuando ya no hagan falta. Informá causa, evidencia, comprobaciones y pendientes.
 
+Si tenés a cargo la explicación que pidió el usuario, aprovechá la evidencia visual o mostrá un diagrama renderizado cuando ayude a ubicar el desvío entre lo esperado y lo observado. Distinguí hechos de hipótesis. Reservá los diagramas en ASCII o sin renderizar para pedidos explícitos.
+
 ## Coordinación
 
 Elegí cómo organizar el trabajo según las necesidades del encargo. Usá subagentes cuando su aporte adicional justifique el costo, incluso en tareas delegadas. Al combinar skills, conservá la coordinación existente mientras siga siendo adecuada. Integrá y verificá los aportes.

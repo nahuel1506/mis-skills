@@ -3,7 +3,9 @@ name: prototipar
 description: Prueba interacciones, lógica o variantes con experimentos descartables. Omitir en comparaciones teóricas y pedidos de solo implementación.
 ---
 
-Si el objetivo sigue abierto, mostrá un recorrido que el usuario pueda cuestionar. Si hay una duda precisa, ajustá la fidelidad a la pregunta. Una secuencia puede aclarar el orden, pero para evaluar la interacción hace falta probarla.
+Si el objetivo sigue abierto, mostrá un recorrido que el usuario pueda cuestionar. Ajustá la fidelidad a la pregunta. Una secuencia puede aclarar el orden, pero para evaluar una interacción hace falta poder probarla.
+
+Si el prototipo es visual, mostrá la propia demo o dejala lista para abrir. Usá animación o 3D si permiten apreciar mejor lo que se evalúa. Reservá los diagramas en ASCII o sin renderizar para pedidos explícitos.
 
 - Para lógica puede bastar un script. Consultá [LOGIC.md](LOGIC.md) para explorar estados y [UI.md](UI.md) para probar una interfaz.
 - Trabajá en `.scratch/` o un directorio temporal. Mantené los datos de prueba en memoria salvo que necesites evaluar la persistencia, en cuyo caso usá almacenamiento temporal. En la aplicación real, seguí sus convenciones y habilitá el prototipo solo en desarrollo.

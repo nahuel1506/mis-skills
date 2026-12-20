@@ -13,6 +13,8 @@ Preferí entregas verticales verificables en sesiones independientes. Si varias 
 
 Comprobá que cada criterio tenga un responsable y una verificación, incluidos los efectos entre tickets.
 
+Al presentar el plan, si ayuda a entender los bloqueos o el trabajo en paralelo, usá la vista del gestor o mostrá un mapa renderizado de las dependencias relevantes. Reservá los diagramas en ASCII o sin renderizar para pedidos explícitos.
+
 ## Publicación
 
 Si solo se pidió planificar, terminá con la propuesta. Para publicar, pedí aprobación del conjunto mostrando títulos, entregas, verificaciones y bloqueos, salvo que ya esté aprobado o se haya pedido publicación directa. Publicá en orden de dependencias, sin duplicar tickets ni cerrar el padre.
