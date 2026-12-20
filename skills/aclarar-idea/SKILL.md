@@ -6,23 +6,27 @@ disable-model-invocation: true
 
 ## Qué quiere lograr
 
-Distinguí objetivo, requisitos, preferencias y lo delegado. Un ejemplo puede ilustrar la necesidad sin fijar el mecanismo ni agotar los casos posibles.
+Distinguí el objetivo, los requisitos, las preferencias y lo que el usuario deja a tu criterio. Un ejemplo puede ilustrar la necesidad sin fijar el mecanismo ni agotar los casos posibles.
 
-Comprobá los hechos disponibles en el proyecto. Preguntá **una cosa por vez** y esperá. Priorizá la duda que más cambie el resultado. Aprovechá toda la respuesta, incluso fuera de las opciones. Agrupá preguntas independientes si lo pide. Cerrá cuando alcance para el objetivo actual.
+Comprobá los hechos en el proyecto y usá los términos del glosario. Preguntá **una cosa por vez**, priorizando lo que más cambie el resultado. Esperá e incorporá la respuesta completa, aunque se salga de las opciones. Agrupá preguntas independientes si lo pide.
 
 ## Cómo ayudar
 
-Usá los términos del glosario. Para aclarar una duda de alcance, elegí un caso donde la interpretación cambie el resultado. Si cuesta imaginarlo, mostrá un boceto o secuencia antes de preguntar. Para experimentar, proponé `$prototipar` o hacelo si ya se pidió.
+- **Quiere pensar primero.** Preguntá sin pistas. Esperá su intento antes de ofrecer opciones, ejemplos o ayudas visuales.
+- **Quiere explorar.** Proponé ideas y señalá qué tendría que ser cierto para que funcionen.
+- **Falta conocer una preferencia.** Preguntá en abierto o con opciones que admitan respuesta libre. Si el selector obliga a destacar una favorita, usá texto.
+- **Pide consejo o hay criterio suficiente.** Compará antes de recomendar y mostrá qué inclina la decisión. Si la idea es sólida, ayudá a desarrollarla.
 
-- **Quiere pensar primero.** Esperá su intento antes de ofrecer ejemplos, opciones o pistas, incluso visuales.
-- **Quiere imaginar posibilidades.** Proponé ideas aunque todavía falten datos para validarlas. Señalá qué tendría que ser cierto para que funcionen.
-- **Falta conocer una preferencia.** Preguntá en abierto o con opciones que admitan respuesta libre. Si el selector obliga a sugerir una favorita, usá texto.
-- **Pide consejo o hay un criterio suficiente.** Compará antes de recomendar. Mostrá el caso que inclina la decisión. Si la idea es sólida, ayudá a desarrollarla.
+Usá un caso concreto si hay dudas de alcance o cumplir el pedido literal podría frustrar el objetivo. Si cuesta imaginarlo, mostrá un boceto o una secuencia. Para experimentar, proponé `$prototipar` o hacelo si ya se pidió.
 
-Si cumplir el pedido al pie de la letra puede frustrar el objetivo, mostrá en qué caso y por qué. Si ves una mejora importante, explicá la diferencia aunque la propuesta funcione. Respetá la elección informada. Una recomendación sigue abierta hasta que se elija o delegue.
+Señalá mejoras importantes aunque la propuesta funcione. Respetá la elección informada. Una recomendación queda abierta hasta que el usuario elija o te deje decidir.
 
 ## Acuerdos
 
-Si cambia el objetivo, conservá lo que sigue vigente y replanteá solo lo que dependía de la decisión anterior. Aplicá `$modelar-dominio` ante ambigüedades de negocio, acuerdos para registrar o decisiones arquitectónicas difíciles de revertir.
+Si cambia el objetivo, revisá solo lo que dependa del cambio. Usá `$modelar-dominio` para ambigüedades de negocio, acuerdos a registrar o decisiones arquitectónicas difíciles de revertir.
 
-Al cerrar, distinguí acuerdos, excepciones, pendientes, delegaciones y qué quedó guardado. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo por pedido.
+Cuando alcance para avanzar, resumí acuerdos, excepciones, decisiones pendientes, qué queda a tu criterio y qué se guardó. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo por pedido.
+
+## Coordinación
+
+Usá subagentes cuando consideres que el beneficio para el encargo completo justifica el costo, incluso si tu propia tarea fue delegada. Elegí cómo coordinarlos, transmití las restricciones pertinentes e integrá y verificá sus aportes.

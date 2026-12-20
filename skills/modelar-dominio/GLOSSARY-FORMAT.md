@@ -7,14 +7,14 @@
 
 ## Lenguaje
 
-**Factura**:
-Solicitud de pago enviada al cliente después de la entrega.
-_Evitar_: Cuenta, solicitud de cobro
+**{Término}** — {Definición breve en este contexto.}
+
+_Evitar_ {sinónimos que puedan confundir, si los hay}.
 ```
 
-Elegí un nombre por concepto. Definí qué es en una o dos oraciones y listá los sinónimos que podrían confundir. Agrupá términos solo si hay categorías naturales.
+Elegí un nombre por concepto dentro de cada contexto. Agrupá términos solo si hay categorías naturales.
 
-Para varios contextos, mantené en `GLOSSARY-MAP.md` los enlaces a cada glosario, su responsabilidad y sus relaciones (dirección de eventos, dependencias o tipos compartidos). Este ejemplo muestra un evento entre dos contextos.
+Si hay varios contextos, enlazá cada glosario desde `GLOSSARY-MAP.md`. Indicá la responsabilidad de cada contexto y cómo se relaciona con los demás.
 
 ```md
 - [Pedidos](./src/ordering/GLOSSARY.md) recibe pedidos.

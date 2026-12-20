@@ -5,17 +5,17 @@ description: Divide planes, specs o entregas en tickets verificables con depende
 
 ## División
 
-Partí de los acuerdos vigentes. Preferí entregas verticales verificables en sesiones independientes. Si solo se comprueban juntas, alcanza un ticket. Conservá criterios, excepciones, contratos y partes reservadas al usuario. Resumí las referencias inaccesibles sin exponer datos privados.
+Preferí entregas verticales verificables en sesiones independientes. Si varias piezas solo se comprueban juntas, considerá un único ticket. Conservá criterios, excepciones, contratos y partes reservadas al usuario. Resumí las referencias inaccesibles sin exponer datos privados.
 
-- Para trabajo paralelo, fijá contratos compartidos y asigná la verificación conjunta al primer ticket que pueda hacerla. Justificá qué desbloquea cada refactor previo.
-- Priorizá las dudas que puedan invalidar varias tareas. Si falta una decisión u otra condición imprescindible, bloqueá solo lo que dependa de ella e indicá qué permitiría empezar. Si cambió el objetivo, revisá los bloqueos y criterios afectados antes de reutilizar el plan.
-- En migraciones amplias, elegí cortes que preserven la compatibilidad necesaria. Si los lotes comparten rama, asigná la integración final.
+- Priorizá las dudas que puedan invalidar varias tareas. Si falta una decisión u otra condición imprescindible, bloqueá solo lo que dependa de ella e indicá qué permitiría empezar. Justificá qué desbloquea cada refactor previo.
+- Para trabajo paralelo, fijá los contratos compartidos y asigná la verificación conjunta al primer ticket que pueda hacerla. En migraciones, preservá la compatibilidad necesaria. Si los lotes comparten rama, asigná también la integración final.
+- Si cambió el objetivo, revisá los bloqueos y criterios afectados. Ante un ciclo, separá el contrato compartido o reuní las piezas interdependientes.
 
-Comprobá que cada criterio tenga un responsable y una verificación, incluidos los efectos entre tickets. Si hay bloqueos circulares, separá el contrato compartido o reuní las piezas que se necesitan mutuamente.
+Comprobá que cada criterio tenga un responsable y una verificación, incluidos los efectos entre tickets.
 
 ## Publicación
 
-Si solo se pidió planificar, terminá con la propuesta. Si falta aprobación, presentá títulos, entregas, verificaciones y bloqueos y pedila para el conjunto. Con aprobación o pedido explícito de publicación directa, publicá en orden de dependencias sin duplicar tickets ya creados.
+Si solo se pidió planificar, terminá con la propuesta. Para publicar, pedí aprobación del conjunto mostrando títulos, entregas, verificaciones y bloqueos, salvo que ya esté aprobado o se haya pedido publicación directa. Publicá en orden de dependencias, sin duplicar tickets ni cerrar el padre.
 
 Usá el destino acordado o configurado y las etiquetas, dependencias y subtareas nativas. Por defecto guardá en `.scratch/<feature-slug>/issues/<NN>-<slug>.md` con este formato local.
 
@@ -42,4 +42,8 @@ Blocked by: <IDs bloqueantes, vacío si no hay>
 <dónde y cómo comprobarlo>
 ```
 
-Devolvé las referencias, indicá qué tickets pueden empezar y dejá abierto el padre.
+Devolvé las referencias e indicá qué tickets pueden empezar.
+
+## Coordinación
+
+Usá subagentes cuando consideres que el beneficio para el encargo completo justifica el costo, incluso si tu propia tarea fue delegada. Elegí cómo coordinarlos, transmití las restricciones pertinentes e integrá y verificá sus aportes.

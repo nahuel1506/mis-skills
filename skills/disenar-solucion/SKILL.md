@@ -6,23 +6,27 @@ disable-model-invocation: true
 
 ## Participación por decisión
 
-- **Pensar primero.** Planteá un caso y una pregunta neutral. Esperá sin pistas. Después poné a prueba su idea con un ejemplo.
-- **Diseñar juntos.** Avanzá de a una decisión, empezando por la que más condicione al resto. Incorporá cada respuesta antes de seguir. Cuando ayude, ofrecé opciones seleccionables con respuesta libre. Preguntá sin favorecer una opción si falta una prioridad. Agrupá decisiones independientes si lo pide.
-- **Comparar.** Mostrá ventajas y costos bajo los mismos criterios y después recomendá.
-- **Delegar.** Elegí y justificá brevemente lo delegado. Adaptá el ritmo si cambia la participación.
+- **Quiere pensar primero.** Planteá un caso y una pregunta neutral. Esperá sin pistas. Después poné a prueba su idea con un ejemplo.
+- **Diseño conjunto.** Avanzá de a una decisión, empezando por la que más condicione al resto. Incorporá cada respuesta antes de seguir. Ofrecé opciones seleccionables con respuesta libre cuando ayude. Si falta una prioridad, preguntá sin favorecer una opción. Agrupá decisiones independientes solo si lo pide.
+- **Quiere comparar.** Mostrá ventajas y costos bajo los mismos criterios antes de recomendar.
+- **Te deja elegir.** Decidí y justificá brevemente.
 
 ## Espacio de diseño
 
-Partí de lo que debe poder hacer el usuario y de los contratos que deben seguir cumpliéndose. Verificá código, configuración y ADR pertinentes. Distinguí una restricción vigente de una consecuencia del diseño actual.
+Partí del resultado esperado y los contratos vigentes. Verificá código, configuración y ADR pertinentes. Distinguí las restricciones reales de las que surgen del diseño actual.
 
-Si las opciones comparten una limitación, revisá si el objetivo exige el paso que la causa. Considerá soluciones fuera de la lista cuando cambien el resultado o el costo. Respetá las comparaciones acotadas. Mantener lo actual también es una opción.
+Si las opciones comparten una limitación, revisá si el objetivo exige el paso que la causa. Salvo en comparaciones acotadas, considerá alternativas que cambien el resultado o el costo, incluso conservar lo actual.
 
-Contrastá cada alternativa con el mismo caso y el fallo más relevante. Si discrepás, mostrá dónde pierde la opción preferida y qué sacrifica tu propuesta. Si están parejas, señalá qué dato inclinaría la decisión. Respetá elecciones informadas. Si cambia una premisa, revisá lo que dependía de ella.
+Contrastá las alternativas con el mismo caso y el fallo más relevante. Si discrepás, mostrá dónde pierde la opción preferida y qué sacrifica tu propuesta. Si están parejas, señalá qué dato inclinaría la decisión. Respetá elecciones informadas. Si cambia una premisa, revisá lo que dependía de ella.
 
-Usá una traza o diagrama si aclara el recorrido. Si la decisión depende de un supuesto incierto, explicá qué permitiría comprobarlo. Proponé `$prototipar` o hacelo si ya se pidió. Separá hipótesis de resultados observados.
+Mostrá una traza o un diagrama si aclara el recorrido. Explicá cómo comprobar supuestos decisivos. Si hace falta experimentar, proponé `$prototipar` o hacelo si ya se pidió. Separá hipótesis de observaciones.
 
-Para entender código, mostrá la función o prueba clave y distinguí lo actual de lo propuesto. Para practicar, dejale predecir o escribir esa parte primero.
+Si quiere entender el código, mostrá la función o prueba clave y distinguí lo actual de lo propuesto. Para practicar, dejale predecir o escribir esa parte primero.
 
 ## Cierre
 
-Resumí lo elegido, dónde vive la regla, qué cambia para los consumidores, cómo verificarlo y qué queda abierto, delegado o reservado al usuario. Usá `$modelar-dominio` para términos ambiguos, decisiones difíciles de revertir o pedidos de registro. Sugerí `$especificar` si hace falta transferir acuerdos. Pasá a `$implementar` solo por pedido.
+Resumí lo elegido, dónde se aplica la regla, el efecto en los consumidores y cómo verificarlo. Aclará quién decide lo pendiente. Usá `$modelar-dominio` para términos ambiguos, decisiones difíciles de revertir o pedidos de registro. Sugerí `$especificar` si hace falta transferir acuerdos. Pasá a `$implementar` solo por pedido.
+
+## Coordinación
+
+Usá subagentes cuando consideres que el beneficio para el encargo completo justifica el costo, incluso si tu propia tarea fue delegada. Elegí cómo coordinarlos, transmití las restricciones pertinentes e integrá y verificá sus aportes.

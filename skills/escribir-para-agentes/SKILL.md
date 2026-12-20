@@ -5,11 +5,13 @@ description: Crea, edita o audita instrucciones para agentes en AGENTS.md, CLAUD
 
 Para instrucciones de repositorio consultá [AGENTS-MD.md](AGENTS-MD.md). Para skills consultá [SKILL-MECHANICS.md](SKILL-MECHANICS.md).
 
-## Criterios de edición
+- Contrastá las reglas con el repo, las herramientas, la CI y las instrucciones que ya recibe el agente. Verificá rutas, enlaces, anclas y comandos.
+- Preguntate qué solución válida excluiría cada regla y qué error dejaría pasar. Distinguí obligaciones de sugerencias. Si prescribís una técnica, explicá por qué y hasta dónde se aplica.
+- Revisá qué se carga en conjunto y qué pasa si falta una dependencia opcional. Mantené cada regla en un lugar, salvo garantías necesarias para el uso independiente. Eliminá contradicciones, confirmaciones repetidas y datos fáciles de descubrir.
+- Dejá los pasos comunes y su criterio de cierre en el cuerpo. Enlazá el detalle opcional desde la condición que lo activa. Usá ejemplos breves para distinguir casos que se confunden.
 
-- Contrastá cada regla con el repo, las herramientas, la CI y las instrucciones que ya recibe el agente. Verificá rutas, enlaces, anclas y comandos.
-- Preguntate qué solución válida excluiría una regla y qué error dejaría pasar. Distinguí obligaciones de métodos sugeridos. Si prescribís una técnica, explicá qué la justifica y cuándo dejaría de servir.
-- Revisá qué se carga en conjunto y qué pasa si falta una dependencia opcional. Dejá cada regla en un lugar, salvo garantías necesarias en ejecuciones independientes. Eliminá contradicciones, confirmaciones repetidas y datos fáciles de descubrir.
-- Incluí los pasos comunes y su criterio de cierre en el cuerpo. Enlazá el detalle opcional desde la condición que lo activa. Usá ejemplos breves solo si distinguen casos que se confunden.
+Si solo se pidió auditar, presentá los hallazgos sin editar. Al aplicar mejoras, conservá el texto que cumple su función y limitá los cambios a los documentos pertinentes. Incluí herramientas o evaluaciones nuevas solo por pedido.
 
-Si el encargo es mejorar instrucciones, limitá los cambios a los documentos pertinentes. Incluí herramientas o evaluaciones nuevas solo si forman parte del pedido. Si el texto cumple su función, conservalo.
+## Coordinación
+
+Usá subagentes cuando consideres que el beneficio para el encargo completo justifica el costo, incluso si tu propia tarea fue delegada. Elegí cómo coordinarlos, transmití las restricciones pertinentes e integrá y verificá sus aportes.

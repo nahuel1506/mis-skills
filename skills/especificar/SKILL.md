@@ -3,15 +3,19 @@ name: especificar
 description: Convierte acuerdos en una spec verificable y autosuficiente cuando el usuario pide una especificación.
 ---
 
-Redactá para una sesión nueva. Contrastá los acuerdos con el código, glosario y ADR. Si cambió el rumbo, revisá también ejemplos, excepciones y criterios derivados. Dejá fuera las condiciones que perdieron su motivo.
+Redactá para una sesión nueva. Contrastá lo acordado con el código, glosario y ADR. Si cambió el rumbo, actualizá ejemplos, excepciones y criterios.
 
 ## Contenido adaptable
 
-- **Objetivo y alcance.** Para quién, qué cambia, qué queda fuera, qué se delega y qué se reserva el usuario.
-- **Aceptación.** Resultados observables, condiciones y excepciones. Ante interpretaciones distintas, incluí un caso que las distinga y su resultado acordado.
-- **Diseño acordado.** Distinguí métodos obligatorios de ejemplos y preferencias. Si otra solución cumple el objetivo pero la spec la rechaza, comprobá qué acuerdo justifica excluirla. Resumí las referencias inaccesibles sin exponer datos privados.
-- **Verificación.** Dónde comprobar cada garantía. Reutilizá el límite acordado o uno existente. Explicá y confirmá cualquier cambio de garantías.
+- **Objetivo y alcance.** Para quién, qué cambia, qué queda fuera y qué decide el usuario o quien implemente.
+- **Aceptación.** Resultados observables, condiciones y excepciones. Si hay varias interpretaciones, incluí un caso que las distinga y su resultado acordado.
+- **Diseño acordado.** Distinguí métodos obligatorios de ejemplos y preferencias. Si la spec excluye otra solución válida, comprobá qué acuerdo lo justifica. Resumí las referencias inaccesibles sin exponer datos privados.
+- **Verificación.** Dónde comprobar cada garantía. Usá el límite de prueba acordado o uno existente. Explicá y confirmá cualquier cambio de garantías.
 
-Si solo se pidió un borrador, marcá dudas abiertas y terminá en el medio solicitado. Para una entrega definitiva, resolvé las que cambien la aceptación. Respetá formato y destino indicados o las convenciones del proyecto. En su defecto, usá `.scratch/<feature-slug>/spec.md`.
+Si solo se pidió un borrador, marcá dudas y terminá en el medio indicado. Antes de cerrar la spec, resolvé las dudas que cambien la aceptación respetando quién decide.
 
-Antes de publicar externamente, confirmá destino y resumen salvo pedido explícito de publicación directa. Distinguí las etiquetas de una spec de las de tickets `ready-for-agent`. Devolvé ruta o enlace.
+Seguí el formato y destino pedidos o la convención local. En su defecto usá `.scratch/<feature-slug>/spec.md`. Antes de publicar externamente, confirmá destino y resumen salvo pedido de publicación directa. Distinguí las etiquetas de la spec de las de tickets `ready-for-agent`. Devolvé ruta o enlace.
+
+## Coordinación
+
+Usá subagentes cuando consideres que el beneficio para el encargo completo justifica el costo, incluso si tu propia tarea fue delegada. Elegí cómo coordinarlos, transmití las restricciones pertinentes e integrá y verificá sus aportes.

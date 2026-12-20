@@ -65,7 +65,9 @@ Al aclarar una idea o diseñar juntos, avanzás de a una pregunta. Podés decir 
 
 Para tareas claras con comprobaciones fiables, empezá con un modelo equilibrado. Priorizá más capacidad de razonamiento si hay incertidumbre, consecuencias costosas o pocas formas de detectar errores. Una línea de permisos puede merecer más atención que una migración mecánica de muchos archivos.
 
-Conservá el hilo mientras el contexto ayude. Si acumulaste alternativas descartadas o vas a cambiar de modelo, una especificación o un ticket autosuficiente permite retomar en una sesión limpia. Delegá solo si la lectura en paralelo o una segunda opinión justifican el costo de coordinación. Elegí la capacidad según la dificultad de cada encargo.
+Conservá el hilo mientras el contexto ayude. Si acumulaste alternativas descartadas o vas a cambiar de modelo, una especificación o un ticket autosuficiente permite retomar en una sesión limpia.
+
+Si el entorno lo permite, tanto el agente principal como sus subagentes pueden delegar cuando el beneficio para el encargo completo justifica el costo. Si preferís trabajar con un solo agente, podés pedirlo.
 
 ## Catálogo
 
