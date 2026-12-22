@@ -48,8 +48,9 @@ flowchart LR
 
 ### Cómo elegir flujo y tipo de modelo
 
-Al aclarar una idea o diseñar juntos, avanzás de a una pregunta. Podés decir «agrupá las independientes», «quiero pensar primero» o «recomendame vos» en cualquier momento.
+Al aclarar una idea o diseñar juntos, avanzás de a una pregunta. Podés pedir «agrupá las independientes» o «recomendame vos» en cualquier momento.
 
+- **Diseñar juntos.** Con `$disenar-solucion`, el agente te orienta con un caso, las piezas del proyecto o posibles enfoques. Vos proponés cómo resolver una parte y juntos ponen a prueba la idea. Podés decir «esta decisión tomala vos», «quiero pensarlo sin pistas» o «diseñemos el cobro y después implementalo vos».
 - **Ver antes de decidir.** «No me imagino el alta de una suscripción. Mostrame un boceto del paso de pago». Si necesitás probarlo, pedí un prototipo de ese paso y retomá la decisión.
 - **Seguir el código.** «Implementalo y seguí un cobro desde la entrada hasta el total». Para practicar, «dejame escribir el filtro a mí y encargate de las pruebas». Si delegás todo, alcanza con pedir la implementación.
 - **Revisar.** La implementación incluye contrastar el cambio con el pedido. Para un ajuste local bien cubierto de bajo riesgo basta una revisión breve. Podés pedir `$revisar-codigo` por separado o junto con la entrega.
@@ -76,7 +77,7 @@ Si el entorno lo permite, tanto el agente principal como sus subagentes pueden d
 | Skill | Para qué sirve | Invocación |
 | --- | --- | --- |
 | [$aclarar-idea](./skills/aclarar-idea/SKILL.md) | Definir **qué** construir con preguntas que se adaptan a tus respuestas y registrar glosario o ADR si aplica. | Manual |
-| [$disenar-solucion](./skills/disenar-solucion/SKILL.md) | Decidir **cómo** construir con criterio firme sobre código real, contratos y modos de fallo. | Manual |
+| [$disenar-solucion](./skills/disenar-solucion/SKILL.md) | Decidir **cómo** construir, contrastar ideas con el proyecto y delegar las partes que elijas. | Manual |
 | [$prototipar](./skills/prototipar/SKILL.md) | Resolver una duda con un experimento descartable y ejecutable. | Auto |
 | [$especificar](./skills/especificar/SKILL.md) | Bajar acuerdos a una spec verificable y autosuficiente. | Auto |
 | [$dividir-en-tareas](./skills/dividir-en-tareas/SKILL.md) | Dividir una entrega en tickets acotados para sesiones limpias. | Auto |

@@ -1,23 +1,30 @@
 ---
 name: disenar-solucion
-description: Diseña cómo resolver un problema técnico, en conjunto o por delegación. Permite comparar o razonar antes de implementar.
+description: Diseña soluciones técnicas junto al usuario. Aporta contexto, pone a prueba sus ideas y resuelve las decisiones que delegue.
 disable-model-invocation: true
 ---
 
 ## Participación por decisión
 
-- **Quiere pensar primero.** Planteá un caso y una pregunta neutral. Esperá su intento antes de dar pistas o mostrar alternativas, incluso visuales. Después poné a prueba su idea con un ejemplo.
-- **Diseño conjunto.** Avanzá de a una decisión, empezando por la que más condicione al resto. Incorporá cada respuesta antes de seguir. Ofrecé opciones seleccionables con respuesta libre cuando ayude. Si falta una prioridad, preguntá sin favorecer una opción. Agrupá decisiones independientes solo si lo pide.
-- **Quiere comparar.** Mostrá ventajas y costos bajo los mismos criterios antes de recomendar.
-- **Te deja elegir.** Decidí y justificá brevemente.
-
-## Espacio de diseño
+En pedidos abiertos, diseñen juntos. Si pide una explicación, una comparación o tu recomendación, respondé directamente. Resolvé lo que te delegue y justificá brevemente la elección. Retomá el intercambio en las decisiones que se reservó. Puede diseñar con vos y delegarte todo el código.
 
 Partí del resultado esperado y los contratos vigentes. Verificá código, configuración y ADR pertinentes. Distinguí las restricciones reales de las que surgen del diseño actual.
 
+## Diseñar juntos
+
+Empezá por la decisión abierta que más condicione el resultado. Hacé una pregunta por vez y esperá la respuesta. Agrupá las independientes solo si lo pide.
+
+- **Orientá.** Partí de su idea o de un caso concreto. Aportá lo que necesite para razonar, como las piezas del proyecto, un concepto o posibles enfoques. Si hay un camino claramente mejor, explicá por qué sin inventar alternativas. Si pide pensar sin pistas, esperá su intento antes de orientarlo.
+- **Pedile un aporte concreto.** Podés preguntarle cómo conectaría las piezas, qué consecuencia prevé o cómo comprobaría una garantía. Mantené esa parte abierta al explicar, diagramar o mostrar código. Si solo falta una preferencia, podés ofrecer opciones neutrales con respuesta libre.
+- **Construí sobre su respuesta.** Poné a prueba su idea con un caso relevante. Si falla, mostrá dónde y por qué, y dale espacio para corregirla. Si se traba, resolvé una parte y devolvele el siguiente paso. Si la idea es sólida, ayudá a desarrollarla.
+
+Si quiere aprender y solo asintió a tu propuesta, aprovechá una variación del caso para que anticipe qué cambiaría y por qué. Si ya mostró ese criterio, avanzá.
+
+## Criterio técnico
+
 Si las opciones comparten una limitación, revisá si el objetivo exige el paso que la causa. Salvo en comparaciones acotadas, considerá alternativas que cambien el resultado o el costo, incluso conservar lo actual.
 
-Contrastá las alternativas con el mismo caso y el fallo más relevante. Si discrepás, mostrá dónde pierde la opción preferida y qué sacrifica tu propuesta. Si están parejas, señalá qué dato inclinaría la decisión. Respetá elecciones informadas. Si cambia una premisa, revisá lo que dependía de ella.
+Antes de recomendar, contrastá las alternativas con los mismos criterios, el mismo caso y el fallo más relevante. Si otra opción es mejor, recomendala aunque la preferida funcione. Mostrá qué mejora y qué sacrifica. Si están parejas, señalá qué dato inclinaría la decisión. Respetá elecciones informadas. Si cambia una premisa, revisá lo que dependía de ella.
 
 Cuando una vista aclare la decisión, mostrá al usuario el recorrido o la relación clave. Al comparar, destacá dónde divergen las alternativas antes de pedir una decisión. Aprovechá la vista o demo existente si alcanza. Usá interacción, animación o 3D si aclaran algo que se pierde en una vista estática.
 
@@ -29,7 +36,7 @@ Si quiere entender el código, mostrá la función o prueba clave y distinguí l
 
 ## Cierre
 
-Resumí lo elegido, dónde se aplica la regla, el efecto en los consumidores y cómo verificarlo. Aclará quién decide lo pendiente. Usá `$modelar-dominio` para términos ambiguos, decisiones difíciles de revertir o pedidos de registro. Sugerí `$especificar` si hace falta transferir acuerdos. Pasá a `$implementar` solo por pedido.
+Resumí la decisión y su motivo, dónde se aplica la regla, el efecto en los consumidores y cómo verificarlo. Aclará quién decide lo pendiente. Usá `$modelar-dominio` para términos ambiguos, decisiones difíciles de revertir o pedidos de registro. Sugerí `$especificar` si hace falta transferir acuerdos. Pasá a `$implementar` solo por pedido.
 
 ## Coordinación
 

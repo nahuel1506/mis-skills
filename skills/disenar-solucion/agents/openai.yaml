@@ -1,5 +1,5 @@
 interface:
   display_name: "Diseñar solución"
-  short_description: Comparar diseños, decidir juntos o delegar la elección
+  short_description: Diseñar juntos, poner a prueba ideas y delegar partes
 policy:
   allow_implicit_invocation: false
