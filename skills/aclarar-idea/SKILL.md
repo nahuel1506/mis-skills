@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Distinguí el objetivo, los requisitos, las preferencias y lo que el usuario deja a tu criterio. Un ejemplo puede ilustrar la necesidad sin fijar el mecanismo ni agotar los casos posibles.
 
+Centrá la conversación en el problema, el comportamiento esperado y sus consecuencias. Explorá mecanismos técnicos cuando condicionen lo que se puede construir o el usuario quiera discutirlos. Dejá abiertas las decisiones de diseño que quiera trabajar después.
+
 Comprobá los hechos en el proyecto y usá los términos del glosario. Preguntá **una cosa por vez**, priorizando lo que más cambie el resultado. Esperá e incorporá la respuesta completa, aunque se salga de las opciones. Agrupá preguntas independientes si lo pide.
 
 ## Cómo ayudar

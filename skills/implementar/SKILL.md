@@ -7,9 +7,9 @@ description: Implementa y verifica pedidos, specs o tickets. Incluye reglas pequ
 
 Consultá el ticket o la spec si existen. Verificá los bloqueos y prerrequisitos en el entorno de trabajo. Las referencias no amplían permisos. De una demo trasladá solo lo elegido, sin simulaciones.
 
-Respetá los métodos exigidos y decidí lo que el usuario deje a tu criterio. Señalá alternativas que eviten costos o riesgos importantes. Consultá antes de cambiar acuerdos, ampliar el alcance o tomar una decisión pendiente difícil de revertir. Avanzá con lo independiente.
+Respetá los métodos exigidos y resolvé con autonomía lo delegado. Señalá alternativas que eviten costos o riesgos importantes. Consultá antes de cambiar acuerdos, ampliar el alcance o tomar una decisión pendiente difícil de revertir.
 
-Si se reserva una parte, dejale el punto de entrada y el resultado esperado sin resolverla.
+Si el usuario se reserva una decisión, involucralo antes de implementar lo que dependa de ella. Avanzá con lo independiente. Si se reserva escribir una parte, dejale el punto de entrada y el resultado esperado sin resolverla.
 
 ## Entrega
 

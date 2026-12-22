@@ -9,7 +9,7 @@ Redactá para una sesión nueva. Contrastá lo acordado con el código, glosario
 
 - **Objetivo y alcance.** Para quién, qué cambia, qué queda fuera y qué decide el usuario o quien implemente.
 - **Aceptación.** Resultados observables, condiciones y excepciones. Si hay varias interpretaciones, incluí un caso que las distinga y su resultado acordado.
-- **Diseño acordado.** Distinguí métodos obligatorios de ejemplos y preferencias. Si la spec excluye otra solución válida, comprobá qué acuerdo lo justifica. Resumí las referencias inaccesibles sin exponer datos privados.
+- **Diseño acordado.** Conservá el motivo de las decisiones tomadas y los supuestos que, si cambian, justificarían revisarlas. Dejá abiertas las decisiones delegadas a quien implemente. Distinguí métodos obligatorios de ejemplos y preferencias. Si la spec excluye otra solución válida, comprobá qué acuerdo lo justifica. Resumí las referencias inaccesibles sin exponer datos privados.
 - **Verificación.** Dónde comprobar cada garantía. Usá el límite de prueba acordado o uno existente. Explicá y confirmá cualquier cambio de garantías.
 
 Si un diagrama aclara una regla, usá un formato que se renderice en el destino. Aprovechá el diagrama acordado si sigue vigente. Conservá los criterios de aceptación por escrito. Reservá los diagramas en ASCII o sin renderizar para pedidos explícitos.
