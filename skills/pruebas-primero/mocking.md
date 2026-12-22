@@ -1,8 +1,8 @@
 # Sustituir dependencias
 
-Conservá los colaboradores internos reales. Sustituí lo que queda fuera del límite de prueba si mejora el control o la fiabilidad, por ejemplo para fijar la hora o reproducir un fallo externo.
+Conservá colaboradores internos reales. Fuera del límite de prueba, sustituí dependencias si mejora el control o la fiabilidad.
 
-- Para comprobar el contrato entre servicios, usá una prueba de contrato o integración. Si importa cómo persisten los datos, usá una base de prueba representativa.
-- Reutilizá los puntos de sustitución del repo. Antes de crear una interfaz para simular algo, evaluá si una prueba de integración cubre mejor la garantía.
-- Evitá replicar la lógica del producto en el doble. Si la conclusión depende de un comportamiento simulado, contrastalo con una fuente independiente válida para esa versión, como el contrato o una traza real anonimizada. Señalá los supuestos sin confirmar.
-- Verificá los efectos exigidos y dejá libre el orden interno de llamadas. Si se exige idempotencia, por ejemplo, comprobá que un reintento no duplique el efecto.
+- Para contratos entre servicios, usá pruebas de contrato o integración. Para persistencia, una base de prueba representativa.
+- Reutilizá los puntos de sustitución del repo. Antes de crear una interfaz para simular, evaluá una prueba de integración.
+- Evitá replicar la lógica del producto en el doble. Si la conclusión depende de lo simulado, contrastalo con una fuente independiente válida para esa versión, como el contrato o una traza anonimizada. Señalá supuestos sin confirmar.
+- Dejá libre el orden de llamadas salvo que lo exija el contrato. Si se exige idempotencia, verificá que un reintento no duplique el efecto.

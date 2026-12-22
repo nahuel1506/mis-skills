@@ -1,17 +1,15 @@
 ---
 name: escribir-para-agentes
-description: Crea, edita o audita instrucciones para agentes en AGENTS.md, CLAUDE.md, SKILL.md y documentación enlazada.
+description: Crea, edita o audita AGENTS.md, CLAUDE.md, SKILL.md y sus referencias.
 ---
 
-Para instrucciones de repositorio consultá [AGENTS-MD.md](AGENTS-MD.md). Para skills consultá [SKILL-MECHANICS.md](SKILL-MECHANICS.md).
+Consultá [AGENTS-MD.md](AGENTS-MD.md) para instrucciones de repositorio o [SKILL-MECHANICS.md](SKILL-MECHANICS.md) para skills.
 
-- Contrastá las reglas con el repo, las herramientas, la CI y las instrucciones que ya recibe el agente. Verificá rutas, enlaces, anclas y comandos.
-- Preguntate qué solución válida excluiría cada regla y qué error dejaría pasar. Distinguí obligaciones de sugerencias. Si prescribís una técnica, explicá por qué y hasta dónde se aplica.
-- Revisá qué se carga en conjunto y qué pasa si falta una dependencia opcional. Mantené cada regla en un lugar, salvo garantías necesarias para el uso independiente. Eliminá contradicciones, confirmaciones repetidas y datos fáciles de descubrir.
-- Dejá los pasos comunes y su criterio de cierre en el cuerpo. Enlazá el detalle opcional desde la condición que lo activa. Usá ejemplos breves para distinguir casos que se confunden.
+- Contrastá cada regla con el proyecto, la CI y las instrucciones que recibe el agente. Verificá rutas, enlaces, anclas y comandos.
+- ¿Qué error evita? ¿Qué solución válida excluiría? Separá requisitos de sugerencias. Si exigís una técnica, explicá motivo y alcance.
+- Revisá qué se carga junto y qué pasa si falta una dependencia opcional. Conservá repeticiones solo si permiten uso independiente. Quitá contradicciones, confirmaciones duplicadas y datos fáciles de descubrir.
+- Dejá en el cuerpo el procedimiento común y cómo saber que terminó. Enlazá el detalle opcional donde haga falta. Usá ejemplos cuando aclaren una distinción.
 
-Si solo se pidió auditar, presentá los hallazgos sin editar. Al aplicar mejoras, conservá el texto que cumple su función y limitá los cambios a los documentos pertinentes. Incluí herramientas o evaluaciones nuevas solo por pedido.
+Si solo se pidió auditar, informá sin editar. Limitá las ediciones a los documentos pertinentes. Agregá herramientas o evaluaciones solo por pedido.
 
-## Coordinación
-
-Elegí cómo organizar el trabajo según las necesidades del encargo. Usá subagentes cuando su aporte adicional justifique el costo, incluso en tareas delegadas. Al combinar skills, conservá la coordinación existente mientras siga siendo adecuada. Integrá y verificá los aportes.
+Al combinar skills, mantené la coordinación que funcione. Podés delegar incluso como subagente si compensa el costo. Verificá e integrá los aportes.

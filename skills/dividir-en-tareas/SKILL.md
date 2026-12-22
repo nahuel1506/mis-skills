@@ -1,25 +1,25 @@
 ---
 name: dividir-en-tareas
-description: Divide planes, specs o entregas en tickets verificables con dependencias explícitas cuando el usuario pide tareas o tickets.
+description: Divide una entrega en tickets verificables con dependencias explícitas cuando se piden tareas.
 ---
 
 ## División
 
-Preferí entregas verticales verificables en sesiones independientes. Si varias piezas solo se comprueban juntas, considerá un único ticket. Conservá criterios, excepciones, contratos y partes reservadas al usuario. Resumí las referencias inaccesibles sin exponer datos privados.
+Preferí entregas verticales verificables en sesiones independientes. Agrupá lo que solo se pueda comprobar junto. Conservá excepciones, contratos y partes reservadas al usuario. Incluí el contexto que otra sesión no pueda consultar, sin datos privados.
 
-- Priorizá las dudas que puedan invalidar varias tareas. Si falta una decisión u otra condición imprescindible, bloqueá solo lo que dependa de ella e indicá qué permitiría empezar. Justificá qué desbloquea cada refactor previo.
-- Para trabajo paralelo, fijá los contratos compartidos y asigná la verificación conjunta al primer ticket que pueda hacerla. En migraciones, preservá la compatibilidad necesaria. Si los lotes comparten rama, asigná también la integración final.
-- Si cambió el objetivo, revisá los bloqueos y criterios afectados. Ante un ciclo, separá el contrato compartido o reuní las piezas interdependientes.
+- Priorizá dudas que afecten varios tickets. Si falta un requisito o una decisión que se reservó el usuario, bloqueá solo lo que dependa de eso e indicá cómo destrabarlo. Dejá al implementador las decisiones delegadas. Justificá qué desbloquea cada refactor previo.
+- Asigná cada criterio y su verificación a un ticket. Para trabajo paralelo, fijá contratos compartidos y verificá su interacción en el primer ticket que lo permita. Si comparten rama, asigná la integración final. En migraciones, preservá la compatibilidad necesaria.
+- Ante un ciclo, separá el contrato común o reuní las piezas. Si cambia el objetivo, revisá bloqueos y criterios afectados.
 
-Comprobá que cada criterio tenga un responsable y una verificación, incluidos los efectos entre tickets.
-
-Al presentar el plan, si ayuda a entender los bloqueos o el trabajo en paralelo, usá la vista del gestor o mostrá un mapa renderizado de las dependencias relevantes. Reservá los diagramas en ASCII o sin renderizar para pedidos explícitos.
+Si cuesta ver los bloqueos o qué puede avanzar en paralelo, usá la vista del gestor o un mapa renderizado de dependencias. ASCII o diagramas sin renderizar solo por pedido.
 
 ## Publicación
 
-Si solo se pidió planificar, terminá con la propuesta. Para publicar, pedí aprobación del conjunto mostrando títulos, entregas, verificaciones y bloqueos, salvo que ya esté aprobado o se haya pedido publicación directa. Publicá en orden de dependencias, sin duplicar tickets ni cerrar el padre.
+Si solo se pidió planificar, terminá con la propuesta. Para publicar, confirmá títulos, entregas, verificaciones y bloqueos en conjunto, salvo aprobación previa o pedido directo.
 
-Usá el destino acordado o configurado y las etiquetas, dependencias y subtareas nativas. Por defecto guardá en `.scratch/<feature-slug>/issues/<NN>-<slug>.md` con este formato local.
+Publicá en orden de dependencias, sin duplicar tickets ni cerrar el padre. Usá el destino acordado o configurado y sus etiquetas, dependencias y subtareas nativas. Devolvé las referencias e indicá qué puede empezar.
+
+Sin destino definido, guardá en `.scratch/<feature-slug>/issues/<NN>-<slug>.md`.
 
 ```markdown
 # <NN>: <título>
@@ -44,8 +44,4 @@ Blocked by: <IDs bloqueantes, vacío si no hay>
 <dónde y cómo comprobarlo>
 ```
 
-Devolvé las referencias e indicá qué tickets pueden empezar.
-
-## Coordinación
-
-Elegí cómo organizar el trabajo según las necesidades del encargo. Usá subagentes cuando su aporte adicional justifique el costo, incluso en tareas delegadas. Al combinar skills, conservá la coordinación existente mientras siga siendo adecuada. Integrá y verificá los aportes.
+Al combinar skills, mantené la coordinación que funcione. Podés delegar incluso como subagente si compensa el costo. Verificá e integrá los aportes.

@@ -1,25 +1,17 @@
 ---
 name: mejorar-arquitectura
-description: Prioriza mejoras estructurales del código con evidencia, beneficio, riesgo y verificación.
+description: Prioriza mejoras estructurales por beneficio, costo, riesgo y evidencia.
 disable-model-invocation: true
 ---
 
-## Localizá la fricción
+En auditorías amplias, priorizá áreas con cambios frecuentes o difíciles de probar. Seguí una regla desde la entrada hasta su efecto. Contrastá con glosario y ADR para distinguir duplicación de diferencias de negocio.
 
-En auditorías amplias, empezá por áreas con cambios frecuentes o difíciles de probar. Seguí una regla desde la entrada hasta su efecto. Distinguí decisiones repetidas de diferencias justificadas por el negocio. Contrastá con el glosario y los ADR.
+Localizá decisiones dispersas, cambios que atraviesen módulos y pruebas acopladas a detalles internos. Mostrá el caso y los archivos. Compará qué tendría que entender o cambiar cada consumidor al conservar la estructura, simplificar localmente o adoptar la propuesta.
 
-Buscá complejidad dispersa, cambios que atraviesan muchos módulos y pruebas acopladas a detalles internos. ¿Qué trabajo desaparecería al cambiar el reparto de responsabilidades y qué carga volvería a los consumidores?
+Si ayuda a ver qué responsabilidades cambian, ilustrá el mismo caso antes y después con un diagrama renderizado o una vista accesible. ASCII o diagramas sin renderizar solo por pedido. Si se encargó un informe visual, hacé la comparación ahí según [HTML-REPORT.md](HTML-REPORT.md).
 
-## Priorizá las propuestas
+Si podés replantear el sistema, diseñá desde los requisitos y evaluá aparte la migración. Indicá cómo verificar la transición y qué evidencia justificaría revisar los ADR afectados. Recomendá conservar la estructura si el costo supera el beneficio.
 
-Mostrá el caso y los archivos que evidencian cada problema. Compará qué necesita entender y modificar cada consumidor si se conserva la estructura, se simplifica localmente o se adopta la propuesta.
+Continuá con `$disenar-solucion` o `$implementar` solo por pedido.
 
-Si se pidió un informe visual, presentá la comparación ahí siguiendo [HTML-REPORT.md](HTML-REPORT.md). En los demás casos, si ayuda a ver qué responsabilidades cambian, ilustrá el mismo caso antes y después con un esquema renderizado en el chat o un enlace directo. Reservá los diagramas en ASCII o sin renderizar para pedidos explícitos.
-
-Si se permite replantear el sistema, diseñá desde los requisitos vigentes y evaluá aparte el costo de migrar. Indicá cómo verificar la transición y, si afecta a un ADR, qué evidencia justificaría revisarlo.
-
-Recomendá conservar la estructura si el costo supera el beneficio. Continuá con `$disenar-solucion` o `$implementar` solo por pedido.
-
-## Coordinación
-
-Elegí cómo organizar el trabajo según las necesidades del encargo. Usá subagentes cuando su aporte adicional justifique el costo, incluso en tareas delegadas. Al combinar skills, conservá la coordinación existente mientras siga siendo adecuada. Integrá y verificá los aportes.
+Al combinar skills, mantené la coordinación que funcione. Podés delegar incluso como subagente si compensa el costo. Verificá e integrá los aportes.

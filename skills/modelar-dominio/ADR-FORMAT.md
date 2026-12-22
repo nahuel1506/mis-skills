@@ -1,6 +1,6 @@
-# Formato y mantenimiento de ADR
+# Decisiones de arquitectura
 
-Por defecto usá `docs/adr/0001-slug.md`. Asigná el número siguiente al mayor entre los ADR actuales y los del historial disponible, incluidos los eliminados. Adaptá la ruta en `git log --all --name-only --format= -- docs/adr/`.
+Por defecto usá `docs/adr/0001-slug.md`. Numerá después del máximo actual e histórico, incluidos los eliminados. Adaptá la ruta en `git log --all --name-only --format= -- docs/adr/`.
 
 ```md
 ---
@@ -11,7 +11,7 @@ updated: YYYY-MM-DD
 {Contexto, elección y motivo.}
 ```
 
-Expresá límites y consecuencias en términos de arquitectura o dominio. Evitá detalles que caduquen al refactorizar. Si la elección depende de una premisa que puede cambiar, indicá qué justificaría revisarla. Incluí los descartes relevantes en **Opciones consideradas**.
+Indicá límites, consecuencias y qué cambio de premisas justificaría revisar la decisión. En **Opciones consideradas** incluí descartes relevantes. Evitá detalles que caduquen al refactorizar.
 
-- Si el historial es inmutable, respetá los estados y el proceso de sustitución del proyecto.
-- En un historial mutable, al reemplazar una decisión conservá el identificador, actualizá `updated` y anotá la opción anterior, su fecha de retiro y el motivo en **Opciones consideradas**. Si dejó de aplicar por completo, eliminá el ADR obsoleto y limpiá sus enlaces.
+- Historial inmutable. Seguí los estados y el proceso de sustitución local.
+- Historial mutable. Al reemplazar una decisión, conservá el ID y actualizá `updated`. Anotá la elección anterior y la fecha y motivo del retiro en **Opciones consideradas**. Si dejó de aplicar por completo, eliminá el ADR obsoleto y limpiá sus enlaces.

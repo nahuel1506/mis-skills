@@ -1,17 +1,15 @@
 ---
 name: retrospectiva
-description: Revisa una sesión de programación y propone mejoras al flujo de trabajo basadas en lo ocurrido.
+description: Revisa una sesión de trabajo y propone mejoras al proceso a partir de lo ocurrido.
 disable-model-invocation: true
 ---
 
-Contrastá el pedido con el resultado y las acciones registradas. Localizá decisiones perdidas, trabajo repetido o evidencia faltante. Comprobá qué guías, herramientas y controles estaban disponibles y cuáles se usaron.
+Contrastá pedido, resultado y acciones registradas. Buscá decisiones perdidas, trabajo repetido o evidencia faltante.
 
-- **Información difícil de encontrar.** Proponé cómo hacerla accesible desde donde el agente ya busca.
-- **Fallo repetible.** Si había un control, averiguá por qué falló. Para errores mecánicos, preferí comprobaciones automáticas. Para decisiones de criterio, distinguí convenciones del proyecto de instrucciones generales.
-- **Skills.** Separá disponibilidad, lectura, aplicación y efecto. Si una regla bien aplicada descartó una solución válida, evaluá acotarla o retirarla antes de sumar otra. Atribuí efectos solo con una comparación adecuada.
+- Si costó encontrar un dato, proponé hacerlo accesible desde donde el agente ya busca.
+- Ante fallos repetibles, averiguá si existía un control y por qué falló. Para errores mecánicos, preferí automatizar la comprobación. Separá reglas locales de instrucciones generales.
+- En skills, distinguí disponibilidad, lectura, aplicación y efecto. Atribuí efectos solo con una comparación adecuada. Si una regla excluyó una solución válida, considerá acotarla o retirarla.
 
-Priorizá por impacto. Para cada propuesta indicá evidencia, cambio, ubicación y cómo repetir el caso sin perder lo que funcionaba. Si no hay mejoras justificadas, decilo. Aplicá solo cambios pedidos. Para editar instrucciones, usá `$escribir-para-agentes`.
+Priorizá por impacto. Indicá evidencia, cambio, ubicación y cómo repetir el caso preservando lo que funcionó. Si nada justifica cambios, decilo. Aplicá solo cambios pedidos. Para editar instrucciones, usá `$escribir-para-agentes`.
 
-## Coordinación
-
-Elegí cómo organizar el trabajo según las necesidades del encargo. Usá subagentes cuando su aporte adicional justifique el costo, incluso en tareas delegadas. Al combinar skills, conservá la coordinación existente mientras siga siendo adecuada. Integrá y verificá los aportes.
+Al combinar skills, mantené la coordinación que funcione. Podés delegar incluso como subagente si compensa el costo. Verificá e integrá los aportes.

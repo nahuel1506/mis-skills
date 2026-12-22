@@ -1,7 +1,7 @@
 # Informe visual
 
-Generá un único HTML estático que funcione sin conexión. Guardalo en el directorio temporal del sistema o en `.scratch/` si el temporal está aislado o el usuario lo prefiere.
+Entregá un único HTML estático que funcione sin conexión. Usá el directorio temporal del sistema o `.scratch/` si está aislado o el usuario lo prefiere.
 
-- Encabezá con repositorio, fecha y leyenda. Usá el vocabulario del proyecto.
-- Por propuesta, mostrá primero el antes y el después. Indicá prioridad, archivos y ADR afectados. Resumí problema, beneficio, costo, riesgo y verificación. Identificá las advertencias también con texto.
-- Cerrá con la recomendación principal, su motivo y un enlace interno a la propuesta si corresponde.
+- Encabezá con repositorio, fecha y leyenda. Usá el vocabulario local.
+- Por propuesta, ilustrá primero el mismo caso antes y después. Indicá prioridad, archivos, ADR, problema, beneficio, costo, riesgo y verificación. Acompañá alertas con texto.
+- Cerrá con la recomendación principal, motivo y enlace interno si corresponde.

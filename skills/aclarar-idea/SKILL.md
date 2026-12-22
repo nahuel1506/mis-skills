@@ -1,36 +1,25 @@
 ---
 name: aclarar-idea
-description: Aclara qué construir mediante una conversación adaptativa sobre objetivos, alcance, reglas y excepciones.
+description: Define qué construir mediante preguntas sobre objetivos, alcance y excepciones.
 disable-model-invocation: true
 ---
 
-## Qué quiere lograr
+Acordá el problema, el resultado esperado y las excepciones. Distinguí requisitos de preferencias y ejemplos. Explorá mecanismos técnicos si condicionan lo posible o el usuario lo pide. Dejá abiertas las decisiones de diseño que se reserve.
 
-Distinguí el objetivo, los requisitos, las preferencias y lo que el usuario deja a tu criterio. Un ejemplo puede ilustrar la necesidad sin fijar el mecanismo ni agotar los casos posibles.
+## Conversación
 
-Centrá la conversación en el problema, el comportamiento esperado y sus consecuencias. Explorá mecanismos técnicos cuando condicionen lo que se puede construir o el usuario quiera discutirlos. Dejá abiertas las decisiones de diseño que quiera trabajar después.
+Usá el glosario y verificá lo que el proyecto pueda responder. Hacé **una pregunta concreta por vez** sobre lo que más cambie el resultado. Incorporá la respuesta antes de seguir. Agrupá preguntas independientes solo por pedido.
 
-Comprobá los hechos en el proyecto y usá los términos del glosario. Preguntá **una cosa por vez**, priorizando lo que más cambie el resultado. Esperá e incorporá la respuesta completa, aunque se salga de las opciones. Agrupá preguntas independientes si lo pide.
+- Si quiere pensar primero, esperá su intento sin pistas, incluso visuales.
+- Para conocer preferencias, preguntá en abierto o con opciones neutrales y respuesta libre. Si el selector destaca una favorita, usá texto.
+- Al explorar, proponé ideas con sus supuestos. Antes de recomendar, compará consecuencias. Mostrá con un caso si el pedido puede frustrar el objetivo o hay una mejora importante.
 
-## Cómo ayudar
-
-- **Quiere pensar primero.** Preguntá sin pistas. Esperá su intento antes de ofrecer opciones, ejemplos o ayudas visuales.
-- **Quiere explorar.** Proponé ideas y señalá qué tendría que ser cierto para que funcionen.
-- **Falta conocer una preferencia.** Preguntá en abierto o con opciones que admitan respuesta libre. Si el selector obliga a destacar una favorita, usá texto.
-- **Pide consejo o hay criterio suficiente.** Compará antes de recomendar y mostrá qué inclina la decisión. Si la idea es sólida, ayudá a desarrollarla.
-
-Usá un caso concreto si hay dudas de alcance o cumplir el pedido literal podría frustrar el objetivo. Para experimentar, proponé `$prototipar` o hacelo si ya se pidió.
-
-Si ver qué cambia para el usuario ayuda a decidir, acompañá la pregunta con una vista renderizada en el chat o un enlace directo. Aprovechá un boceto o prototipo existente si alcanza. Reservá los diagramas en ASCII o sin renderizar para pedidos explícitos.
-
-Señalá mejoras importantes aunque la propuesta funcione. Respetá la elección informada. Una recomendación queda abierta hasta que el usuario elija o te deje decidir.
+Si ayuda a decidir, acompañá la pregunta con un boceto, imagen, diagrama o demo que muestre qué cambia para el usuario. Reutilizá lo que sirva. Mostralo renderizado o con enlace directo. Diagramas en ASCII o sin renderizar solo por pedido. Para experimentar, proponé `$prototipar` o hacelo si ya se pidió.
 
 ## Acuerdos
 
-Si cambia el objetivo, revisá solo lo que dependa del cambio. Usá `$modelar-dominio` para ambigüedades de negocio, acuerdos a registrar o decisiones arquitectónicas difíciles de revertir.
+Una recomendación queda abierta hasta que el usuario elija o delegue. Resolvé lo delegado. Si cambia el objetivo, revisá solo lo afectado. Usá `$modelar-dominio` para ambigüedades de negocio, acuerdos a registrar o decisiones difíciles de revertir.
 
-Cuando alcance para avanzar, resumí acuerdos, excepciones, decisiones pendientes, qué queda a tu criterio y qué se guardó. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo por pedido.
+Cuando alcance para avanzar, resumí acuerdos, excepciones, pendientes, quién decide y qué se guardó. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo por pedido.
 
-## Coordinación
-
-Elegí cómo organizar el trabajo según las necesidades del encargo. Usá subagentes cuando su aporte adicional justifique el costo, incluso en tareas delegadas. Al combinar skills, conservá la coordinación existente mientras siga siendo adecuada. Integrá y verificá los aportes.
+Al combinar skills, mantené la coordinación que funcione. Podés delegar incluso como subagente si compensa el costo. Verificá e integrá los aportes.
