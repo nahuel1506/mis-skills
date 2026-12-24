@@ -9,7 +9,7 @@ Usá nombres que identifiquen la tarea aun si se omite la descripción. Verific�
 | --- | --- | --- |
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `$disenar-solucion` | `allow_implicit_invocation: false` dentro de `policy` en `agents/openai.yaml` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `/disenar-solucion` | `disable-model-invocation: true` en la cabecera de `SKILL.md` |
-| [Antigravity](https://antigravity.google/docs/skills/) | `/disenar-solucion` | Verificá la versión instalada antes de asumir que bloquea la selección automática. |
+| [Antigravity](https://antigravity.google/docs/skills/) | `/disenar-solucion` | `disable-model-invocation: true` en la cabecera de `SKILL.md` (verificá en la versión instalada que bloquee la selección automática). |
 
 Mantené el mismo modo en Codex y Claude Code. Para activación automática omití ambos controles.
 

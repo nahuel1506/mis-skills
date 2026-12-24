@@ -9,10 +9,12 @@ Verificá efectos externos o persistentes en el receptor o con una lectura sin c
 
 ## Por comportamiento
 
-1. **Rojo.** Antes del cambio, comprobá que la prueba falle por la razón prevista. Si pasa, distinguí si la regla ya se cumple o la prueba admite el error. Un fallo de entorno deja la regla sin verificar. Si solo pidieron la prueba, terminá acá.
+Ajustá el tamaño de cada incremento al riesgo.
+
+1. **Rojo.** En bugs, regresiones o cambios a comportamiento existente, comprobá antes que la prueba falle por la razón prevista (si pasa, distinguí si la regla ya se cumple o la prueba admite el error; un fallo de entorno deja la regla sin verificar; si solo pidieron la prueba, terminá acá). Al crear algo desde cero donde aún no exista el punto de entrada, podés evitar rondas vacías por errores de compilación o símbolo inexistente, siempre que verifiques que la prueba discrimina el comportamiento esperado.
 2. **Verde.** Implementá y repetí la prueba sin debilitar el contrato.
 3. **Refactorización.** Simplificá y repetí los controles afectados.
 
 En refactors puros, partí de pruebas verdes y compará las mismas entradas antes y después. Para retoques visuales o mecánicos sin lógica nueva basta la verificación local.
 
-Al combinar skills, mantené la coordinación que funcione. Podés delegar incluso como subagente si compensa el costo. Verificá e integrá los aportes.
+Si compensa el costo, podés delegar tareas o apoyo de otras skills a subagentes; verificá e integrá sus aportes.

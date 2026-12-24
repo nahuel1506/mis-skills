@@ -25,7 +25,7 @@ Cada skill vive en `skills/<nombre>/` con sus referencias y configuración. Si c
 
 Usá `$implementar` en Codex o `/implementar` en Claude Code y Antigravity. Dentro de la colección, el prefijo `$` identifica otra skill. Podés pedir la tarea en lenguaje natural si admite activación automática.
 
-El catálogo refleja la configuración de Codex y Claude Code. Las **5 manuales** se eligen explícitamente. Las **9 automáticas** también admiten invocación manual. Antigravity documenta ambos modos de uso, pero no garantiza el mismo bloqueo de activación automática. Consultá [cómo funciona cada agente](./skills/escribir-para-agentes/SKILL-MECHANICS.md).
+El catálogo refleja la configuración de Codex y Claude Code. Las **5 manuales** se eligen explícitamente. Las **9 automáticas** también admiten invocación manual. En Antigravity, verificá en tu versión instalada si `disable-model-invocation: true` bloquea la selección automática. Consultá [cómo funciona cada agente](./skills/escribir-para-agentes/SKILL-MECHANICS.md).
 
 Los recorridos son opcionales. Entrá donde lo necesites y combiná niveles de autonomía en el mismo pedido. Por ejemplo, «Implementá el resumen. Para el CSV, compará alternativas y esperá mi decisión».
 
@@ -103,7 +103,7 @@ Cada fila muestra las referencias directas de una skill. El apoyo depende de la 
 
 | Si instalás… | Apoyo automático según el caso | A pedido o como paso sugerido |
 | --- | --- | --- |
-| `aclarar-idea` | `modelar-dominio` al precisar términos o registrar acuerdos | `prototipar`, `disenar-solucion`, `especificar`, `implementar` |
+| `aclarar-idea` | `modelar-dominio` para términos, glosario o ADR | `prototipar`, `disenar-solucion`, `especificar`, `implementar` |
 | `disenar-solucion` | `modelar-dominio` para términos y ADR | `prototipar`, `especificar`, `implementar` |
 | `implementar` | `pruebas-primero` si cambia el comportamiento, `revisar-codigo` según el riesgo, `modelar-dominio` para registros | — |
 | `diagnosticar-errores` | `pruebas-primero` y `revisar-codigo` si se pidió corregir | — |

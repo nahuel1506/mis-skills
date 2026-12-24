@@ -1,12 +1,12 @@
 ---
 name: prototipar
-description: Prueba interacciones, lógica o variantes con experimentos descartables. Omitir en comparaciones teóricas y pedidos de solo implementación.
+description: Prueba interacciones, lógica, viabilidad o variantes con experimentos descartables. Omitir en comparaciones teóricas y pedidos de solo implementación.
 ---
 
 Ajustá la fidelidad a la duda. Si el objetivo sigue abierto, mostrá un recorrido que el usuario pueda cuestionar.
 
-- Para evaluar una interacción, entregá una demo que se pueda probar en el chat o abrir directamente. Usá animación o interacción 2D/3D si aclara el efecto que se evalúa. Diagramas en ASCII o sin renderizar solo por pedido.
-- Para lógica puede bastar un script. Consultá [LOGIC.md](LOGIC.md) para explorar estados y [UI.md](UI.md) para interfaces.
+- Para evaluar una interacción o interfaz, entregá una demo interactiva usando los recursos del entorno o un archivo que se pueda abrir directamente (consultá [UI.md](UI.md)). Usá animación o interacción 2D/3D si aclara el efecto que se evalúa; evitá ASCII salvo pedido.
+- Para lógica o viabilidad técnica puede bastar un script o prueba acotada; consultá [LOGIC.md](LOGIC.md) para explorar estados.
 
 Trabajá en `.scratch/` o un directorio temporal. Mantené los datos en memoria, salvo que pruebes persistencia con almacenamiento temporal. En la aplicación real, seguí sus convenciones y limitá la demo a desarrollo.
 
@@ -14,4 +14,4 @@ Probá el recorrido, explicá cómo repetirlo y separá observaciones, simulacio
 
 Indicá qué retirar o dónde quedó lo conservado. Solo por pedido modificá el producto, creá ramas o commits o actualizá tickets.
 
-Al combinar skills, mantené la coordinación que funcione. Podés delegar incluso como subagente si compensa el costo. Verificá e integrá los aportes.
+Si compensa el costo, podés delegar tareas o apoyo de otras skills a subagentes; verificá e integrá sus aportes.

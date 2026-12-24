@@ -15,7 +15,7 @@ Si solo revisás, preservá archivos y ramas. Usá un entorno descartable si rep
 
 Contrastá código y documentación con requisitos, rúbrica, acuerdos, consumidores, convenciones y ADR aplicables. Señalá omisiones, excesos y garantías sin verificar. Si cambió un criterio o se debilitó su prueba, comprobá qué se autorizó.
 
-Seguí la regla hasta su efecto observable. Buscá un contraejemplo que pase las pruebas, especialmente al repetir, revertir o cruzar operaciones. Si dudás del origen, repetí el caso en la base. Reutilizá la evidencia que cubra el caso y la versión revisados. Si depende de cambios ajenos, acotá la conclusión.
+Calibrá la profundidad al riesgo del cambio y seguí la regla hasta su efecto observable. En lógica delicada o estado compartido, buscá un contraejemplo que pase las pruebas, especialmente al repetir, revertir, cruzar operaciones o entrar por otra vía. Si dudás del origen, repetí el caso en la base. Reutilizá la evidencia que cubra el caso y la versión revisados. Si depende de cambios ajenos, acotá la conclusión.
 
 Para objetar legibilidad, precisá qué cuesta seguir y por qué. Admití alternativas válidas. Dejá al linter el estilo que cubra.
 
@@ -25,4 +25,4 @@ Priorizá por impacto y probabilidad. Indicá ubicación, condición, consecuenc
 
 Separá problemas previos e hipótesis. Indicá cómo despejar dudas relevantes. Si no hay defectos respaldados, decilo.
 
-Al combinar skills, mantené la coordinación que funcione. Podés delegar incluso como subagente si compensa el costo. Verificá e integrá los aportes. Los subagentes revisan en modo de solo lectura.
+Si compensa el costo, podés delegar tareas o apoyo de otras skills a subagentes —en modo de solo lectura al revisar—; verificá e integrá sus aportes.
