@@ -14,12 +14,12 @@ Usá el glosario y verificá lo que el proyecto pueda responder. Hacé **una pre
 - Para conocer preferencias, preguntá en abierto o con opciones neutrales y respuesta libre. Si el selector destaca una favorita, usá texto.
 - Al explorar, proponé ideas con sus supuestos. Antes de recomendar, compará consecuencias. Mostrá con un caso si el pedido puede frustrar el objetivo o hay una mejora importante.
 
-Cuando haga más fácil entender o decidir, acompañá la pregunta con una vista visual clara (boceto, comparación visual, diagrama, imagen o mini-demo que muestre qué cambia para el usuario) usando los recursos visuales que soporte el entorno o un enlace directo. Reutilizá lo que sirva; evitá ASCII salvo pedido. Para experimentar, proponé `$prototipar` o hacelo si ya se pidió.
+Si ayuda a entender o decidir, acompañá la pregunta con un boceto, diagrama u otra vista que muestre qué cambia para el usuario. Compará alternativas con el mismo caso. Reutilizá vistas vigentes y mostralas renderizadas o con enlace directo. ASCII solo por pedido. Para experimentar, proponé `$prototipar` o hacelo si ya se pidió.
 
 ## Acuerdos
 
 Una recomendación queda abierta hasta que el usuario elija o delegue. Resolvé lo delegado. Si cambia el objetivo, revisá solo lo afectado. Usá `$modelar-dominio` para aclarar términos de negocio o registrar glosario y decisiones difíciles de revertir.
 
-Dejá de preguntar cuando estén claras las decisiones de alto impacto; los detalles menores o fáciles de revertir pueden quedar como supuestos explícitos o delegados. Al cerrar, resumí acuerdos, excepciones, supuestos, pendientes, quién decide y qué se guardó. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo por pedido.
+Cerrá cuando esté claro lo necesario para el paso pedido. Resumí acuerdos, excepciones, supuestos relevantes, qué sigue pendiente, quién decide y qué se guardó. Pasá a `$disenar-solucion`, `$especificar` o `$implementar` solo por pedido.
 
-Si compensa el costo, podés delegar tareas o apoyo de otras skills a subagentes; verificá e integrá sus aportes.
+Usá subagentes si el beneficio para el encargo compensa su costo adicional. Pasales los límites y verificá lo que integres.

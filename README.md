@@ -25,7 +25,7 @@ Cada skill vive en `skills/<nombre>/` con sus referencias y configuración. Si c
 
 Usá `$implementar` en Codex o `/implementar` en Claude Code y Antigravity. Dentro de la colección, el prefijo `$` identifica otra skill. Podés pedir la tarea en lenguaje natural si admite activación automática.
 
-El catálogo refleja la configuración de Codex y Claude Code. Las **5 manuales** se eligen explícitamente. Las **9 automáticas** también admiten invocación manual. En Antigravity, verificá en tu versión instalada si `disable-model-invocation: true` bloquea la selección automática. Consultá [cómo funciona cada agente](./skills/escribir-para-agentes/SKILL-MECHANICS.md).
+En Codex y Claude Code, las **5 manuales** se eligen explícitamente. Las **9 automáticas** también se pueden invocar a mano. En Antigravity, el control manual está documentado para plugins. Si instalás las skills por carpeta, comprobá cómo las activa tu versión. Consultá [cómo funciona cada agente](./skills/escribir-para-agentes/SKILL-MECHANICS.md).
 
 Los recorridos son opcionales. Entrá donde lo necesites y combiná niveles de autonomía en el mismo pedido. Por ejemplo, «Implementá el resumen. Para el CSV, compará alternativas y esperá mi decisión».
 
@@ -41,9 +41,9 @@ flowchart LR
     C --> D
     C -.-> T["$dividir-en-tareas"] --> D
     D -. "cambia comportamiento" .-> E["$pruebas-primero"]
-    D -. "por riesgo o pedido" .-> F["$revisar-codigo"]
+    D -. "por pedido, duda o riesgo" .-> F["$revisar-codigo"]
     I["$diagnosticar-errores"] -. "si se pide corregir" .-> E
-    I -. "al revisar el arreglo" .-> F
+    I -. "al corregir, por pedido, duda o riesgo" .-> F
 ```
 
 ### Cómo elegir flujo y tipo de modelo
@@ -53,7 +53,7 @@ Al aclarar una idea o diseñar juntos, avanzás de a una pregunta. Podés pedir 
 - **Diseñar juntos.** Con `$disenar-solucion`, el agente te orienta con un caso, las piezas del proyecto o posibles enfoques. Vos proponés cómo resolver una parte y juntos ponen a prueba la idea. Podés decir «esta decisión tomala vos», «quiero pensarlo sin pistas» o «diseñemos el cobro y después implementalo vos».
 - **Ver antes de decidir.** «No me imagino el alta de una suscripción. Mostrame un boceto del paso de pago». Si necesitás probarlo, pedí un prototipo de ese paso y retomá la decisión.
 - **Seguir el código.** «Implementalo y seguí un cobro desde la entrada hasta el total». Para practicar, «dejame escribir el filtro a mí y encargate de las pruebas». Si delegás todo, alcanza con pedir la implementación.
-- **Revisar.** La implementación incluye contrastar el cambio con el pedido. Para un ajuste local bien cubierto de bajo riesgo basta una revisión breve. Podés pedir `$revisar-codigo` por separado o junto con la entrega.
+- **Revisar.** Al implementar o corregir, el agente aplica `$revisar-codigo` si lo pedís, hay dudas relevantes o el riesgo es alto. Una sola línea que pueda duplicar un cobro justifica esa revisión. Para cambios de bajo riesgo bien cubiertos suele bastar revisar el diff.
 
 | Situación | Flujo posible |
 | --- | --- |
@@ -66,9 +66,9 @@ Al aclarar una idea o diseñar juntos, avanzás de a una pregunta. Podés pedir 
 
 Para tareas claras con comprobaciones fiables, empezá con un modelo equilibrado. Priorizá más capacidad de razonamiento si hay incertidumbre, consecuencias costosas o pocas formas de detectar errores. Una línea de permisos puede merecer más atención que una migración mecánica de muchos archivos.
 
-Conservá el hilo mientras el contexto ayude. Si acumulaste alternativas descartadas o vas a cambiar de modelo, una especificación o un ticket autosuficiente permite retomar en una sesión limpia.
+Conservá el hilo mientras el contexto ayude. Si acumulaste alternativas descartadas o vas a cambiar de modelo, retomá con una especificación o un ticket que distinga qué acordaste, qué falta verificar y qué querés decidir o hacer vos.
 
-Si el entorno lo permite, tanto el agente principal como sus subagentes pueden delegar cuando el beneficio para el encargo completo justifica el costo. Si preferís trabajar con un solo agente, podés pedirlo.
+Un mismo agente puede usar varias skills. Tanto el agente principal como sus subagentes pueden delegar si el entorno lo permite y el beneficio para el encargo completo compensa el costo adicional. Podés pedir que trabaje un solo agente.
 
 ## Catálogo
 
@@ -78,11 +78,11 @@ Si el entorno lo permite, tanto el agente principal como sus subagentes pueden d
 | --- | --- | --- |
 | [$aclarar-idea](./skills/aclarar-idea/SKILL.md) | Definir **qué** construir con preguntas que se adaptan a tus respuestas y registrar glosario o ADR si aplica. | Manual |
 | [$disenar-solucion](./skills/disenar-solucion/SKILL.md) | Decidir **cómo** construir, contrastar ideas con el proyecto y delegar las partes que elijas. | Manual |
-| [$prototipar](./skills/prototipar/SKILL.md) | Resolver una duda con un experimento descartable y ejecutable. | Auto |
+| [$prototipar](./skills/prototipar/SKILL.md) | Resolver una duda con un experimento descartable, desde una vista estática hasta una prueba técnica. | Auto |
 | [$especificar](./skills/especificar/SKILL.md) | Bajar acuerdos a una spec verificable y autosuficiente. | Auto |
 | [$dividir-en-tareas](./skills/dividir-en-tareas/SKILL.md) | Dividir una entrega en tickets acotados para sesiones limpias. | Auto |
 | [$implementar](./skills/implementar/SKILL.md) | Construir y verificar un pedido, spec o ticket cuidando arquitectura y contexto. | Auto |
-| [$pruebas-primero](./skills/pruebas-primero/SKILL.md) | Desarrollar o corregir con ciclos proporcionales rojo, verde y refactorización. | Auto |
+| [$pruebas-primero](./skills/pruebas-primero/SKILL.md) | Desarrollar con TDD o entregar únicamente las pruebas solicitadas. | Auto |
 | [$revisar-codigo](./skills/revisar-codigo/SKILL.md) | Auditar cambios, una rama o un PR contra normas, ADR y requisitos. | Auto |
 | [$diagnosticar-errores](./skills/diagnosticar-errores/SKILL.md) | Aislar la causa de un fallo o regresión con evidencia reproducible. | Auto |
 | [$mejorar-arquitectura](./skills/mejorar-arquitectura/SKILL.md) | Auditar el código para priorizar mejoras estructurales con evidencia. | Manual |
@@ -92,7 +92,7 @@ Si el entorno lo permite, tanto el agente principal como sus subagentes pueden d
 
 | Skill | Categoría | Invocación | Para qué sirve |
 | --- | --- | --- | --- |
-| [$modelar-dominio](./skills/modelar-dominio/SKILL.md) | Referencia | Auto | Fijar vocabulario del negocio (`GLOSSARY.md`) y norte de decisiones (`docs/adr/`). |
+| [$modelar-dominio](./skills/modelar-dominio/SKILL.md) | Referencia | Auto | Aclarar términos, mantener `GLOSSARY.md` y registrar decisiones de arquitectura en `docs/adr/`. Guarda cada acuerdo al resolverlo salvo que pidas guardar al cierre. |
 | [$escribir-para-agentes](./skills/escribir-para-agentes/SKILL.md) | Referencia | Auto | Crear o auditar `AGENTS.md`, `CLAUDE.md` o skills efectivas sin ruido. |
 | [$aprender](./skills/aprender/SKILL.md) | Aprendizaje | Manual | Pedir una explicación visual, practicar con ayuda gradual o rendir un examen sin pistas. |
 
@@ -105,8 +105,8 @@ Cada fila muestra las referencias directas de una skill. El apoyo depende de la 
 | --- | --- | --- |
 | `aclarar-idea` | `modelar-dominio` para términos, glosario o ADR | `prototipar`, `disenar-solucion`, `especificar`, `implementar` |
 | `disenar-solucion` | `modelar-dominio` para términos y ADR | `prototipar`, `especificar`, `implementar` |
-| `implementar` | `pruebas-primero` si cambia el comportamiento, `revisar-codigo` según el riesgo, `modelar-dominio` para registros | — |
-| `diagnosticar-errores` | `pruebas-primero` y `revisar-codigo` si se pidió corregir | — |
+| `implementar` | `pruebas-primero` si cambia el comportamiento, `revisar-codigo` por pedido, incertidumbre relevante o riesgo alto, `modelar-dominio` para registros | — |
+| `diagnosticar-errores` | `pruebas-primero` al corregir y `revisar-codigo` según riesgo, incertidumbre o pedido, sin duplicar la revisión en curso | — |
 | `mejorar-arquitectura` | — | `disenar-solucion`, `implementar` |
 | `retrospectiva` | `escribir-para-agentes` si también encargás editar instrucciones | — |
 

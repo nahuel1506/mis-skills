@@ -8,6 +8,6 @@ Seguí la convención local. Ubicá el contexto en `GLOSSARY-MAP.md` si existe. 
 - [Glosario](GLOSSARY-FORMAT.md). Registrá o actualizá conceptos de negocio acordados. Si dos sentidos cambian una regla, mostrá el caso que los distingue. Distinguí lo que ocurre de lo que debería ocurrir. Preguntá si persiste la duda y usá el término acordado en adelante.
 - [ADR](ADR-FORMAT.md). Proponelo si hubo alternativas reales, revertir la elección sería costoso y el motivo se perdería al leer solo el código. Si cambia una premisa, señalá qué decisión revisar. Sigue vigente hasta que se reemplace o retire.
 
-Si solo se pidió evaluar o proponer, respondé sin editar. Al registrar, guardá cada acuerdo al resolverlo o al cierre según convenga. Confirmá solo si falta autorización. Creá archivos o directorios con la primera entrada.
+Si solo se pidió aclarar un término, evaluar o proponer, respondé sin editar. Al registrar, guardá cada acuerdo al resolverlo salvo que el usuario prefiera guardar al cierre. Confirmá solo si falta autorización. Creá archivos con la primera entrada.
 
-Si compensa el costo, podés delegar tareas o apoyo de otras skills a subagentes; verificá e integrá sus aportes.
+Usá subagentes si el beneficio para el encargo compensa su costo adicional. Pasales los límites y verificá lo que integres.

@@ -13,5 +13,4 @@ updated: YYYY-MM-DD
 
 Indicá límites, consecuencias y qué cambio de premisas justificaría revisar la decisión. En **Opciones consideradas** incluí descartes relevantes. Evitá detalles que caduquen al refactorizar.
 
-- Historial mutable (por defecto). Al reemplazar una decisión, conservá el ID y actualizá `updated`. Anotá la elección anterior y la fecha y motivo del retiro en **Opciones consideradas**. Si dejó de aplicar por completo, eliminá el ADR obsoleto y limpiá sus enlaces.
-- Historial inmutable (si el repo usa estados y sustitución local). Seguí los estados y el proceso de sustitución del proyecto.
+Seguí la política de historial del proyecto. Si no existe, conservá la ruta, el ID y el motivo original. Al retirar o sustituir una decisión, marcá su estado, la fecha y el motivo del cambio. Enlazá el reemplazo si lo hay y mantené `updated` al día.

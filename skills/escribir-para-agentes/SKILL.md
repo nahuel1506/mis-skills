@@ -12,4 +12,4 @@ Consultá [AGENTS-MD.md](AGENTS-MD.md) para instrucciones de repositorio o [SKIL
 
 Si solo se pidió auditar, informá sin editar. Limitá las ediciones a los documentos pertinentes. Agregá herramientas o evaluaciones solo por pedido.
 
-Si compensa el costo, podés delegar tareas o apoyo de otras skills a subagentes; verificá e integrá sus aportes.
+Usá subagentes si el beneficio para el encargo compensa su costo adicional. Pasales los límites y verificá lo que integres.

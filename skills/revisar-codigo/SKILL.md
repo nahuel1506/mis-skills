@@ -25,4 +25,4 @@ Priorizá por impacto y probabilidad. Indicá ubicación, condición, consecuenc
 
 Separá problemas previos e hipótesis. Indicá cómo despejar dudas relevantes. Si no hay defectos respaldados, decilo.
 
-Si compensa el costo, podés delegar tareas o apoyo de otras skills a subagentes —en modo de solo lectura al revisar—; verificá e integrá sus aportes.
+Usá subagentes si el beneficio para el encargo compensa su costo adicional. Pediles una revisión de solo lectura, pasales los límites y verificá lo que integres.

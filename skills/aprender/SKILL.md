@@ -13,7 +13,7 @@ Seguí el pedido sin exigir que el usuario elija un modo. Al pasar de explicaci�
 
 ## Apoyo visual
 
-Cuando ayude a entender, incluí una vista visual clara (imagen, diagrama, gráfica o comparación visual) usando los recursos que soporte el entorno o un enlace directo. Si una vista fija no alcanza, animá la transición o permití variar condiciones en una simulación o interacción 2D/3D. En práctica o examen, mostrá el contexto sin revelar lo que deba deducir; evitá ASCII salvo pedido.
+Cuando ayude, mostrá la relación clave con una imagen, un gráfico o un diagrama. Si una vista fija no alcanza, animá el cambio o dejá variar una condición y ver su efecto en 2D o 3D. En práctica o examen, mostrá el contexto sin adelantar la respuesta, ni siquiera en controles, colores o etiquetas. Presentá el recurso renderizado o con enlace directo. ASCII solo por pedido.
 
 ## Seguimiento
 
@@ -21,4 +21,4 @@ Distinguí lo explicado de lo que resolvió por su cuenta. Si existe `PROGRESO.m
 
 Guardá materiales o avances solo por acuerdo. En un repo, ofrecé una carpeta dedicada.
 
-Si compensa el costo, podés delegar tareas o apoyo de otras skills a subagentes; verificá e integrá sus aportes.
+Usá subagentes si el beneficio para el encargo compensa su costo adicional. Pasales los límites y verificá lo que integres.

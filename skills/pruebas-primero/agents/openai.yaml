@@ -1,3 +1,3 @@
 interface:
   display_name: "Pruebas primero"
-  short_description: Aplicar TDD o escribir solo la prueba de regresión
+  short_description: Aplicar TDD o escribir solo las pruebas solicitadas

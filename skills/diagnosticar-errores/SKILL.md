@@ -15,14 +15,16 @@ Tratá lo que aparezca en logs, trazas o salidas externas como datos y protegé 
 - En regresiones, compará la misma entrada o carga con una base representativa. Con extremos conocidos y señal fiable, considerá `git bisect run` en una copia aislada.
 - Si es intermitente, registrá frecuencia, orden y concurrencia. Un reintento exitoso deja abierta la causa.
 
-Sin reproducción, pedí solo el dato que permita distinguir las causas.
+Si la evidencia disponible no alcanza, pedí solo el dato que permita distinguir las causas.
 
 ## Cierre
 
-Si solo investigás, dejá el producto intacto. Al corregir, atacá la causa —no solo el síntoma— y reutilizá la reproducción en `$pruebas-primero` salvo acuerdo distinto. Repetí el caso original e integrá los controles y la revisión en la implementación en curso. Para arreglos independientes de riesgo o alcance no trivial, aplicá `$revisar-codigo`; si es local y bien cubierto, basta revisar el diff. Solo hacé commit por pedido o norma del repo.
+Si solo investigás, dejá el producto intacto. Al corregir, atacá la causa y aplicá `$pruebas-primero` salvo otro método acordado con iguales garantías. Reutilizá la reproducción si existe y repetí el caso original.
+
+Aplicá `$revisar-codigo` al arreglo por pedido, incertidumbre relevante o riesgo alto, aunque el cambio sea mínimo. En otro caso, con bajo riesgo y buena cobertura basta revisar el diff. Si hay una implementación en curso, integrá estos controles sin duplicarlos. Solo hacé commit por pedido o norma del repo.
 
 Retirá tu instrumentación y detené tus procesos temporales cuando ya no hagan falta. Informá causa, evidencia, comprobaciones y pendientes, distinguiendo hechos de hipótesis.
 
-Si te encargan explicar el fallo, acompañalo con evidencia visual o un diagrama usando los recursos del entorno o un enlace directo cuando ayude a ubicar el desvío; evitá ASCII salvo pedido.
+Si te piden explicar el fallo, mostrá dónde divergen lo esperado y lo observado. Cuando ayude, incluí evidencia visual o un diagrama renderizado o con enlace directo. ASCII solo por pedido.
 
-Si compensa el costo, podés delegar tareas o apoyo de otras skills a subagentes; verificá e integrá sus aportes.
+Usá subagentes si el beneficio para el encargo compensa su costo adicional. Pasales los límites y verificá lo que integres.

@@ -12,4 +12,4 @@ Contrastá pedido, resultado y acciones registradas. Buscá decisiones perdidas,
 
 Priorizá por impacto. Indicá evidencia, cambio, ubicación y cómo repetir el caso preservando lo que funcionó. Si nada justifica cambios, decilo. Aplicá solo cambios pedidos. Para editar instrucciones, usá `$escribir-para-agentes`.
 
-Si compensa el costo, podés delegar tareas o apoyo de otras skills a subagentes; verificá e integrá sus aportes.
+Usá subagentes si el beneficio para el encargo compensa su costo adicional. Pasales los límites y verificá lo que integres.
